@@ -494,5 +494,6 @@ if('IntersectionObserver' in window && !location.search.includes('static')){
   setTimeout(()=>els.forEach(el=>el.classList.add('in')),1500);
 }
 </script>
+<script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v&&!localStorage.getItem('bt-src'))localStorage.setItem('bt-src',v.slice(0,40));if(!v&&!localStorage.getItem('bt-src')&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)localStorage.setItem('bt-src',h);}}catch(e){}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body></html>

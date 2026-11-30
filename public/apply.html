@@ -81,6 +81,7 @@
         <div class="field"><span class="label">Roughly how many people work with you day to day?<span class="req">*</span></span>
           <ul class="choices cols"><li><label><input type="radio" name="teamSize" value="Just me">Just me</label></li><li><label><input type="radio" name="teamSize" value="2 to 5">2 to 5</label></li><li><label><input type="radio" name="teamSize" value="6 to 15">6 to 15</label></li><li><label><input type="radio" name="teamSize" value="More than 15">More than 15</label></li></ul></div>
         <div class="field"><label for="focus">In one line, what part of your work would you most like to improve?<span class="opt">optional</span></label><input id="focus" type="text" name="focus" maxlength="200" placeholder="For example: the monthly board report"></div>
+        <div class="field"><label for="heard">How did you hear about Builder Track?<span class="opt">optional</span></label><select id="heard" name="heard"><option value="">Choose one</option><option>A LinkedIn post</option><option>A message from Jitakshi</option><option>Volta (website, email or the screens)</option><option>Someone recommended it</option><option>My employer</option><option>A community or newsletter</option><option>Other</option></select></div>
       </div>
 
       <div class="block">
@@ -118,6 +119,7 @@ document.getElementById('f').addEventListener('submit',async e=>{
   const err=document.getElementById('err');
   if(missing.length){ err.style.display='block'; err.textContent='Please fill in: '+missing.join(', ')+'.'; err.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   err.style.display='none'; const b=document.getElementById('submit'); b.disabled=true; b.textContent='Sending...';
+  try{ a.source=localStorage.getItem('bt-src')||(document.referrer&&new URL(document.referrer).hostname!==location.hostname?new URL(document.referrer).hostname:'')||''; }catch(x){}
   try{
     const r=await fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});
     if(!r.ok){ const j=await r.json().catch(()=>({})); throw new Error(j.error||'Something went wrong'); }
@@ -125,5 +127,6 @@ document.getElementById('f').addEventListener('submit',async e=>{
   }catch(ex){ err.style.display='block'; err.textContent=ex.message+'. Please try again, or email creativej.me@gmail.com.'; b.disabled=false; b.textContent='Submit application'; }
 });
 </script>
+<script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v&&!localStorage.getItem('bt-src'))localStorage.setItem('bt-src',v.slice(0,40));if(!v&&!localStorage.getItem('bt-src')&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)localStorage.setItem('bt-src',h);}}catch(e){}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body></html>

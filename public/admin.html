@@ -144,6 +144,8 @@ const SHEET_COLS=[
   ['teamSize','Works with',a=>a.answers.teamSize],
   ['focus','Wants to improve',a=>a.answers.focus],
   ['payer','Cost covered by',a=>a.answers.payer],
+  ['heard','Heard via',a=>a.answers.heard||''],
+  ['source','Link source',a=>a.answers.source||''],
   ['email','Email',a=>a.answers.email],
   ['linkedin','LinkedIn',a=>a.answers.linkedin],
   ['prepAt','Step two',a=>a.prepAt?a.prepAt.slice(0,10):''],
@@ -239,7 +241,7 @@ function open(id,scroll=true){
   <div class="cols"><div class="ans">
     ${q('Years in field','years')}${q('Works with day to day','teamSize')}${q('Wants to improve','focus')}${q('Responsible for','responsibility')}
     ${q('The problem','problem')}${q('What it costs today','cost')}
-    ${q('Who covers the cost','payer')}${q('Approver','approverName')}${q('Approver email','approverEmail')}
+    ${q('Who covers the cost','payer')}${q('Heard about it via','heard')}${q('Link source','source')}${q('Approver','approverName')}${q('Approver email','approverEmail')}
     <h3 style="margin-top:22px;border-top:1px solid var(--line);padding-top:14px">Step two ${a.prep?'<span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">answered '+fmt(a.prepAt)+'</span>':'<span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">not sent or not answered yet</span>'}</h3>
     ${a.prep?`<h3>The problem</h3><p>${esc(a.prep.problem||'')}</p><h3>What it costs today</h3><p>${esc(a.prep.cost||'')}</p><h3>Solved looks like</h3><p>${esc(a.prep.solved)}</p><h3>AI tools used</h3><p>${esc(a.prep.tools.join(', '))}</p><h3>Company data</h3><p>${esc(a.prep.data)}</p><h3>After the program</h3><p>${esc(a.prep.buildNext)}</p>${a.prep.approverName?`<h3>Approver</h3><p>${esc(a.prep.approverName)} (${esc(a.prep.approverEmail)})</p>`:''}`:''}
     ${q('Solved looks like','solved')}${q('AI tools used','tools')}${q('Company data','data')}${q('After the program','buildNext')}
@@ -282,7 +284,7 @@ function open(id,scroll=true){
   if(scroll) d.scrollIntoView({behavior:'smooth'});
 }
 document.getElementById('export').onclick=()=>{
-  const cols=['fullName','email','organization','role','years','teamSize','focus','linkedin','payer'];
+  const cols=['fullName','email','organization','role','years','teamSize','focus','linkedin','payer','heard','source'];
   const rows=[['submitted','status','score','managerConfirmed',...cols].join(',')].concat(APPS.map(a=>[a.submittedAt,a.status,total(a),a.managerConfirmed,...cols.map(c=>{const v=a.answers[c];return '"'+String(Array.isArray(v)?v.join('; '):v??'').replace(/"/g,'""')+'"';})].join(',')));
   const b=new Blob([rows.join('\n')],{type:'text/csv'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='builder-track-applications.csv';l.click();
 };
