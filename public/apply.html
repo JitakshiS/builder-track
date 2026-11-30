@@ -119,6 +119,7 @@ document.getElementById('f').addEventListener('submit',async e=>{
   const err=document.getElementById('err');
   if(missing.length){ err.style.display='block'; err.textContent='Please fill in: '+missing.join(', ')+'.'; err.scrollIntoView({behavior:'smooth',block:'center'}); return; }
   err.style.display='none'; const b=document.getElementById('submit'); b.disabled=true; b.textContent='Sending...';
+  try{ var sq=new URLSearchParams(location.search).get('seat')||sessionStorage.getItem('bt-seat')||''; if(sq==='sponsored'||sq==='full') a.seat=sq; }catch(x){}
   try{ a.source=localStorage.getItem('bt-src')||(document.referrer&&new URL(document.referrer).hostname!==location.hostname?new URL(document.referrer).hostname:'')||''; }catch(x){}
   try{
     const r=await fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});
@@ -127,6 +128,7 @@ document.getElementById('f').addEventListener('submit',async e=>{
   }catch(ex){ err.style.display='block'; err.textContent=ex.message+'. Please try again, or email creativej.me@gmail.com.'; b.disabled=false; b.textContent='Submit application'; }
 });
 </script>
+<script>try{var sq0=new URLSearchParams(location.search).get('seat');if(sq0)sessionStorage.setItem('bt-seat',sq0);}catch(e){}</script>
 <script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v&&!localStorage.getItem('bt-src'))localStorage.setItem('bt-src',v.slice(0,40));if(!v&&!localStorage.getItem('bt-src')&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)localStorage.setItem('bt-src',h);}}catch(e){}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body></html>
