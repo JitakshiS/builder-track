@@ -276,51 +276,111 @@
   @media (max-width:980px){.trust.four{grid-template-columns:1fr 1fr}.trust.four div:nth-child(3){padding-left:0;border-left:none}}
   @media (max-width:560px){.trust.four{grid-template-columns:1fr}.trust.four div,.trust.four div + div{padding:18px 0;border-left:none}.trust.four div + div{border-top:1px solid var(--line)}}
   .weeks-cal{max-width:620px;margin-top:48px}
+
+  .hero .grid.hgrid{align-items:start}
+  .seat .done[hidden],.hform[hidden]{display:none}
+  .mcta{display:none;margin-top:24px}
+  @media (max-width:960px){.mcta{display:flex}}
+  .gains{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+  .gains .gk{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .gains ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .gains li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.45;color:var(--body)}
+  .gains li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+  @media (max-width:560px){.gains{grid-template-columns:1fr}}
+  .seat .incl{padding:12px 24px 0;font-size:13.5px;color:var(--muted)}
+  .seat .sum{padding:12px 24px 4px}
+  .seat .tot{border-top:none;padding-top:0;margin-top:0}
+  .hform{border-top:1px solid var(--line);margin-top:10px;padding:18px 24px 22px;display:grid;gap:12px}
+  .hform .ft{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.01em}
+  .hform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.hform .two{grid-template-columns:1fr}}
+  .hform .fd{display:grid;gap:5px;min-width:0}
+  .hform label{font-size:13px;font-weight:650;color:var(--ink)}
+  .hform label em{font-style:normal;font-weight:500;color:var(--muted)}
+  .hform input:not([type=checkbox]),.hform select{width:100%;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:12px;padding:10px 12px;appearance:none;-webkit-appearance:none}
+  .hform select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8278' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-right:34px}
+  .hform input:focus,.hform select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .hform .ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:500;color:var(--body);line-height:1.45}
+  .hform .ck input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--accent)}
+  .hform .btn{justify-content:center;width:100%}
+  .hform .after{font-size:13px;color:var(--muted);text-align:center}
+  .hform .error{display:none;background:var(--wash);color:var(--accent-deep);border-radius:12px;padding:10px 12px;font-size:14px}
+  .seat .done{padding:28px 24px 30px;display:grid;gap:10px;color:var(--accent);border-top:1px solid var(--line)}
+  .seat .done h3{color:var(--ink)}
+  .seat .done p{font-size:15px;color:var(--body)}
 </style></head>
 <body>
 
 <nav class="top"><div class="wrap">
   <a class="brand" href="#top"><span class="mark"></span>Builder Track <small>with Volta</small></a>
   <div class="links"><a href="#who">Who it's for</a><a href="#weeks">The eight weeks</a><a href="#cost">Cost</a><a href="#employers">For employers</a><a href="#apply-steps">How to apply</a></div>
-  <a class="btn" href="/apply">Apply free</a>
+  <a class="btn" href="#apply">Apply free</a>
 </div></nav>
 
-<header class="hero" id="top" style="padding-bottom:64px"><div class="wrap">
-  <div class="grid">
-    <div>
+<header class="hero" id="top" style="padding-bottom:72px"><div class="wrap">
+  <div class="grid hgrid">
+    <div class="hleft">
       <span class="eyebrow">For women in mid-career and senior roles &middot; 10 seats &middot; Volta, Halifax</span>
       <h1>Become the woman who <span>brings AI to your team.</span></h1>
-      <p class="lead">Eight weeks of hands-on mentorship in an intimate cohort of 10. You learn AI, build a working tool for a real task at work, and roll it out to your team by March 31. No coding needed.</p>
+      <p class="lead">Eight weeks of hands-on mentorship in an intimate cohort of 10, at Volta from February 9 to March 31. No coding needed.</p>
+      <div class="gains">
+        <div><span class="gk">For you</span><ul>
+          <li>Learn AI hands-on, with help in every session and a one-on-one with Jitakshi each week.</li>
+          <li>Build a working AI tool on your own work.</li>
+          <li>Become the person your team turns to for AI, a skill that goes with you into every role.</li></ul></div>
+        <div><span class="gk">For your organization</span><ul>
+          <li>A working tool on a problem your team already has, rolled out by March 31.</li>
+          <li>Someone in-house who can build the next one.</li>
+          <li>A demo night on March 31 where you see it live.</li></ul></div>
+      </div>
       <p class="heroproof"><b>10 of 10</b> women in our last cohort at Volta shipped a working app. None had written code before.</p>
-      <div class="cta"><a class="btn" href="/apply">Apply free in 2 minutes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="#weeks">See how it works</a></div>
-            <p class="meta">Applications close Friday, December 11. Tuesday and Wednesday evenings, 5:30 to 8:00 pm.</p>
+      <p class="meta">Applications close Friday, December 11. Tuesday and Wednesday evenings, 5:30 to 8:00 pm.</p>
+      <div class="mcta"><a class="btn" href="#seat">Apply in 2 minutes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
     </div>
-    <div class="seat" id="seat" aria-live="polite">
+
+    <div class="seat" id="seat">
       <div class="hd"><b>Your seat &middot; Builder Track</b><span>Feb 9 to Mar 31, 2027</span></div>
-      <ul class="items">
-        <li>Eight weeks of hands-on mentorship<em>Included</em></li>
-        <li>16 evening sessions at Volta<em>Included</em></li>
-        <li>A one-on-one with Jitakshi every week<em>Included</em></li>
-        <li>Demo night and certificate<em>Included</em></li>
-      </ul>
+      <p class="incl">16 evenings at Volta &middot; a weekly one-on-one &middot; demo night and certificate</p>
       <div class="code">
         <p>Volta sponsors half of every seat. Apply it here.</p>
         <div class="f"><span>VOLTA-SPONSORED</span><button type="button" id="applyspon">Apply</button></div>
         <div class="ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Volta is sponsoring half your seat<button type="button" id="removespon">Pay full price</button></div>
       </div>
       <div class="sum">
-        <div><span>Full seat</span><span>$2,200</span></div>
-        <div class="disc"><span>Volta sponsorship</span><span>&minus;$1,100</span></div>
         <div class="tot"><span>You pay</span><b><s>$2,200</s><span id="amt">$2,200</span><small>+ HST</small></b></div>
       </div>
-      <div class="go"><a class="btn" id="seatgo" href="/apply?seat=full">Apply free in 2 minutes</a><p>Nothing to pay today. You pay only if you&rsquo;re accepted.</p></div>
+
+      <form id="apply" class="hform" novalidate>
+        <p class="ft">Apply in 2 minutes</p>
+        <input type="hidden" name="seat" id="seatval" value="full">
+        <div class="two">
+          <div class="fd"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name"></div>
+          <div class="fd"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email"></div>
+        </div>
+        <div class="two">
+          <div class="fd"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization"></div>
+          <div class="fd"><label for="role">Your role or title</label><input id="role" name="role" autocomplete="organization-title"></div>
+        </div>
+        <div class="two">
+          <div class="fd"><label for="years">Years in your field</label><select id="years" name="years"><option value="">Choose</option><option>Under 5 years</option><option>5 to 10 years</option><option>10 to 20 years</option><option>Over 20 years</option></select></div>
+          <div class="fd"><label for="teamSize">People you work with</label><select id="teamSize" name="teamSize"><option value="">Choose</option><option>Just me</option><option>2 to 5</option><option>6 to 15</option><option>More than 15</option></select></div>
+        </div>
+        <div class="fd"><label for="payer">Who would cover the cost?</label><select id="payer" name="payer"><option value="">Choose</option><option value="My organization">My organization</option><option value="Myself">Myself</option><option value="Not sure yet">Not sure yet. I need to ask.</option></select></div>
+        <div class="fd"><label for="linkedin">LinkedIn profile <em>optional</em></label><input id="linkedin" name="linkedin" placeholder="linkedin.com/in/..."></div>
+        <div class="fd"><label for="focus">What part of your work would you most like to improve? <em>optional</em></label><input id="focus" name="focus" maxlength="200" placeholder="For example: the monthly board report"></div>
+        <div class="fd"><label for="heard">How did you hear about it? <em>optional</em></label><select id="heard" name="heard"><option value="">Choose one</option><option>A LinkedIn post</option><option>A message from Jitakshi</option><option>Volta (website, email or the screens)</option><option>Someone recommended it</option><option>My employer</option><option>A community or newsletter</option><option>Other</option></select></div>
+        <label class="ck"><input type="checkbox" name="commit" value="ready">I can attend every session (Tuesdays and Wednesdays, 5:30 to 8:00 pm, February 9 to March 31), build for about four hours a week, and present my tool on demo night.</label>
+        <label class="ck"><input type="checkbox" name="commit" value="accurate">The information here is accurate, and you can contact me about my application.</label>
+        <div class="error" id="err" role="alert"></div>
+        <button class="btn" type="submit" id="submit">Submit application</button>
+        <p class="after">Nothing to pay today. You pay only if you&rsquo;re accepted.</p>
+      </form>
+      <div class="done" id="done" hidden>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
+        <h3>Thank you. Your application is in.</h3>
+        <p>A confirmation is on its way to your inbox. Jitakshi reads every application. If you're selected for the next step, you'll get an email with a few questions about what you'd build. Everyone hears back by Friday, December 18.</p>
+      </div>
     </div>
-  </div>
-  <div class="trust four">
-    <div><span class="k">Hands-on mentorship</span><p>Help in every session, and a 30-minute one-on-one with Jitakshi each week.</p></div>
-    <div><span class="k">A tool your team uses</span><p>You build for a real task at work and roll it out to your team by March 31.</p></div>
-    <div><span class="k">Skills for your whole career</span><p>You learn what AI can do for your work and how to build the next tool yourself.</p></div>
-    <div><span class="k">An intimate cohort of 10</span><p>Ten women at your level, in the same room at Volta, two evenings a week.</p></div>
   </div>
 </div></header>
 
@@ -394,7 +454,7 @@
     <figure class="q"><blockquote>"Brainstorming with a room full of brilliant women, debating ideas, and building impactful products."</blockquote><figcaption><img src="/p-peike.png" alt=""><div><b>Peike Cong</b><span>Volta AI Sprint participant</span></div></figcaption></figure>
   </div>
   <p class="qnote">From the Volta AI Sprint, 2026, in participants' own words on LinkedIn.</p>
-  <div class="midcta reveal"><a class="btn" href="/apply">Apply free in 2 minutes</a><span>Applications close Friday, December 11.</span></div>
+  <div class="midcta reveal"><a class="btn" href="#apply">Apply free in 2 minutes</a><span>Applications close Friday, December 11.</span></div>
 </div></section>
 <section class="dark" id="weeks"><div class="wrap">
   <div class="reveal" style="max-width:760px">
@@ -413,7 +473,7 @@
     <div class="day"><span>Wednesday, 5:30 pm</span><b>Build clinic</b><p>You work on your own tool with hands-on help in the room.</p></div>
     <div class="day"><span>In between</span><b>Build and check in</b><p>About four hours of building, and a 30-minute one-on-one, usually inside a working day.</p></div>
   </div>
-  <div class="midcta dark-cta reveal"><a class="btn" href="/apply">Apply free in 2 minutes</a><span>Volta sponsors half of every seat.</span></div>
+  <div class="midcta dark-cta reveal"><a class="btn" href="#apply">Apply free in 2 minutes</a><span>Volta sponsors half of every seat.</span></div>
 
   <div class="weeks-cal"><div class="season" aria-label="The sixteen sessions, February 9 to March 31">
       <div class="top"><b>Sixteen evenings at Volta</b><span>Feb 9 to Mar 31, 2027</span></div>
@@ -448,7 +508,7 @@
   <div class="cmp reveal">
     <div class="opt"><span class="k">Hire someone to build it</span><b class="num">~$10,000</b><p>A custom tool for one problem, built by a specialist. It works, but you can&rsquo;t change it or build the next one yourself.</p></div>
     <div class="opt"><span class="k">Learn from videos on your own</span><b>Your evenings, alone</b><p>Cheap or free, but no help when you&rsquo;re stuck, no real problem to solve, and no tool at the end.</p></div>
-    <div class="opt best"><span class="k">Builder Track</span><b class="num"><s>$2,200</s> $1,100</b><p>A working tool built on your own problem, your team using it, and the skills to build the next one. Volta sponsors half.</p><a class="btn cream" href="/apply">Apply free in 2 minutes</a></div>
+    <div class="opt best"><span class="k">Builder Track</span><b class="num"><s>$2,200</s> $1,100</b><p>A working tool built on your own problem, your team using it, and the skills to build the next one. Volta sponsors half.</p><a class="btn cream" href="#apply">Apply free in 2 minutes</a></div>
   </div>
 </div></section>
 <section class="cost" id="cost"><div class="wrap">
@@ -508,7 +568,7 @@
 <section class="howapply" id="apply-steps"><div class="wrap">
   <div class="head2 reveal">
     <div><span class="eyebrow">How applying works</span><h2>Four steps, and the first takes two minutes.</h2></div>
-    <a class="btn" href="/apply">Apply free in 2 minutes</a>
+    <a class="btn" href="#apply">Apply free in 2 minutes</a>
   </div>
   <ol class="flow reveal">
     <li><b class="num">1</b><h3>Apply</h3><p>Who you are, your role and team, and who would cover the cost. Two minutes.</p><span>By December 11</span></li>
@@ -539,7 +599,7 @@
 <section class="final"><div class="wrap">
   <h2>Ten seats. Applications close Friday, December 11.</h2>
   <p>The application takes about two minutes. Selected applicants answer a few questions about their problem, a small group is invited to a call, and everyone hears back by December 18.</p>
-  <div class="cta"><a class="btn cream" href="/apply">Claim your seat, free to apply</a><a class="btn ghost" href="#employers">For employers</a></div>
+  <div class="cta"><a class="btn cream" href="#apply">Claim your seat, free to apply</a><a class="btn ghost" href="#employers">For employers</a></div>
 </div></section>
 
 <footer class="site"><div class="wrap"><span>Builder Track, with Volta &middot; Halifax</span><span>Questions: <a href="mailto:creativej.me@gmail.com">creativej.me@gmail.com</a></span></div></footer>
@@ -556,9 +616,29 @@ if('IntersectionObserver' in window && !location.search.includes('static')){
 <script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v&&!localStorage.getItem('bt-src'))localStorage.setItem('bt-src',v.slice(0,40));if(!v&&!localStorage.getItem('bt-src')&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)localStorage.setItem('bt-src',h);}}catch(e){}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>
-(function(){var c=document.getElementById('seat'),a=document.getElementById('applyspon'),r=document.getElementById('removespon'),amt=document.getElementById('amt'),go=document.getElementById('seatgo');
-function set(on){c.classList.toggle('on',on);amt.textContent=on?'$1,100':'$2,200';go.href='/apply?seat='+(on?'sponsored':'full');c.classList.remove('pop');void c.offsetWidth;if(on)c.classList.add('pop');}
-a.addEventListener('click',function(){set(true)});r.addEventListener('click',function(){set(false)});
+(function(){var c=document.getElementById('seat'),amt=document.getElementById('amt'),sv=document.getElementById('seatval');
+function set(on){c.classList.toggle('on',on);amt.textContent=on?'$1,100':'$2,200';sv.value=on?'sponsored':'full';c.classList.remove('pop');void c.offsetWidth;if(on)c.classList.add('pop');}
+document.getElementById('applyspon').addEventListener('click',function(){set(true)});
+document.getElementById('removespon').addEventListener('click',function(){set(false)});
+var LABELS={fullName:'your name',email:'your email',organization:'your organization',role:'your role',years:'years in your field',teamSize:'people you work with',payer:'who would cover the cost'};
+var f=document.getElementById('apply');
+f.addEventListener('submit',async function(e){
+  e.preventDefault();
+  var fd=new FormData(f),a={};
+  for(var [k,v] of fd.entries()){ if(k==='commit'){(a[k]=a[k]||[]).push(v);} else a[k]=String(v).trim(); }
+  var missing=Object.keys(LABELS).filter(function(k){return !a[k]}).map(function(k){return LABELS[k]});
+  var cm=a.commit||[]; if(cm.indexOf('ready')<0) missing.push('the attendance tick'); if(cm.indexOf('accurate')<0) missing.push('the last tick');
+  var err=document.getElementById('err');
+  if(missing.length){err.style.display='block';err.textContent='Please fill in: '+missing.join(', ')+'.';return;}
+  err.style.display='none';
+  try{ a.source=localStorage.getItem('bt-src')||(document.referrer&&new URL(document.referrer).hostname!==location.hostname?new URL(document.referrer).hostname:'')||''; }catch(x){}
+  var b=document.getElementById('submit'); b.disabled=true; b.textContent='Sending...';
+  try{
+    var r=await fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});
+    if(!r.ok){var j=await r.json().catch(function(){return {}});throw new Error(j.error||'Something went wrong');}
+    f.hidden=true; document.getElementById('done').hidden=false; c.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(ex){err.style.display='block';err.textContent=ex.message+'. Please try again, or email creativej.me@gmail.com.';b.disabled=false;b.textContent='Submit application';}
+});
 })();
 </script>
 </body></html>
