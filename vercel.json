@@ -9,11 +9,6 @@
       "source": "/for-employers",
       "destination": "/#employers",
       "permanent": false
-    },
-    {
-      "source": "/preview",
-      "destination": "/",
-      "permanent": false
     }
   ],
   "headers": [

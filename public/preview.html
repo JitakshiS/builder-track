@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Builder Track</title>
+<meta name="description" content="An eight-week program at Volta for experienced women who build an AI tool for a real problem at work and get their team using it.">
+<meta property="og:title" content="Builder Track, with Volta">
+<meta property="og:description" content="Eight weeks, ten women, one real problem each. Build an AI tool for your work and get your team using it. Applications close December 11.">
+<link rel="preconnect" href="https://rsms.me"><link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .hero{padding:72px 0 0;position:relative}
+  .hero .grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center}
+  .hero h1{font-size:clamp(38px,4.4vw,62px);line-height:1.02;max-width:13ch}
+  .hero h1 span{color:var(--accent)}
+  .hero .lead{margin-top:28px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+  .hero .meta{margin-top:20px;color:var(--muted);font-size:15px}
+  @media (max-width:960px){.hero .grid{grid-template-columns:minmax(0,1fr);gap:56px}}
+
+  .season{position:relative;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:26px 26px 22px;border:1px solid var(--line)}
+  .season .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .season .top b{color:var(--ink);font-size:17px;letter-spacing:-0.01em}
+  .season .top span{color:var(--muted);font-size:13.5px}
+  .weeks{display:grid;gap:6px}
+  .wk{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(0,1fr) 74px;gap:6px;align-items:center}
+  .wk .n{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .wk .d{min-width:0;overflow:hidden;height:34px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12.5px;color:var(--body);white-space:nowrap}
+  .wk .d i{width:8px;height:8px;border-radius:50%;background:var(--line-strong);flex:none}
+  .wk .ph{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .wk.choose .d i{background:#e2b49e}.wk.build .d i{background:#d47d5c}.wk.roll .d i{background:var(--accent)}
+  .wk.choose .ph{color:#b98a73}.wk.build .ph{color:#c0663f}.wk.roll .ph{color:var(--accent)}
+  .wk.demo .d.last{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}
+  .wk.demo .d.last i{background:#fff}
+  .wk.demo .ph{color:var(--ink)}
+  .tag{position:absolute;background:var(--ink);color:var(--on-dark);border-radius:14px;padding:12px 14px;box-shadow:0 24px 40px -22px rgba(26,24,20,.7);font-size:13px;line-height:1.35;width:210px;animation:bob 7s ease-in-out infinite;z-index:2}
+  .tag b{display:block;font-size:14.5px;color:#fff;margin-top:2px}
+  .tag small{color:var(--on-dark-3);font-weight:600;letter-spacing:.03em;text-transform:uppercase;font-size:11px}
+  .tag .bar{height:6px;border-radius:999px;background:rgba(246,241,231,.15);margin-top:9px;overflow:hidden}
+  .tag .bar i{display:block;height:100%;width:64%;background:var(--accent);border-radius:999px}
+  .tag.a{left:-30px;bottom:-62px;rotate:-3deg}
+  .tag.b{right:-20px;bottom:-74px;animation-delay:-3s;rotate:2.5deg;background:var(--accent)}
+  .tag.b small{color:#f7d3c4}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -9px}}
+  @media (max-width:1100px){.tag.a{left:-10px}}
+  @media (max-width:960px){.tag.a{left:10px}.tag.b{right:10px;bottom:-64px}}
+  @media (max-width:640px){.season{display:flex;flex-wrap:wrap;gap:0 8px}.season .top,.season .weeks{width:100%}.tag,.tag.a,.tag.b{position:static;flex:1 1 0;width:auto;margin-top:16px;rotate:0deg;animation:none;box-shadow:none}}
+  @media (max-width:520px){.wk{grid-template-columns:52px minmax(0,1fr) minmax(0,1fr)}.wk .n{white-space:nowrap;font-size:12px}.wk .ph{display:none}.wk .d{padding:0 8px;font-size:12px}.tag{width:160px;font-size:12px}.tag b{font-size:13px}.season{padding:22px 14px 18px}}
+  @media (prefers-reduced-motion:reduce){.tag{animation:none}}
+
+  .trust{margin-top:120px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .trust div{padding:26px 28px 6px 0}
+  .trust div + div{padding-left:28px;border-left:1px solid var(--line)}
+  .trust .k{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .trust .k::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+  .trust p{font-size:15.5px;color:var(--muted);max-width:34ch}
+  @media (max-width:820px){.trust{grid-template-columns:1fr}.trust div,.trust div + div{padding:20px 0;border-left:none}.trust div + div{border-top:1px solid var(--line)}}
+
+  .ticker{background:var(--ink);color:var(--on-dark);font-weight:600;font-size:15px;padding:16px 0;overflow:hidden;white-space:nowrap}
+  .ticker .track{display:inline-flex;gap:44px;padding-right:44px;animation:slide 38s linear infinite}
+  .ticker span{display:inline-flex;align-items:center;gap:14px}
+  .ticker span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
+
+  .split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:72px;align-items:start}
+  .split .lead{margin-top:22px}
+  @media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:36px}}
+  .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .list li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}
+  .list li b{font-size:14px;color:var(--accent);font-weight:700;padding-top:3px}
+  .aside{margin-top:22px;font-size:15px;color:var(--muted)}
+
+  .ideas{background:var(--panel)}
+  .head2{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+  .head2 > div{max-width:640px}
+  .head2 .lead{max-width:440px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+  .card{background:var(--card);border-radius:var(--r-lg);padding:28px;border:1px solid var(--line);transition:transform .2s ease,box-shadow .2s ease;display:flex;flex-direction:column;gap:10px;min-height:220px}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .card p{font-size:15.5px}
+  .card.fill{background:var(--accent);border-color:var(--accent)}
+  .card.fill h3{color:#fff}.card.fill p{color:#fbe2d8}.card.fill .k{color:#fbe2d8}
+  @media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.grid3{grid-template-columns:1fr}.card{min-height:0}}
+
+  .dark{background:var(--ink);color:var(--on-dark-2)}
+  .dark h2,.dark h3{color:var(--on-dark)}
+  .dark .eyebrow{color:#e98a68}
+  .phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--dark-line)}
+  .phase{padding:30px 26px 6px 0}
+  .phase + .phase{padding-left:26px;border-left:1px solid var(--dark-line)}
+  .phase .w{font-size:13px;font-weight:600;color:#e98a68}
+  .phase .big{font-size:56px;font-weight:800;letter-spacing:-0.025em;color:var(--on-dark);line-height:1;margin:14px 0 18px}
+  .phase p{font-size:15.5px;color:var(--on-dark-2);margin-top:10px}
+  @media (max-width:900px){.phases{grid-template-columns:1fr 1fr}.phase:nth-child(3){padding-left:0;border-left:none}.phase:nth-child(n+3){border-top:1px solid var(--dark-line);margin-top:24px}}
+  @media (max-width:560px){.phases{grid-template-columns:1fr}.phase,.phase + .phase{padding-left:0;border-left:none;border-top:1px solid var(--dark-line);margin-top:0}.phase:first-child{border-top:none}}
+  .rhythm{margin-top:64px;background:rgba(246,241,231,.05);border:1px solid var(--dark-line);border-radius:var(--r-lg);padding:32px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:28px}
+  .rhythm .day span{display:block;font-size:12.5px;font-weight:600;color:#e98a68;margin-bottom:8px}
+  .rhythm .day b{display:block;color:var(--on-dark);font-size:16px;margin-bottom:6px}
+  .rhythm .day p{font-size:15px}
+  @media (max-width:900px){.rhythm{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.rhythm{grid-template-columns:1fr;padding:24px}}
+
+  .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:56px}
+  .three .n{font-size:15px;font-weight:700;color:var(--accent);padding-bottom:16px;margin-bottom:20px;border-bottom:2px solid var(--ink)}
+  .three h3{font-size:24px;margin-bottom:10px}
+  .three p{font-size:16px}
+  @media (max-width:820px){.three{grid-template-columns:1fr;gap:36px}}
+
+  .cost{padding-top:24px}
+  .price{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .price .l{background:var(--accent);color:#fff;padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+  .price .l .eyebrow{color:#fbe2d8}
+  .spon{display:inline-flex;align-items:center;gap:12px;margin-top:22px;background:var(--wash);color:var(--accent-deep);border:1px solid rgba(193,74,38,.25);border-radius:999px;padding:10px 18px 10px 14px;font-size:15.5px;line-height:1.35}
+  .spon b{color:var(--accent-deep)}
+  .spon .dot{flex:none;width:10px;height:10px;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
+  .sponh{color:#fff;font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-0.025em;line-height:1.08;margin-bottom:24px;max-width:14ch}
+  .was{color:var(--muted);text-decoration-thickness:2px;margin-right:4px}
+  .pricebox{background:var(--on-dark);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 18px 30px -20px rgba(0,0,0,.45)}
+  .pricebox .row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 22px;border-bottom:1px solid var(--line);font-size:17px;color:var(--body)}
+  .pricebox .row s{font-size:26px;font-weight:700;color:var(--muted);text-decoration-thickness:3px;text-decoration-color:var(--accent)}
+  .pricebox .row.v b{font-size:24px;color:var(--accent)}
+  .pricebox .row.y{border-bottom:none;background:#fffdf8;padding:20px 22px}
+  .pricebox .row.y span{font-weight:700;color:var(--ink)}
+  .pricebox .row.y b{font-size:clamp(40px,4.4vw,56px);font-weight:800;letter-spacing:-0.025em;color:var(--ink);line-height:1}
+  .pricebox .row.y b sup{font-size:.45em;vertical-align:top;position:relative;top:.3em}
+  .pricebox .row.y b small{font-size:.38em;font-weight:600;color:var(--muted);letter-spacing:0}
+  .seatsplit{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;box-shadow:0 18px 30px -20px rgba(0,0,0,.45)}
+  .half{padding:18px 18px 16px;display:flex;flex-direction:column;gap:2px}
+  .half small{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .half b{font-size:clamp(36px,4vw,52px);font-weight:800;letter-spacing:-0.025em;line-height:1.05}
+  .half b sup{font-size:.45em;vertical-align:top;position:relative;top:.35em;margin-right:2px}
+  .half span{font-size:14px}
+  .half.v{background:rgba(255,255,255,.14);color:#fff}
+  .half.v small,.half.v span{color:#fbe2d8}
+  .half.y{background:var(--on-dark);color:var(--ink)}
+  .half.y small{color:var(--accent)}.half.y span{color:var(--muted)}
+  .price .amt{font-size:clamp(64px,8vw,104px);font-weight:800;letter-spacing:-0.025em;line-height:.95}
+  .price .amt sup{font-size:.36em;vertical-align:top;position:relative;top:.45em;margin-right:4px;font-weight:700}
+  .price .l p{color:#fbe2d8;font-size:16.5px;max-width:34ch;margin-top:16px}
+  .price .r{background:var(--card);padding:48px 44px}
+  .price .r h3{margin-bottom:18px}
+  .price ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .price li{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink);display:flex;gap:14px}
+  .price li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+  .price .note{margin-top:20px;font-size:14.5px;color:var(--muted)}
+  @media (max-width:860px){.price{grid-template-columns:1fr}.price .l,.price .r{padding:34px 26px}}
+
+  .emp{background:var(--panel)}
+  .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:52px}
+  .col{background:var(--card);border-radius:var(--r-lg);padding:30px 28px;border:1px solid var(--line)}
+  .col h3{margin-bottom:16px}
+  .col ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+  .col li{font-size:15.5px;line-height:1.5}
+  .col li b{color:var(--ink);font-weight:650}
+  .steps li{display:grid;grid-template-columns:78px 1fr;gap:10px}
+  .steps li span{color:var(--accent);font-weight:700;font-size:13.5px;padding-top:2px}
+  .emp .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;align-items:center}
+  .emp .actions .m{color:var(--muted);font-size:14.5px}
+  @media (max-width:900px){.cols3{grid-template-columns:1fr}}
+
+  .people .split{align-items:center}
+  .photo{aspect-ratio:4/5;border-radius:var(--r-lg);background:var(--panel) url(/jitakshi.jpg) 50% 20%/cover no-repeat;position:relative;max-width:440px;width:100%;box-shadow:var(--shadow)}
+  .photo span{position:absolute;left:18px;bottom:18px;background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink);font-weight:650;line-height:1.35;box-shadow:var(--shadow)}
+  .photo span small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+  .people .lead + .lead{margin-top:16px}
+
+  .faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+  .faqgrid .side{position:sticky;top:110px}
+  .faqgrid .side p{margin-top:18px;color:var(--muted);font-size:15.5px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;font-weight:650;color:var(--ink);padding:22px 0;display:flex;justify-content:space-between;gap:18px;align-items:center;font-size:17px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c14a26' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;border:1px solid var(--line);transition:transform .25s ease}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 48px 22px 0;font-size:16px}
+  @media (max-width:860px){.faqgrid{grid-template-columns:minmax(0,1fr);gap:28px}.faqgrid .side{position:static}details p{padding-right:0}}
+
+
+  .howapply .head2{align-items:center}
+  .flow{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:f;position:relative}
+  .flow::before{content:"";position:absolute;left:24px;right:24px;top:31px;height:2px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 6px,transparent 6px 12px)}
+  .flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px}
+  .flow li b{width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--on-dark);display:grid;place-items:center;font-size:18px;font-weight:800;margin-bottom:10px}
+  .flow li:first-child b{background:var(--accent)}
+  .flow li p{font-size:15.5px;flex:1}
+  .flow li span{font-size:13.5px;font-weight:650;color:var(--accent);padding-top:12px;border-top:1px solid var(--line)}
+  @media (max-width:900px){.flow{grid-template-columns:1fr 1fr}.flow::before{display:none}}
+  @media (max-width:560px){.flow{grid-template-columns:1fr}}
+  .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+  .pphoto{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3;background:var(--panel)}
+  .pphoto img{width:100%;height:100%;object-fit:cover;display:block}
+  .pphoto span{position:absolute;left:16px;bottom:16px;background:var(--card);color:var(--ink);font-weight:650;font-size:13.5px;border-radius:10px;padding:7px 12px}
+  .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--line)}
+  .pstats div{padding:18px 16px 0 0}
+  .pstats div + div{padding-left:16px;border-left:1px solid var(--line)}
+  .pstats b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:-0.025em;color:var(--accent);line-height:1}
+  .pstats span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+  .pbuilt{margin-top:24px;font-size:15.5px}
+  .pbuilt b{color:var(--ink)}
+  .quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:48px}
+  .qnote{margin-top:14px;font-size:13.5px;color:var(--muted)}
+  .q{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;position:relative}
+  .q::before{content:"";position:absolute;top:26px;right:28px;width:30px;height:24px;background:var(--wash);border-radius:6px 6px 6px 0}
+  .q blockquote{margin:0;font-size:19px;line-height:1.45;color:var(--ink);font-weight:550;letter-spacing:-0.01em;padding-right:36px}
+  .q.big{background:var(--ink);border-color:var(--ink)}
+  .q.big::before{background:var(--accent)}
+  .q.big blockquote{color:var(--on-dark);font-size:clamp(20px,2vw,26px)}
+  .q figcaption{display:flex;align-items:center;gap:12px}
+  .q figcaption img{width:44px;height:44px;border-radius:50%;flex:none}
+  .q figcaption b{display:block;color:var(--ink);font-size:15px}
+  .q figcaption span{color:var(--muted);font-size:14px}
+  .q.big figcaption b{color:var(--on-dark)}.q.big figcaption span{color:var(--on-dark-3)}
+  .midcta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:36px}
+  .midcta span{color:var(--muted);font-size:15px}
+  .dark-cta span{color:var(--on-dark-3)}
+  @media (max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr);gap:32px}.quotes{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:520px){.pstats{grid-template-columns:minmax(0,1fr)}.pstats div,.pstats div + div{padding:14px 0;border-left:none;border-bottom:1px solid var(--line)}}
+  .heroproof{margin-top:18px;font-size:16px;color:var(--body);padding-left:20px;position:relative}
+  .heroproof::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+  .heroproof b{color:var(--ink);white-space:nowrap}
+  .compare{padding-bottom:40px}
+  .cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px;align-items:stretch}
+  .opt{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 28px;display:flex;flex-direction:column;gap:12px}
+  .opt .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .opt b{font-size:34px;font-weight:800;letter-spacing:-0.025em;color:var(--ink);line-height:1.05}
+  .opt p{font-size:15.5px}
+  .opt s{color:var(--muted);font-size:.6em;font-weight:600;text-decoration-thickness:2px;margin-right:6px}
+  .opt.best{background:var(--ink);border-color:var(--ink);transform:translateY(-8px);box-shadow:var(--shadow)}
+  .opt.best .k{color:#e98a68}.opt.best b{color:var(--on-dark)}.opt.best p{color:var(--on-dark-2)}.opt.best s{color:var(--on-dark-3)}
+  .opt.best .btn{margin-top:auto;align-self:flex-start}
+  @media (max-width:900px){.cmp{grid-template-columns:minmax(0,1fr)}.opt.best{transform:none}}
+  .final{background:var(--accent);color:#fff;padding:120px 0;text-align:center}
+  .final h2{color:#fff;font-size:clamp(40px,6vw,76px);max-width:14ch;margin:0 auto}
+  .final p{color:#fbe2d8;margin:22px auto 0;max-width:520px;font-size:18px}
+  .final .cta{margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .final .btn.ghost{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);color:#fff}
+
+  .seat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+  .seat .hd{padding:22px 24px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .seat .hd b{font-size:17px;color:var(--ink);letter-spacing:-0.01em}
+  .seat .hd span{font-size:13.5px;color:var(--muted)}
+  .seat .items{list-style:none;margin:0;padding:8px 24px}
+  .seat .items li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:15px;color:var(--body);border-bottom:1px dashed var(--line)}
+  .seat .items li:last-child{border-bottom:none}
+  .seat .items li em{font-style:normal;font-size:13px;font-weight:650;color:var(--accent);white-space:nowrap}
+  .seat .code{margin:6px 24px 0;background:var(--wash);border:1px solid rgba(193,74,38,.25);border-radius:16px;padding:14px;display:grid;gap:10px}
+  .seat .code p{font-size:14.5px;color:var(--accent-deep);font-weight:600}
+  .seat .code .f{display:flex;gap:8px}
+  .seat .code .f span{flex:1;min-width:0;background:var(--card);border:1px dashed rgba(193,74,38,.45);border-radius:12px;padding:11px 14px;font-weight:700;letter-spacing:.06em;color:var(--ink);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seat .code button{appearance:none;border:0;border-radius:12px;background:var(--accent);color:#fff;font:700 15px inherit;font-family:inherit;padding:0 18px;cursor:pointer;white-space:nowrap}
+  .seat .code button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .seat .ok{display:none;align-items:center;gap:10px;font-size:15px;font-weight:650;color:var(--accent-deep)}
+  .seat .ok svg{flex:none}
+  .seat .ok button{margin-left:auto;background:none;border:0;color:var(--muted);font:600 13px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0}
+  .seat.on .ok{display:flex}.seat.on .code .f,.seat.on .code p{display:none}
+  .seat .sum{padding:16px 24px 6px;display:grid;gap:8px}
+  .seat .sum div{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--body)}
+  .seat .sum .disc{display:none;color:var(--accent);font-weight:650}
+  .seat.on .sum .disc{display:flex}
+  .seat .tot{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+  .seat .tot span{font-weight:700;color:var(--ink)}
+  .seat .tot b{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-0.025em;color:var(--ink);line-height:1;display:flex;align-items:baseline;gap:10px}
+  .seat .tot b s{font-size:.5em;color:var(--muted);font-weight:650;text-decoration-color:var(--accent);text-decoration-thickness:3px;display:none}
+  .seat.on .tot b s{display:inline}
+  .seat .tot b small{font-size:.4em;font-weight:600;color:var(--muted);letter-spacing:0}
+  .seat .go{padding:14px 24px 22px;display:grid;gap:10px}
+  .seat .go .btn{justify-content:center;width:100%}
+  .seat .go p{font-size:13.5px;color:var(--muted);text-align:center}
+  .seat.pop .tot b{animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.seat.pop .tot b{animation:none}}
+  .trust.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:980px){.trust.four{grid-template-columns:1fr 1fr}.trust.four div:nth-child(3){padding-left:0;border-left:none}}
+  @media (max-width:560px){.trust.four{grid-template-columns:1fr}.trust.four div,.trust.four div + div{padding:18px 0;border-left:none}.trust.four div + div{border-top:1px solid var(--line)}}
+  .weeks-cal{max-width:620px;margin-top:48px}
+
+  .hero .grid.hgrid{align-items:start}
+  .seat .done[hidden],.hform[hidden]{display:none}
+  .mcta{display:none;margin-top:24px}
+  @media (max-width:960px){.mcta{display:flex}}
+  .gains{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+  .gains .gk{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .gains ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .gains li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.45;color:var(--body)}
+  .gains li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+  @media (max-width:560px){.gains{grid-template-columns:1fr}}
+  .seat .incl{padding:12px 24px 0;font-size:13.5px;color:var(--muted)}
+  .seat .sum{padding:12px 24px 4px}
+  .seat .tot{border-top:none;padding-top:0;margin-top:0}
+  .hform{border-top:1px solid var(--line);margin-top:10px;padding:18px 24px 22px;display:grid;gap:12px}
+  .hform .ft{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-0.01em}
+  .hform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.hform .two{grid-template-columns:1fr}}
+  .hform .fd{display:grid;gap:5px;min-width:0}
+  .hform label{font-size:13px;font-weight:650;color:var(--ink)}
+  .hform label em{font-style:normal;font-weight:500;color:var(--muted)}
+  .hform input:not([type=checkbox]),.hform select{width:100%;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:12px;padding:10px 12px;appearance:none;-webkit-appearance:none}
+  .hform select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8278' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-right:34px}
+  .hform input:focus,.hform select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .hform .ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:500;color:var(--body);line-height:1.45}
+  .hform .ck input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--accent)}
+  .hform .btn{justify-content:center;width:100%}
+  .hform .after{font-size:13px;color:var(--muted);text-align:center}
+  .hform .error{display:none;background:var(--wash);color:var(--accent-deep);border-radius:12px;padding:10px 12px;font-size:14px}
+  .seat .done{padding:28px 24px 30px;display:grid;gap:10px;color:var(--accent);border-top:1px solid var(--line)}
+  .seat .done h3{color:var(--ink)}
+  .seat .done p{font-size:15px;color:var(--body)}
+
+  .bpills{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .bpills li{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 7px;font-size:15px;font-weight:650;color:var(--ink);box-shadow:0 10px 22px -18px rgba(26,24,20,.55);transition:transform .2s ease}
+  .bpills li:hover{transform:translateY(-2px)}
+  .bpills .pi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--wash);color:var(--accent);flex:none}
+  .bpills li.hot{background:var(--ink);border-color:var(--ink);color:var(--on-dark)}
+  .bpills li.hot .pi{background:var(--accent);color:#fff}
+  .forg{margin-top:22px;font-size:15.5px;color:var(--body);max-width:56ch}
+  .forg b{color:var(--ink)}
+  .coupon{position:relative;margin:14px 24px 0;display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;background:linear-gradient(135deg,#fff6f1,var(--wash));border:1px solid rgba(193,74,38,.28);border-radius:18px;overflow:visible;box-shadow:0 16px 30px -22px rgba(193,74,38,.7)}
+  .cstub{align-self:stretch;position:relative;overflow:hidden;border-radius:17px 0 0 17px;background:linear-gradient(160deg,#d8582f,var(--accent) 55%,var(--accent-deep));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;border-right:2px dashed rgba(255,255,255,.55)}
+  .cstub b{font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1}
+  .cstub span{font-size:13px;font-weight:800;letter-spacing:.14em;margin-top:2px}
+  .cstub::after{content:"";position:absolute;top:-40%;left:-60%;width:40%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(18deg);animation:sheen 3.2s ease-in-out 1s 2}
+  @keyframes sheen{to{left:140%}}
+  .cstub .ck{position:absolute;inset:0;display:grid;place-items:center;background:var(--accent-deep);opacity:0;transform:scale(.6);transition:all .35s ease}
+  .cstub .ck svg{width:38px;height:38px}
+  .coupon::before,.coupon::after{content:"";position:absolute;left:83px;width:18px;height:18px;border-radius:50%;background:var(--card);z-index:2}
+  .coupon::before{top:-10px;box-shadow:inset 0 -1px 0 rgba(193,74,38,.28)}
+  .coupon::after{bottom:-10px;box-shadow:inset 0 1px 0 rgba(193,74,38,.28)}
+  .cbody{padding:12px 10px 12px 16px;display:grid;gap:3px;min-width:0}
+  .ctag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .ctitle{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;line-height:1.25}
+  .cmeta{font-size:12.5px;color:var(--muted)}
+  .cmeta i{font-style:normal;font-weight:800;color:var(--ink);letter-spacing:.06em;border:1px dashed rgba(193,74,38,.55);border-radius:6px;padding:1px 6px;background:#fff}
+  .capply{margin-right:14px;appearance:none;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 14px inherit;font-family:inherit;padding:10px 16px;cursor:pointer;white-space:nowrap}
+  .capply:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .coupon.on .cstub .ck{opacity:1;transform:none}
+  .coupon.on .capply{background:var(--accent);pointer-events:none}
+  .confetti{position:absolute;right:40px;top:50%;pointer-events:none}
+  .confetti i{position:absolute;width:7px;height:7px;border-radius:2px;background:var(--accent);opacity:0}
+  .confetti i:nth-child(2n){background:#e98a68}.confetti i:nth-child(3n){background:var(--ink)}
+  .coupon.burst .confetti i{animation:conf .9s ease-out forwards}
+  .coupon.burst .confetti i:nth-child(1){--x:-60px;--y:-46px}.coupon.burst .confetti i:nth-child(2){--x:-20px;--y:-58px}.coupon.burst .confetti i:nth-child(3){--x:24px;--y:-50px}.coupon.burst .confetti i:nth-child(4){--x:50px;--y:-20px}
+  .coupon.burst .confetti i:nth-child(5){--x:44px;--y:30px}.coupon.burst .confetti i:nth-child(6){--x:-8px;--y:44px}.coupon.burst .confetti i:nth-child(7){--x:-52px;--y:26px}.coupon.burst .confetti i:nth-child(8){--x:-70px;--y:-8px}
+  @keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}}
+  @media (prefers-reduced-motion:reduce){.cstub::after,.coupon.burst .confetti i{animation:none}}
+  .cnote{display:none;margin:8px 24px 0;font-size:13px;font-weight:650;color:var(--accent-deep)}
+  .cnote button{background:none;border:0;padding:0;margin-left:6px;color:var(--muted);font:600 13px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+  .seat.on .cnote{display:block}
+  .seat .sum .save{display:none;justify-self:end;background:var(--accent);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;letter-spacing:.02em}
+  .seat.on .sum .save{display:inline-block}
+  .seat .sum{display:grid}
+  .hform .prog{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .hform .prog span{height:5px;border-radius:999px;background:var(--line)}
+  .hform .prog span.on{background:var(--accent)}
+  .hform .ft small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px;letter-spacing:0}
+  .hform .more{border:0}
+  .hform .more summary{cursor:pointer;font-size:13.5px;font-weight:650;color:var(--accent);padding:2px 0;list-style:none}
+  .hform .more summary::-webkit-details-marker{display:none}
+  .hform .more summary::after{display:none}
+  .hform .more summary em{font-style:normal;font-weight:500;color:var(--muted)}
+  .hform .more[open]{display:grid;gap:12px}
+  @media (max-width:420px){.coupon{grid-template-columns:76px minmax(0,1fr);margin:14px 16px 0}.coupon::before,.coupon::after{left:67px}.cstub{grid-row:1 / span 2}.capply{grid-column:2;margin:0 12px 12px 16px;justify-self:start}.bpills li{font-size:14px;padding:6px 14px 6px 6px}.bpills .pi{width:30px;height:30px}}
+
+  /* scroll story */
+  .story{--sbg:#f6f1e7;--sfg:#1a1814;--sbody:#4a4640;--sline:rgba(26,24,20,.16);position:relative;background:var(--sbg)}
+  .sstage{background:var(--sbg);color:var(--sfg)}
+  .swrap{max-width:1200px;margin:0 auto;padding:96px 24px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+  .stl{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;position:relative;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--sbody)}
+  .stl li{position:relative;padding-top:18px;opacity:.55;transition:opacity .3s ease;white-space:nowrap}
+  .stl li.on{opacity:1;color:var(--sfg)}
+  .stl-bar{position:absolute;left:0;right:0;top:4px;height:2px;background:var(--sline);border-radius:2px}
+  .stl-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#c14a26;border-radius:2px}
+  .stl-bar i::after{content:"";position:absolute;right:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:#c14a26;box-shadow:0 0 0 5px rgba(193,74,38,.18)}
+  .stext{display:grid;gap:56px}
+  .ch .chk{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c14a26;margin-bottom:14px}
+  .ch h2{font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-0.025em;color:var(--sfg);max-width:13ch}
+  .ch p{margin-top:18px;font-size:18px;line-height:1.55;color:var(--sbody);max-width:44ch}
+  .ch .btn{margin-top:28px}
+  .sviz{position:relative;width:100%;aspect-ratio:600/520}
+  .vbox{position:absolute;left:0;top:0;width:600px;height:520px;transform-origin:0 0}
+  .vlines{position:absolute;inset:0;width:600px;height:520px;overflow:visible}
+  .vlines path,.vlines line{fill:none;stroke:var(--sline);stroke-width:1.6;stroke-dasharray:5 6}
+  #l3 line{stroke:#c14a26;stroke-dasharray:none;stroke-width:2;opacity:.75}
+  #l5 line{stroke:#e98a68;stroke-dasharray:none;stroke-width:1.2;opacity:.6}
+  .tk{position:absolute;width:170px}
+  .tki{background:#fffdf8;border:1px solid rgba(26,24,20,.12);border-radius:16px;padding:12px 14px;box-shadow:0 14px 26px -20px rgba(26,24,20,.6);animation:drift 6s ease-in-out infinite}
+  .tk:nth-of-type(2n) .tki{animation-delay:-2s}.tk:nth-of-type(3n) .tki{animation-delay:-4s}
+  .tki b{display:block;font-size:14px;color:#1a1814;letter-spacing:-0.01em}
+  .tki small{display:block;font-size:12px;color:#8a8278;margin-top:2px;line-height:1.35}
+  .tkd{float:right;width:9px;height:9px;border-radius:50%;background:#c14a26;margin:4px 0 0 6px}
+  @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .you{position:absolute;left:262px;top:222px;width:76px;height:76px;border-radius:50%;background:#c14a26;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;box-shadow:0 0 0 10px rgba(193,74,38,.16),0 18px 30px -14px rgba(193,74,38,.8);z-index:5}
+  .win{position:absolute;left:150px;top:110px;width:300px;height:240px;background:#fffdf8;border:1px solid rgba(26,24,20,.14);border-radius:18px;box-shadow:0 30px 50px -28px rgba(26,24,20,.7);overflow:hidden;opacity:0;z-index:4}
+  .wbar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(26,24,20,.08);font-size:12px}
+  .wbar i{width:8px;height:8px;border-radius:50%;background:#e2d6c2}.wbar b{margin-left:6px;color:#1a1814}
+  .wbody{padding:12px;display:grid;gap:8px}
+  .wbody p{margin:0;font-size:12px;line-height:1.4;border-radius:12px;padding:8px 10px;max-width:86%}
+  .b1{justify-self:end;background:#c14a26;color:#fff;border-bottom-right-radius:4px}
+  .b2{background:#f3ecdf;color:#1a1814;border-bottom-left-radius:4px}
+  .wdoc{display:grid;gap:5px;padding:8px 10px;border:1px dashed rgba(193,74,38,.4);border-radius:10px}
+  .wdoc span{height:7px;border-radius:4px;background:#ede5d3}.wdoc span:nth-child(2){width:80%}.wdoc span:nth-child(3){width:60%}
+  .wprog{position:absolute;left:12px;right:12px;bottom:10px;height:5px;border-radius:9px;background:#ede5d3;overflow:hidden}
+  .wprog i{display:block;height:100%;width:0;background:#c14a26}
+  .av{position:absolute;width:44px;height:44px;border-radius:50%;background:#fffdf8;border:2px solid rgba(26,24,20,.18);display:grid;place-items:center;opacity:0;z-index:3}
+  .av i{width:16px;height:16px;border-radius:50%;background:#c9bfae;box-shadow:0 14px 0 -4px #c9bfae}
+  .av.lit{background:#c14a26;border-color:#c14a26}.av.lit i{background:#fff;box-shadow:0 14px 0 -4px #fff}
+  .cert{position:absolute;left:165px;top:245px;width:270px;padding:18px 20px;background:#fffdf8;border-radius:16px;border:1px solid rgba(26,24,20,.1);box-shadow:0 30px 50px -24px rgba(0,0,0,.55);opacity:0;z-index:6}
+  .cert small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c14a26}
+  .cert b{display:block;font-size:24px;letter-spacing:-0.02em;color:#1a1814;margin-top:6px}
+  .cert span{display:block;font-size:12.5px;color:#8a8278;margin-top:2px}
+  .cert .seal{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#e98a68 0 40%,#c14a26 41%);box-shadow:0 0 0 4px #f7e3d9}
+  .seats{position:absolute;left:60px;top:440px;width:480px;display:flex;justify-content:space-between;opacity:0;z-index:5}
+  .seats span{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff}
+  .seats .me{background:#fff;color:#c14a26;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+  .on{position:absolute;width:14px;height:14px;border-radius:50%;background:#e98a68;opacity:0;z-index:2}
+  .js-story .story{height:620vh}
+  .js-story .sstage{position:sticky;top:0;height:100vh;overflow:hidden}
+  .js-story .swrap{height:100vh;padding-top:84px;padding-bottom:40px;grid-template-rows:auto 1fr}
+  .js-story .stext{position:relative;display:block;height:100%}
+  .js-story .ch{position:absolute;left:0;right:0;top:50%;opacity:0;visibility:hidden}
+  .js-story .ch[data-i="0"]{opacity:1;visibility:visible}
+  .js-story .sviz{align-self:center}
+  html:not(.js-story) .sviz{display:none}
+  @media (max-width:900px){
+    .swrap{grid-template-columns:minmax(0,1fr);gap:16px}
+    .stl li:not(.on){font-size:0}.stl li:not(.on)::before{content:'';display:block;width:1px;height:1px}
+    .js-story .swrap{grid-template-rows:auto minmax(0,1fr) auto;padding-top:76px}
+    .js-story .sviz{grid-row:2;width:min(100%,50vh);aspect-ratio:600/520;height:auto;justify-self:center}
+    .js-story .stext{grid-row:3;height:36vh}
+    .js-story .ch{top:0}
+    .ch h2{font-size:clamp(28px,8vw,40px)}.ch p{font-size:16px;margin-top:10px}
+    .stl{font-size:10.5px}.stl li:nth-child(n){letter-spacing:0}
+  }
+  .sprog{position:fixed;left:0;top:0;height:3px;width:0;background:#c14a26;z-index:100}
+  #tk0{left:40px;top:40px}#tk1{left:350px;top:24px}#tk2{left:420px;top:170px}#tk3{left:10px;top:290px}#tk4{left:400px;top:360px}#tk5{left:90px;top:440px}#av0{left:278px;top:8px}#av1{left:437px;top:68px}#av2{left:503px;top:213px}#av3{left:437px;top:358px}#av4{left:278px;top:418px}#av5{left:119px;top:358px}#av6{left:53px;top:213px}#av7{left:119px;top:68px}#on0{left:458px;top:247px}#on1{left:442px;top:298px}#on2{left:449px;top:345px}#on3{left:440px;top:376px}#on4{left:392px;top:402px}#on5{left:332px;top:392px}#on6{left:264px;top:461px}#on7{left:236px;top:399px}#on8{left:127px;top:415px}#on9{left:132px;top:343px}#on10{left:141px;top:277px}#on11{left:115px;top:239px}#on12{left:134px;top:224px}#on13{left:93px;top:148px}#on14{left:145px;top:121px}#on15{left:221px;top:97px}#on16{left:273px;top:114px}#on17{left:299px;top:100px}#on18{left:381px;top:98px}#on19{left:422px;top:106px}#on20{left:443px;top:164px}#on21{left:508px;top:211px}
+</style></head>
+<body><div class="sprog" id="sprog"></div>
+
+<nav class="top"><div class="wrap">
+  <a class="brand" href="#top"><span class="mark"></span>Builder Track <small>with Volta</small></a>
+  <div class="links"><a href="#who">Who it's for</a><a href="#weeks">The eight weeks</a><a href="#seat">Your seat</a><a href="#employers">For employers</a><a href="#apply-steps">How to apply</a></div>
+  <a class="btn" href="#apply">Apply free</a>
+</div></nav>
+
+<header class="hero" id="top" style="padding-bottom:72px"><div class="wrap">
+  <div class="grid hgrid">
+    <div class="hleft">
+      <span class="eyebrow">For women in mid-career and senior roles &middot; 10 seats &middot; Volta, Halifax</span>
+      <h1>Become the woman who <span>brings AI to your team.</span></h1>
+      <p class="lead">Eight weeks at Volta, February 9 to March 31. You learn AI by building a working tool for a real task on your team, with hands-on help in the room. No coding needed.</p>
+      <ul class="bpills" aria-label="What you get"><li class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span><span>Upskill in AI</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span>Learn by doing</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span>In person, hands-on help</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>Weekly one-on-one mentorship</span></li><li class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span>Certificate for your credentials</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="9" cy="15" r="2"/><circle cx="15" cy="15" r="2"/></svg></span><span>An intimate cohort of 10</span></li></ul>
+      <p class="forg"><b>For your organization:</b> a working AI tool on a real problem, rolled out by March 31, and someone in-house who can build the next one.</p>
+      <p class="heroproof"><b>10 of 10</b> women in our last cohort at Volta shipped a working app. None had written code before.</p>
+      <div class="mcta"><a class="btn" href="#seat">Apply in 2 minutes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+    </div>
+
+    <div class="seat" id="seat">
+      <div class="hd"><b>Your seat &middot; Builder Track</b><span>Feb 9 to Mar 31, 2027</span></div>
+      <p class="incl">16 evenings at Volta &middot; weekly one-on-one &middot; certificate of completion</p>
+
+      <div class="coupon" id="coupon">
+        <div class="cstub"><b>50%</b><span>OFF</span><i class="ck" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+        <div class="cbody">
+          <span class="ctag">Exclusive &middot; Founding cohort</span>
+          <b class="ctitle">Volta sponsors half your seat</b>
+          <span class="cmeta">Code <i>VOLTA50</i> &middot; Valid until Dec 11</span>
+        </div>
+        <button type="button" class="capply" id="applyspon">Apply</button>
+        <span class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <p class="cnote" id="cnote">Offer applied. <button type="button" id="removespon">Remove</button></p>
+
+      <div class="sum">
+        <div><span>Seat</span><span>$2,200</span></div>
+        <div class="disc"><span>Volta founding partner offer</span><span>&minus;$1,100</span></div>
+        <div class="tot"><span>You pay</span><b><s>$2,200</s><span id="amt">$2,200</span><small>+ HST</small></b></div>
+        <span class="save" id="save">You save $1,100</span>
+      </div>
+
+      <form id="s1" class="hform" novalidate>
+        <div class="prog"><span class="on"></span><span></span></div>
+        <p class="ft">Apply in 2 minutes <small>Step 1 of 2</small></p>
+        <div class="fd"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name"></div>
+        <div class="fd"><label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" inputmode="email"></div>
+        <div class="fd"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization"></div>
+        <div class="error" id="err1" role="alert"></div>
+        <button class="btn" type="submit" id="go1">Continue</button>
+        <p class="after">Free to apply. Nothing to pay today.</p>
+      </form>
+
+      <form id="s2" class="hform" novalidate hidden>
+        <div class="prog"><span class="on"></span><span class="on"></span></div>
+        <p class="ft"><span id="hi">Thanks!</span> A few quick questions <small>Step 2 of 2</small></p>
+        <div class="fd"><label for="role">Your role or title</label><input id="role" name="role" autocomplete="organization-title"></div>
+        <div class="two">
+          <div class="fd"><label for="years">Years in your field</label><select id="years" name="years"><option value="">Choose</option><option>Under 5 years</option><option>5 to 10 years</option><option>10 to 20 years</option><option>Over 20 years</option></select></div>
+          <div class="fd"><label for="teamSize">People you work with</label><select id="teamSize" name="teamSize"><option value="">Choose</option><option>Just me</option><option>2 to 5</option><option>6 to 15</option><option>More than 15</option></select></div>
+        </div>
+        <div class="fd"><label for="payer">Who would cover the cost?</label><select id="payer" name="payer"><option value="">Choose</option><option value="My organization">My organization</option><option value="Myself">Myself</option><option value="Not sure yet">Not sure yet. I need to ask.</option></select></div>
+        <div class="fd"><label for="focus">What part of your work would you most like to improve? <em>optional</em></label><input id="focus" name="focus" maxlength="200" placeholder="For example: the monthly board report"></div>
+        <details class="more"><summary>Add LinkedIn and how you heard about it <em>optional</em></summary>
+          <div class="fd"><label for="linkedin">LinkedIn profile</label><input id="linkedin" name="linkedin" placeholder="linkedin.com/in/..."></div>
+          <div class="fd"><label for="heard">How did you hear about it?</label><select id="heard" name="heard"><option value="">Choose one</option><option>A LinkedIn post</option><option>A message from Jitakshi</option><option>Volta (website, email or the screens)</option><option>Someone recommended it</option><option>My employer</option><option>A community or newsletter</option><option>Other</option></select></div>
+        </details>
+        <label class="ck"><input type="checkbox" name="commit" value="ready">I can attend every session (Tuesdays and Wednesdays, 5:30 to 8:00 pm, February 9 to March 31), build for about four hours a week, and present my tool on demo night.</label>
+        <label class="ck"><input type="checkbox" name="commit" value="accurate">The information here is accurate, and you can contact me about my application.</label>
+        <div class="error" id="err2" role="alert"></div>
+        <button class="btn" type="submit" id="go2">Submit application</button>
+        <p class="after">Nothing to pay today. You pay only if you&rsquo;re accepted.</p>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
+        <h3>Thank you. Your application is in.</h3>
+        <p>A confirmation is on its way to your inbox. Jitakshi reads every application. If it looks like a fit, you'll get an email with a link to book a 20-minute call with her. Everyone hears back by Friday, December 18.</p>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>No coding background needed</span><span>Your problem, your tool</span><span>Ten women, one room, eight weeks</span><span>Hands-on help every week</span><span>Half of every seat sponsored by Volta</span><span>Demo night in week eight</span><span>Applications close December 11</span>
+  <span>No coding background needed</span><span>Your problem, your tool</span><span>Ten women, one room, eight weeks</span><span>Hands-on help every week</span><span>Half of every seat sponsored by Volta</span><span>Demo night in week eight</span><span>Applications close December 11</span>
+</div></div>
+<section class="story" id="story" aria-label="Your eight weeks, from where you are now to March 31">
+  <div class="sstage">
+    <div class="swrap">
+      <ol class="stl" aria-hidden="true"><span class="stl-bar"><i></i></span><li data-i="0">Now</li><li data-i="1">Weeks 1&ndash;2</li><li data-i="2">Weeks 3&ndash;5</li><li data-i="3">Weeks 6&ndash;7</li><li data-i="4">Week 8</li><li data-i="5">After</li></ol>
+      <div class="stext"><article class="ch" data-i="0"><span class="chk">Right now</span><h2>Your week belongs to the same tasks.</h2><p>The report you rebuild every Friday, the questions you answer again and again. You know exactly where the hours go, and you know AI could help. What you haven&rsquo;t had is the time, or someone beside you, to build it.</p></article><article class="ch" data-i="1"><span class="chk">Weeks 1 and 2</span><h2>Pick the one task worth solving.</h2><p>With Jitakshi and Volta&rsquo;s Lab team in the room, you choose the task that would change your team&rsquo;s week the most, and learn what AI can and can&rsquo;t do for it.</p></article><article class="ch" data-i="2"><span class="chk">Weeks 3 to 5</span><h2>Build it with your own hands.</h2><p>Two evenings a week, you build a working AI tool for that task, with hands-on help at every step and a one-on-one each week. No coding background needed. By week five, it works.</p></article><article class="ch" data-i="3"><span class="chk">Weeks 6 and 7</span><h2>Bring it to your team.</h2><p>You roll it out to the people you work with, watch what changes, and improve it with their feedback.</p></article><article class="ch" data-i="4"><span class="chk">Week 8 &middot; March 31</span><h2>Show what you built.</h2><p>On demo night you present your tool alongside nine other women, with your team in the room, and leave with a certificate of completion for your credentials.</p></article><article class="ch" data-i="5"><span class="chk">After Builder Track</span><h2>Become the person your team turns to for AI.</h2><p>You keep the tool, the skills and the confidence to build the next one, in this role and every one after it.</p><a class="btn" href="#seat">Claim your seat<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article></div>
+      <div class="sviz" aria-hidden="true"><div class="vbox" id="vbox">
+        <svg class="vlines" viewBox="0 0 600 520"><g id="l0"><path d="M300 260 Q 182 165 125 70"/><path d="M300 260 Q 397 157 435 54"/><path d="M300 260 Q 372 230 505 200"/><path d="M300 260 Q 227 290 95 320"/><path d="M300 260 Q 362 325 485 390"/><path d="M300 260 Q 267 365 175 470"/></g><g id="l3"><line x1="300" y1="230" x2="300" y2="30"/><line x1="300" y1="230" x2="459" y2="90"/><line x1="300" y1="230" x2="525" y2="235"/><line x1="300" y1="230" x2="459" y2="380"/><line x1="300" y1="230" x2="300" y2="440"/><line x1="300" y1="230" x2="141" y2="380"/><line x1="300" y1="230" x2="75" y2="235"/><line x1="300" y1="230" x2="141" y2="90"/></g><g id="l5"><line x1="300" y1="260" x2="465" y2="254"/><line x1="300" y1="260" x2="449" y2="305"/><line x1="300" y1="260" x2="456" y2="352"/><line x1="300" y1="260" x2="447" y2="383"/><line x1="300" y1="260" x2="399" y2="409"/><line x1="300" y1="260" x2="339" y2="399"/><line x1="300" y1="260" x2="271" y2="468"/><line x1="300" y1="260" x2="243" y2="406"/><line x1="300" y1="260" x2="134" y2="422"/><line x1="300" y1="260" x2="139" y2="350"/><line x1="300" y1="260" x2="148" y2="284"/><line x1="300" y1="260" x2="122" y2="246"/><line x1="300" y1="260" x2="141" y2="231"/><line x1="300" y1="260" x2="100" y2="155"/><line x1="300" y1="260" x2="152" y2="128"/><line x1="300" y1="260" x2="228" y2="104"/><line x1="300" y1="260" x2="280" y2="121"/><line x1="300" y1="260" x2="306" y2="107"/><line x1="300" y1="260" x2="388" y2="105"/><line x1="300" y1="260" x2="429" y2="113"/><line x1="300" y1="260" x2="450" y2="171"/><line x1="300" y1="260" x2="515" y2="218"/></g></svg>
+        <div class="tk" id="tk0"><div class="tki"><span class="tkd"></span><b>The Friday report</b><small>Rebuilt from three sheets, every week</small></div></div><div class="tk" id="tk1"><div class="tki"><span class="tkd"></span><b>The same ten questions</b><small>Answered again for every new hire</small></div></div><div class="tk" id="tk2"><div class="tki"><span class="tkd"></span><b>Client notes</b><small>Typed into three different places</small></div></div><div class="tk" id="tk3"><div class="tki"><span class="tkd"></span><b>The shared inbox</b><small>Sorted by hand every morning</small></div></div><div class="tk" id="tk4"><div class="tki"><span class="tkd"></span><b>The monthly board pack</b><small>Two days of copy and paste</small></div></div><div class="tk" id="tk5"><div class="tki"><span class="tkd"></span><b>Meeting follow-ups</b><small>Written from memory, late at night</small></div></div>
+        <div class="win" id="win"><div class="wbar"><i></i><i></i><i></i><b>Friday report assistant</b></div>
+          <div class="wbody"><p class="b1" id="b1">Draft this week&rsquo;s report from the three sheets and the team inbox.</p>
+          <p class="b2" id="b2">Done. Here&rsquo;s the draft. I pulled the numbers and flagged two that changed.</p>
+          <div class="wdoc" id="wdoc"><span></span><span></span><span></span></div></div>
+          <div class="wprog"><i id="wprog"></i></div></div>
+        <span class="av" id="av0"><i></i></span><span class="av" id="av1"><i></i></span><span class="av" id="av2"><i></i></span><span class="av" id="av3"><i></i></span><span class="av" id="av4"><i></i></span><span class="av" id="av5"><i></i></span><span class="av" id="av6"><i></i></span><span class="av" id="av7"><i></i></span>
+        <div class="cert" id="cert"><small>Certificate of completion</small><b>Builder Track</b><span>with Volta &middot; March 31, 2027</span><i class="seal"></i></div>
+        <div class="seats" id="seats"><span class="st"></span><span class="st"></span><span class="st"></span><span class="st"></span><span class="st"></span><span class="st"></span><span class="st me">You</span><span class="st"></span><span class="st"></span><span class="st"></span></div>
+        <span class="on" id="on0"></span><span class="on" id="on1"></span><span class="on" id="on2"></span><span class="on" id="on3"></span><span class="on" id="on4"></span><span class="on" id="on5"></span><span class="on" id="on6"></span><span class="on" id="on7"></span><span class="on" id="on8"></span><span class="on" id="on9"></span><span class="on" id="on10"></span><span class="on" id="on11"></span><span class="on" id="on12"></span><span class="on" id="on13"></span><span class="on" id="on14"></span><span class="on" id="on15"></span><span class="on" id="on16"></span><span class="on" id="on17"></span><span class="on" id="on18"></span><span class="on" id="on19"></span><span class="on" id="on20"></span><span class="on" id="on21"></span>
+        <div class="you" id="you"><b>You</b></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="proof" id="proof"><div class="wrap">
+  <div class="pgrid reveal">
+    <div class="pphoto"><img src="/sprint-cohort.jpg" alt="The ten women of the Volta AI Sprint, 2026, in front of the Volta sign" loading="lazy"><span>Volta AI Sprint, 2026</span></div>
+    <div>
+      <span class="eyebrow">It's worked before</span>
+      <h2>Ten women. No coding background. Ten working apps.</h2>
+      <p class="lead" style="margin-top:20px">Builder Track grows out of the Volta AI Sprint Jitakshi led in 2026. Every participant shipped a working product in four weeks.</p>
+      <div class="pstats">
+        <div><b class="num">10/10</b><span>shipped a working app</span></div>
+        <div><b class="num">0</b><span>had written code before</span></div>
+        <div><b class="num">4</b><span>weeks from idea to working product</span></div>
+      </div>
+      <p class="pbuilt"><b>What they built:</b> an app cataloguing two decades of mycology data, a tool helping people with ADHD navigate the internet, a guide to non-profit programs and funding, a client intake portal for a tax law practice, and support for new immigrants experiencing isolation.</p>
+    </div>
+  </div>
+  <div class="quotes reveal">
+    <figure class="q big"><blockquote>"I was able to build an entire platform from scratch just over the four weeks."</blockquote><figcaption><img src="/p-primrose.png" alt=""><div><b>Primrose Watson</b><span>Lawyer, tax reform</span></div></figcaption></figure>
+    <figure class="q"><blockquote>"From ideas to real products in just a few weeks, and even more, the shift to thinking about real users and value."</blockquote><figcaption><img src="/p-shiran.png" alt=""><div><b>Shiran Hazon</b><span>Senior Product Designer</span></div></figcaption></figure>
+    <figure class="q"><blockquote>"Every week brought more clarity, deeper conversations, and real momentum. You could truly feel the shift from ideas to impact."</blockquote><figcaption><img src="/p-aquilya.png" alt=""><div><b>Aquilya Smith</b><span>Accounting and entrepreneurship</span></div></figcaption></figure>
+    <figure class="q"><blockquote>"Brainstorming with a room full of brilliant women, debating ideas, and building impactful products."</blockquote><figcaption><img src="/p-peike.png" alt=""><div><b>Peike Cong</b><span>Volta AI Sprint participant</span></div></figcaption></figure>
+  </div>
+  <p class="qnote">From the Volta AI Sprint, 2026, in participants' own words on LinkedIn.</p>
+  <div class="midcta reveal"><a class="btn" href="#apply">Apply free in 2 minutes</a><span>Applications close Friday, December 11.</span></div>
+</div></section>
+<section><div class="wrap">
+  <div class="reveal" style="max-width:760px">
+    <span class="eyebrow">The skills that stay with you</span>
+    <h2>Three things you'll be able to do on your own.</h2>
+  </div>
+  <div class="three reveal">
+    <div><div class="n">01</div><h3>Pick the right problem</h3><p>You know which problems cost time or money, and when AI is the right answer and when it isn't.</p></div>
+    <div><div class="n">02</div><h3>Build it yourself</h3><p>You build the tool, check what AI produces, and keep company data safe while you do it.</p></div>
+    <div><div class="n">03</div><h3>Bring others along</h3><p>You get your team using it, handle the pushback, and help colleagues build their own.</p></div>
+  </div>
+</div></section>
+<section id="who"><div class="wrap split reveal">
+  <div>
+    <span class="eyebrow">Is this you?</span>
+    <h2>Women who know their work inside out and want to build for it.</h2>
+    <p class="lead">You've been working for a while. You run a team, a process or a business, and you can see exactly where the time goes. You don't need a technical background. You need a real problem and the time to build.</p>
+  </div>
+  <div>
+    <ul class="list">
+      <li><b>01</b>You're in a mid-career or senior role, typically eight to twenty years in.</li>
+      <li><b>02</b>You have a problem at work that costs time or money and keeps coming back.</li>
+      <li><b>03</b>You can use what you build at work, and your organization is behind you.</li>
+      <li><b>04</b>You can give two evenings a week plus about four hours of building for eight weeks.</li>
+      <li><b>05</b>You're excited to learn and want to keep building afterwards.</li>
+    </ul>
+    <p class="aside">Not sure your problem is the right size? Apply anyway and tell us the area. Finding the right problem is what the first two weeks are for.</p>
+  </div>
+</div></section>
+<section class="ideas" id="build"><div class="wrap">
+  <div class="head2 reveal">
+    <div><span class="eyebrow">What you walk away with on March 31</span><h2>One working tool for one problem that matters.</h2></div>
+    <p class="lead">Small enough to have a first version by week five. Real enough that your team wants it. These are the kinds of tools people in your position build.</p>
+  </div>
+  <div class="grid3 reveal">
+    <div class="card"><span class="k">Reporting</span><h3>The weekly report that writes its first draft</h3><p>Pulls the numbers and notes from where they already live and gives you a draft to review instead of a blank page.</p></div>
+    <div class="card"><span class="k">Operations</span><h3>A sorter for incoming requests</h3><p>Reads what comes into the shared inbox or form, tags it, and routes it to the right person with a summary.</p></div>
+    <div class="card"><span class="k">Client work</span><h3>An intake assistant for new clients</h3><p>Turns a messy first conversation into a clean brief, with the questions you always forget to ask.</p></div>
+    <div class="card"><span class="k">People</span><h3>Onboarding that answers itself</h3><p>A guide new hires can ask, built from the documents and answers your team already has.</p></div>
+    <div class="card"><span class="k">Finance</span><h3>Meeting numbers, prepared</h3><p>Gathers the figures for the monthly meeting, flags what changed, and drafts the talking points.</p></div>
+    <div class="card fill"><span class="k">Yours</span><h3>The thing only you can see</h3><p>The best tools come from the problem you've been living with. Bring it, and we'll shape it together in the first two weeks.</p></div>
+  </div>
+</div></section>
+<section class="dark" id="weeks"><div class="wrap">
+  <div class="reveal" style="max-width:760px">
+    <span class="eyebrow">The eight weeks</span>
+    <h2>From a problem you can describe to a tool your team uses.</h2>
+  </div>
+  <div class="phases reveal">
+    <div class="phase"><span class="w">Weeks 1 and 2</span><div class="big num">01</div><h3>Choose the problem</h3><p>Pick a problem worth solving, size it, and agree it with the people it affects.</p></div>
+    <div class="phase"><span class="w">Weeks 3 to 5</span><div class="big num">02</div><h3>Build the tool</h3><p>Build a working first version and test it with the people who will use it.</p></div>
+    <div class="phase"><span class="w">Weeks 6 and 7</span><div class="big num">03</div><h3>Roll it out</h3><p>Get your team using it, handle the questions, and measure what changed.</p></div>
+    <div class="phase"><span class="w">Week 8</span><div class="big num">04</div><h3>Demo night</h3><p>Present your tool to the cohort, your team and your employer. Certificate and completion gift included.</p></div>
+  </div>
+  <div class="rhythm reveal">
+    <div><h3 style="font-size:24px">How a week works</h3><p style="margin-top:10px;font-size:15px">Two sessions at Volta, building in between, and a one-on-one with Jitakshi.</p></div>
+    <div class="day"><span>Tuesday, 5:30 pm</span><b>Teaching session</b><p>New skills, worked examples, and the week's build set out clearly.</p></div>
+    <div class="day"><span>Wednesday, 5:30 pm</span><b>Build clinic</b><p>You work on your own tool with hands-on help in the room.</p></div>
+    <div class="day"><span>In between</span><b>Build and check in</b><p>About four hours of building, and a 30-minute one-on-one, usually inside a working day.</p></div>
+  </div>
+  <div class="midcta dark-cta reveal"><a class="btn" href="#apply">Apply free in 2 minutes</a><span>Volta sponsors half of every seat.</span></div>
+
+  <div class="weeks-cal"><div class="season" aria-label="The sixteen sessions, February 9 to March 31">
+      <div class="top"><b>Sixteen evenings at Volta</b><span>Feb 9 to Mar 31, 2027</span></div>
+      <div class="weeks">
+        <div class="wk choose"><span class="n">Week 1</span><span class="d">Tue Feb 9<i></i></span><span class="d">Wed Feb 10<i></i></span><span class="ph">Choose</span></div>
+        <div class="wk choose"><span class="n">Week 2</span><span class="d">Tue Feb 16<i></i></span><span class="d">Wed Feb 17<i></i></span><span class="ph">Choose</span></div>
+        <div class="wk build"><span class="n">Week 3</span><span class="d">Tue Feb 23<i></i></span><span class="d">Wed Feb 24<i></i></span><span class="ph">Build</span></div>
+        <div class="wk build"><span class="n">Week 4</span><span class="d">Tue Mar 2<i></i></span><span class="d">Wed Mar 3<i></i></span><span class="ph">Build</span></div>
+        <div class="wk build"><span class="n">Week 5</span><span class="d">Tue Mar 9<i></i></span><span class="d">Wed Mar 10<i></i></span><span class="ph">Build</span></div>
+        <div class="wk roll"><span class="n">Week 6</span><span class="d">Tue Mar 16<i></i></span><span class="d">Wed Mar 17<i></i></span><span class="ph">Roll out</span></div>
+        <div class="wk roll"><span class="n">Week 7</span><span class="d">Tue Mar 23<i></i></span><span class="d">Wed Mar 24<i></i></span><span class="ph">Roll out</span></div>
+        <div class="wk demo"><span class="n">Week 8</span><span class="d">Tue Mar 30<i></i></span><span class="d last">Demo night<i></i></span><span class="ph">Present</span></div>
+      </div>
+      
+      
+    </div>
+</div></section>
+<section class="people"><div class="wrap split reveal">
+  <div class="photo" role="img" aria-label="Jitakshi Sharma"><span>Jitakshi Sharma<small>Designs and runs Builder Track</small></span></div>
+  <div>
+    <span class="eyebrow">Who runs it</span>
+    <h2>Built and taught by someone who builds these tools for a living.</h2>
+    <p class="lead" style="margin-top:22px">Jitakshi Sharma builds AI tools for businesses and teaches people to do the same. She led Volta's women-focused AI sprint in 2026 and runs The Build Room, a community for women building with AI.</p>
+    <p class="lead">Volta is the program's home and partner. Sessions happen at Volta on Argyle Street, and Volta's Lab team joins the first two weeks to help shape each problem.</p>
+  </div>
+</div></section>
+<section class="emp" id="employers"><div class="wrap">
+  <div class="reveal" style="max-width:780px">
+    <span class="eyebrow">For employers</span>
+    <h2>Someone on your team wants to build for your organization.</h2>
+    <p class="lead" style="margin-top:22px">If a member of your team sent you this page, she's asking for two things: her evenings for eight weeks and $1,100 plus HST for the seat. Volta sponsors the other half. Here's what you get for it, and how the next steps work.</p>
+  </div>
+  <div class="cols3 reveal">
+    <div class="col"><h3>What your organization gets</h3><ul>
+      <li><b>A working tool</b> on a problem you already have, chosen with you in the first two weeks. It belongs to your organization.</li>
+      <li><b>Her team using it</b> by week seven, with a before-and-after measure of what changed.</li>
+      <li><b>Someone who can do it again.</b> She can take the next problem, decide if it's worth building for, and build it.</li>
+    </ul></div>
+    <div class="col"><h3>What we ask of you</h3><ul>
+      <li><b>Her time.</b> Two evenings a week at Volta, outside work hours, plus about four hours of building. Attendance at every session is part of the program.</li>
+      <li><b>$1,100 plus HST for the seat.</b> The full seat is $2,200; Volta sponsors the other half. Nothing is owed when she applies. If she's accepted, you receive the payment details in December, due by January 31.</li>
+      <li><b>Permission to use the tool at work,</b> and real company data where your policies allow it.</li>
+    </ul></div>
+    <div class="col"><h3>How the next steps work</h3><ul class="steps">
+      <li><span>By Dec 11</span><p>She applies and has a short call with Jitakshi, where she names you as the person who approves the cost.</p></li>
+      <li><span>Then</span><p>You get a short email from Jitakshi. A reply of "yes, confirmed" is all it takes.</p></li>
+      <li><span>Dec 18</span><p>Offers go out with the payment details. Her seat is confirmed once payment is arranged.</p></li>
+      <li><span>Feb 9</span><p>The cohort starts. Withdraw before this and you're refunded. After, the fee stands.</p></li>
+    </ul></div>
+  </div>
+  <div class="actions reveal"><a class="btn ink" href="/Builder-Track-For-Employers.pdf" download>Download as a one-page PDF</a><span class="m">Questions: creativej.me@gmail.com</span></div>
+</div></section>
+<section class="howapply" id="apply-steps"><div class="wrap">
+  <div class="head2 reveal">
+    <div><span class="eyebrow">How applying works</span><h2>Three steps, and the first takes two minutes.</h2></div>
+    <a class="btn" href="#apply">Apply free in 2 minutes</a>
+  </div>
+  <ol class="flow reveal">
+    <li><b class="num">1</b><h3>Apply</h3><p>Who you are, your role and team, and who would cover the cost. Two minutes.</p><span>By December 11</span></li>
+    <li><b class="num">2</b><h3>A short call</h3><p>If it looks like a fit, you book a 20-minute conversation with Jitakshi.</p><span>About 20 minutes</span></li>
+    <li><b class="num">3</b><h3>Offers</h3><p>Ten seats and a short waitlist. Payment is due before the cohort starts.</p><span>December 18</span></li>
+  </ol>
+</div></section>
+<section id="faq" style="padding-top:40px"><div class="wrap faqgrid">
+  <div class="side reveal">
+    <span class="eyebrow">Questions</span>
+    <h2>The things people ask before they apply.</h2>
+    <p>Anything else, ask on the call if you're shortlisted, or email creativej.me@gmail.com.</p>
+  </div>
+  <div class="reveal">
+    <details><summary>Do I need to know how to code?</summary><p>No. You'll build with AI tools that work in plain language. What matters is knowing your work and being willing to try things.</p></details>
+    <details><summary>How does applying work?</summary><p>First, a two-minute application: who you are, your role and team, and who would cover the cost. If it looks like a fit, Jitakshi emails you a link to book a 20-minute call. Offers go out December 18.</p></details>
+    <details><summary>What counts as a "real problem"?</summary><p>Something that happens regularly in your work, costs time or money, and is small enough to have a working first version by week five. A weekly report, a repeated request, a process with too many steps. If you're not sure, apply anyway and tell us the area.</p></details>
+    <details><summary>How much time is it, really?</summary><p>About nine hours a week: two sessions of 2.5 hours at Volta, and about four hours of building in between. The one-on-one is 30 minutes, usually inside a working day.</p></details>
+    <details><summary>Who pays, and when?</summary><p>A full seat is $2,200 plus HST. Volta sponsors half of every seat, so you pay $1,100 plus HST. We strongly recommend your organization covers it, and on the call we ask who approves it, so we can confirm with them. If you're paying yourself, that's fine too. Payment is due by January 31, once your seat is confirmed. If you withdraw before February 9, your seat goes to someone on the waitlist and you're refunded. Once the cohort has started, the fee stands.</p></details>
+    <details><summary>Can I use my company's data?</summary><p>Only if your organization allows it. If not, you build with sample or anonymized data and switch to real data afterwards, with approval.</p></details>
+    <details><summary>Which AI tools will we use?</summary><p>Mainly Claude. Each participant needs a Claude Pro subscription for the two months, which is reimbursed when you complete the program. If your project needs more, we'll talk about it.</p></details>
+    <details><summary>What if I miss a session?</summary><p>Each week builds on the last, so we ask you to attend every session. If something unavoidable comes up, tell Jitakshi ahead of time and catch up with the materials before the next session.</p></details>
+    <details><summary>Who owns the tool I build?</summary><p>Your organization, since it's built for your work. You keep the skills.</p></details>
+    <details><summary>Is it only for women?</summary><p>Yes. Cohort one is ten women in mid-career or senior roles, learning alongside people at a similar stage.</p></details>
+  </div>
+</div></section>
+<section class="final"><div class="wrap">
+  <h2>Ten seats. Applications close Friday, December 11.</h2>
+  <p>The application takes about two minutes. If it looks like a fit, you're invited to a 20-minute call, and everyone hears back by December 18.</p>
+  <div class="cta"><a class="btn cream" href="#apply">Claim your seat, free to apply</a><a class="btn ghost" href="#employers">For employers</a></div>
+</div></section>
+
+<footer class="site"><div class="wrap"><span>Builder Track, with Volta &middot; Halifax</span><span>Questions: <a href="mailto:creativej.me@gmail.com">creativej.me@gmail.com</a></span></div></footer>
+
+<script>
+if('IntersectionObserver' in window && !location.search.includes('static')){
+  document.documentElement.classList.add('js');
+  const els=[...document.querySelectorAll('.reveal')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
+  els.forEach(el=>io.observe(el));
+  setTimeout(()=>els.forEach(el=>el.classList.add('in')),1500);
+}
+</script>
+<script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v&&!localStorage.getItem('bt-src'))localStorage.setItem('bt-src',v.slice(0,40));if(!v&&!localStorage.getItem('bt-src')&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)localStorage.setItem('bt-src',h);}}catch(e){}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+var c=document.getElementById('seat'),cp=document.getElementById('coupon'),amt=document.getElementById('amt'),seat='full';
+function set(on){seat=on?'sponsored':'full';c.classList.toggle('on',on);cp.classList.toggle('on',on);amt.textContent=on?'$1,100':'$2,200';
+  document.getElementById('applyspon').textContent=on?'Applied':'Apply';
+  cp.classList.remove('burst');c.classList.remove('pop');void cp.offsetWidth;if(on){cp.classList.add('burst');c.classList.add('pop');}}
+document.getElementById('applyspon').addEventListener('click',function(){set(true)});
+document.getElementById('removespon').addEventListener('click',function(){set(false)});
+var s1=document.getElementById('s1'),s2=document.getElementById('s2'),done=document.getElementById('done');
+function src(){try{return localStorage.getItem('bt-src')||(document.referrer&&new URL(document.referrer).hostname!==location.hostname?new URL(document.referrer).hostname:'')||'';}catch(x){return ''}}
+function store(v){try{v?localStorage.setItem('bt-app',JSON.stringify(v)):localStorage.removeItem('bt-app')}catch(x){}}
+function stored(){try{return JSON.parse(localStorage.getItem('bt-app')||'null')}catch(x){return null}}
+function toStep2(first){s1.hidden=true;s2.hidden=false;document.getElementById('hi').textContent='Thanks, '+first+'!';}
+var prev=stored(); if(prev&&prev.id&&prev.t){toStep2(prev.first||'');}
+function fail(id,msg){var e=document.getElementById(id);e.style.display='block';e.textContent=msg;}
+async function post(body){var r=await fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var j=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(j.error||'Something went wrong');return j;}
+s1.addEventListener('submit',async function(e){e.preventDefault();
+  var a={stage:'start',fullName:s1.fullName.value.trim(),email:s1.email.value.trim(),organization:s1.organization.value.trim(),seat:seat,source:src()};
+  if(!a.fullName||!a.email||!a.organization)return fail('err1','Please add your name, email and organization.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email))return fail('err1','Please check your email address.');
+  document.getElementById('err1').style.display='none';var b=document.getElementById('go1');b.disabled=true;b.textContent='Saving...';
+  try{var j=await post(a);var first=a.fullName.split(' ')[0];store({id:j.id,t:j.t,first:first});toStep2(first);s2.role.focus({preventScroll:true});}
+  catch(x){fail('err1',x.message+'. Please try again, or email creativej.me@gmail.com.');}
+  b.disabled=false;b.textContent='Continue';});
+var L={role:'your role',years:'years in your field',teamSize:'people you work with',payer:'who would cover the cost'};
+s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored();if(!p){s2.hidden=true;s1.hidden=false;return;}
+  var fd=new FormData(s2),a={id:p.id,t:p.t,seat:seat,source:src(),commit:[]};
+  for(var [k,v] of fd.entries()){if(k==='commit')a.commit.push(v);else a[k]=String(v).trim();}
+  var miss=Object.keys(L).filter(function(k){return !a[k]}).map(function(k){return L[k]});
+  if(a.commit.indexOf('ready')<0)miss.push('the attendance tick');if(a.commit.indexOf('accurate')<0)miss.push('the last tick');
+  if(miss.length)return fail('err2','Please fill in: '+miss.join(', ')+'.');
+  document.getElementById('err2').style.display='none';var b=document.getElementById('go2');b.disabled=true;b.textContent='Sending...';
+  try{await post(a);store(null);s2.hidden=true;done.hidden=false;c.scrollIntoView({behavior:'smooth',block:'start'});}
+  catch(x){fail('err2',x.message+'. Please try again, or email creativej.me@gmail.com.');b.disabled=false;b.textContent='Submit application';}});
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var bar=document.getElementById('sprog');
+  function pg(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';}
+  addEventListener('scroll',pg,{passive:true});pg();
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger||/[?&]static/.test(location.search))return;
+  document.documentElement.classList.add('js-story');
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){var lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:-80});}});});}
+  var vbox=document.getElementById('vbox'),viz=vbox.parentNode;
+  function fit(){var w=viz.clientWidth,h=viz.clientHeight,sc=Math.min(w/600,h/520);vbox.style.transform='translate('+((w-600*sc)/2)+'px,'+((h-520*sc)/2)+'px) scale('+sc+')';}
+  addEventListener('resize',fit);fit();
+  var q=function(s){return document.querySelectorAll(s)},one=function(s){return document.querySelector(s)};
+  var avs=q('.av'),chs=q('.ch'),lis=q('.stl li'),fill=one('.stl-bar i'),story=one('#story');
+  q('#l3 line,#l5 line').forEach(function(l){var n=l.getTotalLength();l.style.strokeDasharray=n;l.style.strokeDashoffset=n;});
+  var mob=matchMedia('(max-width:900px)').matches;gsap.set(chs,{yPercent:mob?0:-50});
+  var tl=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:story,start:'top top',end:'bottom bottom',scrub:.7,
+    onUpdate:function(st){var p=st.progress;fill.style.width=(p*100)+'%';var i=Math.min(5,Math.floor(p*6+.08));lis.forEach(function(l,k){l.classList.toggle('on',k<=i)});var t=tl.time();avs.forEach(function(a,k){a.classList.toggle('lit',t>=2.95+k*.05)});}}});
+  function text(i,at){if(i>0)tl.to(chs[i-1],{autoAlpha:0,y:-40,duration:.25},at);tl.fromTo(chs[i],{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.3},at+.12);}
+  // 0 to 1: pick one
+  tl.addLabel('c1',.6);text(1,.6);
+  tl.to('#l0',{opacity:0,duration:.3},.6).to('#tk1,#tk2,#tk3,#tk4,#tk5',{opacity:.14,scale:.9,filter:'grayscale(1)',duration:.4},.6)
+    .to('#tk0',{x:185,y:30,scale:1.15,duration:.45},.62).to('#tk0 .tki',{borderColor:'#c14a26',boxShadow:'0 0 0 4px rgba(193,74,38,.18),0 20px 30px -18px rgba(193,74,38,.6)',duration:.3},.7)
+    .to('#you',{y:90,duration:.4},.62);
+  // 1 to 2: build
+  text(2,1.6);
+  tl.to('#tk1,#tk2,#tk3,#tk4,#tk5',{opacity:0,duration:.3},1.6).to('#tk0',{x:150,y:80,scale:.7,opacity:0,duration:.35},1.62)
+    .fromTo('#win',{opacity:0,scale:.85,y:20},{opacity:1,scale:1,y:0,duration:.4},1.72)
+    .fromTo('#b1',{opacity:0,y:10},{opacity:1,y:0,duration:.15},1.95).fromTo('#b2',{opacity:0,y:10},{opacity:1,y:0,duration:.15},2.15)
+    .fromTo('#wdoc',{opacity:0},{opacity:1,duration:.15},2.3).fromTo('#wprog',{width:'0%'},{width:'100%',duration:.6,ease:'none'},1.8)
+    .to('#you',{x:-150,y:170,scale:.8,duration:.45},1.65);
+  // 2 to 3: team
+  text(3,2.6);
+  tl.to('#you',{x:0,y:-30,scale:.0001,opacity:0,duration:.35},2.6).to('#win',{scale:.78,duration:.4},2.6)
+    .to('.av',{opacity:1,duration:.25,stagger:.03},2.7).to('#l3 line',{strokeDashoffset:0,duration:.35,stagger:.04},2.75)
+    .add(function(){},3.2);
+  // 3 to 4: demo night
+  text(4,3.6);
+  tl.to(story,{'--sbg':'#c14a26','--sfg':'#ffffff','--sbody':'#fbe2d8','--sline':'rgba(255,255,255,.3)',duration:.4},3.6)
+    .to('.av,#l3',{opacity:0,duration:.25},3.6).to('#win',{y:-80,scale:.62,duration:.4},3.6)
+    .fromTo('#cert',{opacity:0,y:60,rotate:-4},{opacity:1,y:0,rotate:-2,duration:.4},3.75)
+    .fromTo('#seats',{opacity:0,y:20},{opacity:1,y:0,duration:.3},3.85);
+  // 4 to 5: after
+  text(5,4.6);
+  tl.to(story,{'--sbg':'#1a1814','--sfg':'#f6f1e7','--sbody':'#cfc6b6','--sline':'rgba(246,241,231,.18)',duration:.4},4.6)
+    .to('#cert,#seats',{opacity:0,y:-20,duration:.25},4.6).to('#win',{opacity:0,duration:.25},4.6)
+    .to('#you',{x:0,y:0,scale:1.25,opacity:1,duration:.4},4.65).to('#l5 line',{strokeDashoffset:0,duration:.4,stagger:.01},4.75)
+    .fromTo('.on',{opacity:0,scale:0},{opacity:1,scale:1,duration:.2,stagger:.012},4.8)
+    .to({},{duration:.4},5.2);
+  fit();ScrollTrigger.refresh();
+})();
+</script>
+</body></html>
