@@ -92,7 +92,7 @@
 const KEY='bt-passcode'; let pass=localStorage.getItem(KEY)||''; let APPS=[]; let cur=null;
 const STATUSES=['new','step two sent','step two in','call booked','offered','waitlist','confirmed','declined','withdrawn'];
 const CRIT=[['role','Seniority'],['problem','Problem'],['employer','Cost covered'],['time','Commitment']];
-const BOOKING_URL=localStorage.getItem('bt-booking')||'';
+const BOOKING_URL=localStorage.getItem('bt-booking')||'https://cal.com/jitakshi/15min';
 const EMAIL_TO={'creativej.me@gmail.com':1};
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function total(a){return CRIT.reduce((t,[k])=>t+(Number(a.score?.[k])||0),0);}
@@ -201,17 +201,24 @@ Please send your answers by [date]. After that I'll invite a small group to a 20
 
 Jitakshi
 Builder Track, with Volta`;}
-function callEmail(a){const n=a.answers.fullName.split(' ')[0];return `Subject: Builder Track: let's talk
+function callEmail(a){const n=a.answers.fullName.split(' ')[0];const fo=(a.answers.focus||'').trim().replace(/[.]$/,'');return `Subject: Builder Track: let's find 20 minutes to talk
 
 Hi ${n},
 
-Thank you for your answers. I really enjoyed reading about the problem you'd bring, and I'd love to talk.
+Thank you for applying to Builder Track. I've read your application, and I'd love to talk.
+${fo?`\nYou mentioned ${fo.replace(/^./,c=>c.toLowerCase())}, and I'd like to hear more about it.\n`:''}
+The next step is a 20-minute call with me. It's a conversation, not a test, so there's nothing to prepare. It helps to think about two things beforehand:
+→ the one task that takes up the most time on your team, and what would change if it were solved
+→ how the cost would be covered, if you're not sure yet
 
-Please book a 20-minute slot that suits you: ${BOOKING_URL||'[booking link]'}
+You can pick a time that suits you here: ${BOOKING_URL}
 
-Looking forward to it,
-Jitakshi
-Builder Track, with Volta`;}
+Calls run until December 16, and everyone hears back by Friday, December 18.
+
+If anything comes up before then, just reply to this email.
+
+Talk soon,
+Jitakshi`;}
 function approverOf(a){const p=a.prep||{};return {name:p.approverName||a.answers.approverName||'',email:p.approverEmail||a.answers.approverEmail||''};}
 function hasApprover(a){return a.answers.payer==='My organization'&&!!approverOf(a).email;}
 function managerEmail(a){const n=a.answers.fullName.split(' ')[0];const m=approverOf(a).name.split(' ')[0];
@@ -248,13 +255,11 @@ function open(id,scroll=true){
     ${q('Solved looks like','solved')}${q('AI tools used','tools')}${q('Company data','data')}${q('After the program','buildNext')}
   </div><div class="side">
     <section><h3>Status</h3><select id="status">${STATUSES.map(s=>`<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></section>
-    <section><h3>Score <span class="muted" style="font-weight:400">(1 to 3 each, after step two. Call at 10+ with no 1s)</span></h3><div class="score">${CRIT.map(([k,l])=>`<span>${l}</span><select data-k="${k}"><option value="">-</option>${[1,2,3].map(n=>`<option ${a.score?.[k]==n?'selected':''}>${n}</option>`).join('')}</select>`).join('')}<b>Total</b><b id="tot">${total(a)||''}</b></div></section>
+    <section><h3>Score <span class="muted" style="font-weight:400">(1 to 3 each, after the call)</span></h3><div class="score">${CRIT.map(([k,l])=>`<span>${l}</span><select data-k="${k}"><option value="">-</option>${[1,2,3].map(n=>`<option ${a.score?.[k]==n?'selected':''}>${n}</option>`).join('')}</select>`).join('')}<b>Total</b><b id="tot">${total(a)||''}</b></div></section>
     <section><h3>Cost confirmation</h3><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mc" ${a.managerConfirmed?'checked':''}> ${hasApprover(a)?'Approver replied yes':'Cost arranged'}${a.managerConfirmedAt?' <span class="muted">('+fmt(a.managerConfirmedAt)+')</span>':''}</label>
       <div class="row" ${hasApprover(a)?'':'style="display:none"'}><button class="btn small" id="copyEmail">Copy email</button><a class="btn secondary small" id="mailto" href="#">Open in Gmail</a></div><div class="email" id="emailText">${esc(managerEmail(a))}</div></section>
-    <section><h3>1. Invite to step two</h3><p class="muted" style="margin:0 0 6px;font-size:13px">For the women you'd like to know more about. Set status to "step two sent" after you send it.</p>
-      <div class="row"><button class="btn small" data-copy="s2">Copy</button><a class="btn secondary small" data-gmail="s2" href="#" target="_blank">Open in Gmail</a></div>
-      <div class="email">${esc(stepTwoEmail(a))}</div></section>
-    <section><h3>2. Invite to a call</h3><p class="muted" style="margin:0 0 6px;font-size:13px">After you've read her step-two answers. Set status to "call booked" once she books.</p>
+
+    <section><h3>Invite to a call</h3><p class="muted" style="margin:0 0 6px;font-size:13px">For the women you'd like to talk to. Set status to "call booked" once she books.</p>
       <div class="row"><button class="btn small" data-copy="call">Copy</button><a class="btn secondary small" data-gmail="call" href="#" target="_blank">Open in Gmail</a><button class="btn secondary small" id="setBooking">${BOOKING_URL?'Change booking link':'Set booking link'}</button></div>
       <div class="email">${esc(callEmail(a))}</div></section>
     <section><h3>Notes</h3><textarea id="notes" style="min-height:80px">${esc(a.notes||'')}</textarea></section>
@@ -263,7 +268,7 @@ function open(id,scroll=true){
   const body=managerEmail(a); const subj=body.split('\n')[0].replace('Subject: ',''); const txt=body.split('\n').slice(2).join('\n');
   document.getElementById('mailto').href=`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(approverOf(a).email)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
   document.getElementById('mailto').target='_blank';
-  const mails={s2:stepTwoEmail(a),call:callEmail(a)};
+  const mails={call:callEmail(a)};
   for(const [k,m] of Object.entries(mails)){const subj=m.split('\n')[0].replace('Subject: ','');const txt=m.split('\n').slice(2).join('\n');
     d.querySelector(`[data-gmail="${k}"]`).href=`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(A.email)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
     const b=d.querySelector(`[data-copy="${k}"]`); b.onclick=()=>navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied';});}

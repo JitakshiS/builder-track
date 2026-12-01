@@ -59,8 +59,8 @@ Thank you for your interest in Builder Track. Your application is in.
 
 Here's what happens next:
 
-1. I read every application as it comes in. If you're selected for the next step, I'll email you a short set of questions about the problem you'd bring.
-2. After that, I'll invite a small group to a 20-minute call.
+1. I read every application as it comes in.
+2. If it looks like a fit, I'll email you a link to book a 20-minute call with me.
 3. Applications close Friday, December 11, and everyone hears back by Friday, December 18.
 
 If anything changes on your side, or you have a question, just reply to this email.
