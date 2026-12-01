@@ -205,11 +205,15 @@ function callEmail(a){const n=a.answers.fullName.split(' ')[0];const fo=(a.answe
 
 Hi ${n},
 
-Thank you for applying to Builder Track! I'd love to find 20 minutes to talk and hear more about ${fo?fo.replace(/^./,c=>c.toLowerCase()):'your work'}.
+Thank you for applying to Builder Track! I'd love to find 20 minutes to talk, ${fo?`hear more about "${fo}," `:''}and learn about you before we move to the next step.
 
-Pick any time before December 16 here: ${BOOKING_URL}
+Pick any time this week or the next that works best for you: ${BOOKING_URL}
 
-Talk soon,
+Let me know if you have any questions in the meantime.
+
+Looking forward to hearing from you soon!
+
+Cheers,
 Jitakshi`;}
 function approverOf(a){const p=a.prep||{};return {name:p.approverName||a.answers.approverName||'',email:p.approverEmail||a.answers.approverEmail||''};}
 function hasApprover(a){return a.answers.payer==='My organization'&&!!approverOf(a).email;}
