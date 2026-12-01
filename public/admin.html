@@ -92,7 +92,7 @@
 const KEY='bt-passcode'; let pass=localStorage.getItem(KEY)||''; let APPS=[]; let cur=null;
 const STATUSES=['new','step two sent','step two in','call booked','offered','waitlist','confirmed','declined','withdrawn'];
 const CRIT=[['role','Seniority'],['problem','Problem'],['employer','Cost covered'],['time','Commitment']];
-const BOOKING_URL=localStorage.getItem('bt-booking')||'https://cal.com/jitakshi/15min';
+const BOOKING_URL=(function(v){return v&&v.indexOf('/15min')<0?v:'https://cal.com/jitakshi/builder-program-voltasprint';})(localStorage.getItem('bt-booking'));
 const EMAIL_TO={'creativej.me@gmail.com':1};
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function total(a){return CRIT.reduce((t,[k])=>t+(Number(a.score?.[k])||0),0);}
