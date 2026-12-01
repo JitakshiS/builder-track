@@ -497,6 +497,29 @@
   .sclose{margin-top:22px;color:#e98a68;font-weight:650;font-size:15px}
   .seatsec #seat{box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(246,241,231,.06)}
   @media (max-width:960px){.hero.dk .grid.hgrid{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr;gap:32px}.hero.dk{min-height:auto;padding:56px 0 64px}}
+
+  .flabels .flab{pointer-events:auto;cursor:pointer}
+  .hero.dk > .wrap{pointer-events:none}.hero.dk .hleft{pointer-events:auto}
+  .hero.dk [data-pop]{cursor:pointer}
+  .hero.dk .heroproof{border-bottom:1px dashed rgba(246,241,231,.25);padding-bottom:4px;display:inline-block}
+  .pop{position:absolute;z-index:20;width:300px;max-width:calc(100vw - 32px);background:rgba(22,19,16,.94);color:#f6f1e7;border:1px solid rgba(246,241,231,.14);border-radius:18px;padding:16px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .2s ease,transform .2s ease}
+  .pop.show{opacity:1;transform:none}
+  .pop .pk{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e98a68}
+  .pop h4{margin:4px 0 0;font-size:17px;letter-spacing:-0.01em;color:#fff}
+  .pop p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:rgba(246,241,231,.75)}
+  .pop .ba{display:grid;gap:8px;margin-top:12px}
+  .pop .ba div{border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.45}
+  .pop .ba .b{background:rgba(246,241,231,.06);color:rgba(246,241,231,.72)}
+  .pop .ba .a{background:linear-gradient(135deg,rgba(216,88,47,.35),rgba(193,74,38,.2));color:#fff}
+  .pop .ba small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+  .pop ul{margin:10px 0 0;padding-left:16px;font-size:13.5px;line-height:1.5;color:rgba(246,241,231,.78)}
+  .pop .pcert{margin-top:12px;background:#fffdf8;color:#1a1814;border-radius:12px;padding:12px 14px;position:relative}
+  .pop .pcert small{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c14a26}
+  .pop .pcert b{display:block;font-size:18px;margin-top:3px}.pop .pcert span{font-size:11.5px;color:#8a8278}
+  .pop .pcert i{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#e98a68 0 40%,#c14a26 41%)}
+  .pop .pdots{display:flex;gap:6px;margin-top:12px}.pop .pdots i{width:18px;height:18px;border-radius:50%;background:rgba(246,241,231,.18)}.pop .pdots i.me{background:#e98a68;box-shadow:0 0 0 3px rgba(233,138,104,.3)}
+  .pop .prow{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px dashed rgba(246,241,231,.14);color:rgba(246,241,231,.78)}
+  .pop .prow.t{border:0;color:#fff;font-weight:800;font-size:15px}
 </style></head>
 <body><div class="sprog" id="sprog"></div>
 
@@ -506,15 +529,15 @@
   <a class="btn" href="#seat">Apply free</a>
 </div></nav>
 
-<header class="hero dk" id="top"><canvas id="field" aria-hidden="true"></canvas><div class="flabels" id="flabels" aria-hidden="true"></div><div class="fglow" aria-hidden="true"></div><p class="fcap" aria-hidden="true">Each dot is a piece of your work week. Move through it.</p><div class="wrap">
+<header class="hero dk" id="top"><canvas id="field" aria-hidden="true"></canvas><div class="flabels" id="flabels" aria-hidden="true"></div><div class="fglow" aria-hidden="true"></div><div class="pop" id="pop" role="tooltip" hidden></div><p class="fcap" aria-hidden="true">Each dot is a piece of your work week. Move through it.</p><div class="wrap">
   <div class="grid hgrid">
     <div class="hleft">
       <span class="eyebrow">For women in mid-career and senior roles &middot; 10 seats &middot; Volta, Halifax</span>
       <h1>Become the woman who <span class="hl">brings AI to your team.</span></h1>
       <p class="lead">Eight weeks at Volta, February 9 to March 31. You learn AI by building a working tool for a real task on your team, with hands-on help in the room. No coding needed.</p>
-      <ul class="bpills" aria-label="What you get"><li class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span><span>Upskill in AI</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span>Learn by doing</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span>In person, hands-on help</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>Weekly one-on-one mentorship</span></li><li class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span>Certificate for your credentials</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="9" cy="15" r="2"/><circle cx="15" cy="15" r="2"/></svg></span><span>An intimate cohort of 10</span></li></ul>
-      <p class="heroproof"><b>10 of 10</b> women in our last cohort at Volta shipped a working app. None had written code before.</p>
-      <div class="hcta"><a class="btn" href="#seat">Claim your seat<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="hchip" href="#seat"><b>50% OFF</b>Volta sponsors half your seat</a></div>
+      <ul class="bpills" aria-label="What you get"><li data-pop="up" tabindex="0" class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span><span>Upskill in AI</span></li><li data-pop="do" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span>Learn by doing</span></li><li data-pop="room" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span>In person, hands-on help</span></li><li data-pop="one" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>Weekly one-on-one mentorship</span></li><li data-pop="cert" tabindex="0" class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span>Certificate for your credentials</span></li><li data-pop="ten" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="9" cy="15" r="2"/><circle cx="15" cy="15" r="2"/></svg></span><span>An intimate cohort of 10</span></li></ul>
+      <p class="heroproof" data-pop="proof" tabindex="0"><b>10 of 10</b> women in our last cohort at Volta shipped a working app. None had written code before.</p>
+      <div class="hcta"><a class="btn" href="#seat">Claim your seat<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="hchip" href="#seat" data-pop="deal"><b>50% OFF</b>Volta sponsors half your seat</a></div>
     </div>
 
 
@@ -839,7 +862,8 @@ s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
   for(var k=0;k<N;k++){var c=k%C.length,ce=centers[c],sp=.2+Math.random()*.05,dust=Math.random()<.12;P.push({c:c,x:dust?(Math.random()-.5)*5:ce.x+g()*sp,y:dust?(Math.random()-.5)*3:ce.y+g()*sp*.85,z:dust?(Math.random()-.5)*3:ce.z+g()*sp,r:Math.random()*1.7+.6,h:Math.random()<.08,tw:Math.random()*6.28,dx:0,dy:0});}
   var lab=document.getElementById('flabels');var L=C.map(function(cc){var e=document.createElement('span');e.className='flab';e.innerHTML='<i style="background:'+cc[1]+'"></i>'+cc[0];lab.appendChild(e);return e;});
   var you=document.createElement('span');you.className='flab';you.innerHTML='<i style="background:#fff"></i>You';lab.appendChild(you);
-  var mx=-9999,my=-9999,tx=0,ty=0,ax=0,ay=0,rot=0,conv=0,burst=0;
+  var mx=-9999,my=-9999,tx=0,ty=0,ax=0,ay=0,rot=0,conv=0,burst=0,last=[],lastYou=null;window.btHover=-1;
+  window.btNearest=function(e){var r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,best=null,bd=(mob?70:110)*(mob?70:110);for(var i=0;i<last.length;i++){if(!last[i])continue;var dx=last[i][0]-x,dy=last[i][1]-y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i;}}if(lastYou){var dx2=lastYou[0]-x,dy2=lastYou[1]-y;if(dx2*dx2+dy2*dy2<40*40)return 'you';}return conv>.5?null:best;};
   function size(){var r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);mob=innerWidth<760;}
   addEventListener('resize',size);size();
   hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;tx=(mx/W-.5);ty=(my/H-.5);});
@@ -848,7 +872,7 @@ s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
   var visible=true;new IntersectionObserver(function(en){visible=en[0].isIntersecting;},{threshold:0}).observe(hero);
   function frame(t){
     requestAnimationFrame(frame);if(!visible)return;
-    ax+=(tx-ax)*.05;ay+=(ty-ay)*.05;if(!reduce)rot+=.0016;
+    ax+=(tx-ax)*.05;ay+=(ty-ay)*.05;if(!reduce&&window.btHover===-1)rot+=.0016;
     var hp=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.8)));conv+=(hp-conv)*.08;
     ctx.clearRect(0,0,W,H);
     var cx=mob?W*.5:W*.72,cy=mob?H*.22:H*.5,sc=mob?W*.36:Math.min(W*.22,H*.36),cr=Math.cos(rot+ax*.8),sr=Math.sin(rot+ax*.8),ct=Math.cos(ay*.5+.25),st=Math.sin(ay*.5+.25);
@@ -864,19 +888,58 @@ s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
       var ddx=px-mx,ddy=py-my,dd=ddx*ddx+ddy*ddy,R=mob?70:120;
       if(dd<R*R){var f=(1-Math.sqrt(dd)/R)*26;var m=Math.sqrt(dd)||1;q.dx+=(ddx/m*f-q.dx)*.2;q.dy+=(ddy/m*f-q.dy)*.2;}else{q.dx*=.92;q.dy*=.92;}
       px+=q.dx;py+=q.dy;var a=(.5+.5*Math.min(1,(pr[2]-.6)*1.6))*(.75+.25*Math.sin(t*.002+q.tw));
-      ctx.fillStyle=C[q.c][1];ctx.globalAlpha=Math.max(.08,Math.min(1,a));var rr=q.r*pr[2]*(mob?1:1.15);
+      var hv=window.btHover;if(hv>=0){a*=q.c===hv?1.5:.35;}ctx.fillStyle=C[q.c][1];ctx.globalAlpha=Math.max(.06,Math.min(1,a));var rr=q.r*pr[2]*(mob?1:1.15)*(hv===q.c?1.5:1);
       ctx.beginPath();ctx.arc(px,py,rr,0,6.283);ctx.fill();if(q.h){ctx.globalAlpha*=.18;ctx.beginPath();ctx.arc(px,py,rr*5,0,6.283);ctx.fill();}}
     ctx.globalAlpha=1;
     ctx.globalCompositeOperation='source-over';for(var lj=0;lj<C.length;lj++){var ce2=centers[lj],e2=proj(ce2.x*(1-conv),ce2.y*(1-conv),ce2.z*(1-conv));if(yc&&e2){var lg=ctx.createLinearGradient(yc[0],yc[1],e2[0],e2[1]);lg.addColorStop(0,'rgba(255,240,225,.35)');lg.addColorStop(1,'rgba(255,240,225,0)');ctx.strokeStyle=lg;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(yc[0],yc[1]);ctx.lineTo(e2[0],e2[1]);ctx.stroke();}}ctx.globalCompositeOperation='lighter';
     // the You core
     if(yc){var gr=ctx.createRadialGradient(yc[0],yc[1],0,yc[0],yc[1],40+conv*60);gr.addColorStop(0,'rgba(255,240,225,'+(.55+conv*.4)+')');gr.addColorStop(1,'rgba(233,138,104,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(yc[0],yc[1],40+conv*60,0,6.283);ctx.fill();}
     ctx.globalCompositeOperation='source-over';
-    for(var j=0;j<C.length;j++){var ce=centers[j],pp=proj(ce.x*(1-conv),ce.y*(1-conv)-.38,ce.z*(1-conv));if(!pp){L[j].style.opacity=0;continue;}
-      L[j].style.transform='translate('+(pp[0]-40)+'px,'+(pp[1])+'px)';L[j].style.opacity=(!mob&&pp[0]<W*.48?0:1)*Math.max(0,Math.min(1,(pp[2]-.6)*2.4))*(1-conv*1.6);}
-    if(yc){you.style.transform='translate('+(yc[0]-22)+'px,'+(yc[1]+18)+'px)';you.style.opacity=.6+conv*.4;}
+    for(var j=0;j<C.length;j++){var ce=centers[j];last[j]=proj(ce.x*(1-conv),ce.y*(1-conv),ce.z*(1-conv));var pp=proj(ce.x*(1-conv),ce.y*(1-conv)-.38,ce.z*(1-conv));if(!pp){L[j].style.opacity=0;continue;}
+      L[j].style.transform='translate('+(pp[0]-40)+'px,'+(pp[1])+'px)';L[j].dataset.pop='c'+j;L[j].style.opacity=(!mob&&pp[0]<W*.48?0:1)*Math.max(0,Math.min(1,(pp[2]-.6)*2.4))*(1-conv*1.6);}
+    lastYou=yc;if(yc){you.style.transform='translate('+(yc[0]-22)+'px,'+(yc[1]+18)+'px)';you.style.opacity=.6+conv*.4;}
     if(burst>0)burst=Math.max(0,burst-.02);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+  var hero=document.getElementById('top'),pop=document.getElementById('pop');if(!pop)return;
+  function ba(k,t,b,a){return '<span class="pk">'+k+'</span><h4>'+t+'</h4><div class="ba"><div class="b"><small>Today</small>'+b+'</div><div class="a"><small>The tool you build</small>'+a+'</div></div>';}
+  var D={
+    c0:ba('An example build','The Friday report','Rebuilt by hand from three sheets every Friday.','Pulls the numbers and drafts the report, ready for you to review.'),
+    c1:ba('An example build','The shared inbox','Sorted by hand every morning.','Reads each request, tags it and sends it to the right person with a summary.'),
+    c2:ba('An example build','Onboarding questions','The same ten questions from every new hire.','A guide new staff can ask, answering from your own documents.'),
+    c3:ba('An example build','Client notes','Typed into three places after every call.','Turns one conversation into a clean brief and fills in the file.'),
+    c4:ba('An example build','The board pack','Days of copy and paste every month.','Assembles the pack from your sources into a first draft.'),
+    c5:ba('An example build','Meeting follow-ups','Written from memory, late at night.','Drafts the follow-up with actions and owners from your notes.'),
+    you:'<span class="pk">At the centre</span><h4>You</h4><p>The person who knows the work best, building the tool for it. Scroll, and watch everything come together around you.</p>',
+    up:'<span class="pk">Upskill in AI</span><h4>What you&rsquo;ll learn</h4><ul><li>How to pick a task AI can really help with</li><li>How to build and test a working tool</li><li>How to roll it out so your team actually uses it</li></ul>',
+    do:'<span class="pk">Learn by doing</span><h4>Every session, you build</h4><p>You work on your own tool from the first week, on a real task from your job. By week five, the first version works.</p>',
+    room:'<span class="pk">In person, hands-on help</span><h4>Two evenings a week at Volta</h4><p>Tuesdays and Wednesdays on Argyle Street, with Jitakshi in the room and Volta&rsquo;s Lab team for the first two weeks. Help is beside you, not behind a screen.</p>',
+    one:'<span class="pk">Weekly one-on-one mentorship</span><h4>30 minutes, every week</h4><p>Time with Jitakshi on your build, where you&rsquo;re stuck, and what to do next.</p>',
+    cert:'<span class="pk">For your credentials</span><h4>A certificate of completion</h4><div class="pcert"><small>Certificate of completion</small><b>Builder Track</b><span>with Volta &middot; March 31, 2027</span><i></i></div><p>Presented on demo night. Add it to your LinkedIn profile.</p>',
+    ten:'<span class="pk">An intimate cohort</span><h4>Ten seats, at your level</h4><div class="pdots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i></div><p>Ten women in mid-career and senior roles, in the same room for eight weeks.</p>',
+    deal:'<span class="pk">Founding cohort offer</span><h4>Volta sponsors half your seat</h4><div class="prow"><span>Full seat</span><span>$2,200</span></div><div class="prow"><span>Volta sponsors</span><span>&minus;$1,100</span></div><div class="prow t"><span>You pay</span><span>$1,100 + HST</span></div><p>Apply the code VOLTA50 on your seat card. Nothing to pay unless you&rsquo;re accepted.</p>',
+    proof:'<span class="pk">Volta AI Sprint, 2026</span><h4>What they built</h4><ul><li>A catalogue of two decades of mycology data</li><li>A tool helping people with ADHD navigate the internet</li><li>A guide to non-profit programs and funding</li><li>A client intake portal for a tax law practice</li><li>Support for newcomers experiencing isolation</li></ul>'
+  };
+  var cur=null;
+  function show(key,x,y,above){if(!D[key])return;if(cur!==key){pop.innerHTML=D[key];cur=key;}pop.hidden=false;
+    var r=hero.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,px=above?x:x+18,py=above?y-h-12:y+18;
+    if(px+w>r.width-12)px=x-w-18;if(px<12)px=12;if(py+h>r.height-12)py=y-h-18;if(py<12)py=12;
+    pop.style.left=px+'px';pop.style.top=py+'px';requestAnimationFrame(function(){pop.classList.add('show')});}
+  function hide(){cur=null;pop.classList.remove('show');window.btHover=-1;}
+  function rel(e){var r=hero.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+  function at(el){var b=el.getBoundingClientRect(),r=hero.getBoundingClientRect();var k=el.dataset.pop;if(/^c\d$/.test(k))window.btHover=+k.slice(1);var lab=/^c\d$/.test(k);show(k,lab?b.left-r.left+b.width+8:b.left-r.left,lab?b.top-r.top:b.top-r.top,!lab);}
+  hero.addEventListener('pointerover',function(e){var el=e.target.closest('[data-pop]');if(el)at(el);});
+  hero.addEventListener('pointerout',function(e){var el=e.target.closest('[data-pop]');if(el&&!el.contains(e.relatedTarget))hide();});
+  hero.addEventListener('focusin',function(e){var el=e.target.closest('[data-pop]');if(el)at(el);});
+  hero.addEventListener('focusout',hide);
+  hero.addEventListener('pointermove',function(e){if(e.target.closest('[data-pop]'))return;var k=window.btNearest?window.btNearest(e):null;var p=rel(e);
+    if(k!==null){window.btHover=k==='you'?-2:k;show(k==='you'?'you':'c'+k,p[0],p[1]);}else if(cur&&(/^c\d$/.test(cur)||cur==='you')){hide();}});
+  hero.addEventListener('pointerleave',hide);
+  document.addEventListener('pointerdown',function(e){if(!hero.contains(e.target))hide();});
 })();
 </script>
 </body></html>
