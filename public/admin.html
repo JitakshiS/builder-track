@@ -279,18 +279,23 @@ function open(id,scroll=true){
   document.getElementById('mailto').target='_blank';
   const mails={call:callEmail(a),nudge:nudgeEmail(a)};
   for(const [k,m] of Object.entries(mails)){const subj=m.split('\n')[0].replace('Subject: ','');const txt=m.split('\n').slice(2).join('\n');
-    d.querySelector(`[data-gmail="${k}"]`).href=`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(A.email)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
-    const b=d.querySelector(`[data-copy="${k}"]`); b.onclick=()=>navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied';});}
+    const gl=d.querySelector(`[data-gmail="${k}"]`); if(gl) gl.href=`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(A.email)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`;
+    const b=d.querySelector(`[data-copy="${k}"]`); if(b) b.onclick=()=>navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied';});}
   document.getElementById('setBooking').onclick=()=>{const v=prompt('Your booking link (Google Calendar, Calendly, Cal.com):',localStorage.getItem('bt-booking')||'');if(v!==null){localStorage.setItem('bt-booking',v.trim());location.reload();}};
   document.getElementById('copyEmail').onclick=()=>navigator.clipboard.writeText(txt).then(()=>{document.getElementById('copyEmail').textContent='Copied';});
   d.querySelectorAll('.score select').forEach(s=>s.onchange=()=>{const t=[...d.querySelectorAll('.score select')].reduce((n,x)=>n+(Number(x.value)||0),0);document.getElementById('tot').textContent=t||'';});
   document.getElementById('close').onclick=()=>{d.style.display='none';cur=null;};
+  d.querySelectorAll('#status,.score select,#notes,#mc').forEach(el=>el.addEventListener(el.tagName==='TEXTAREA'?'input':'change',()=>{const sv=document.getElementById('saved');if(sv){sv.textContent='Unsaved changes';sv.style.color='#b54708';sv.style.fontWeight='700';}}));
   document.getElementById('save').onclick=async()=>{
     const score={}; d.querySelectorAll('.score select').forEach(s=>{if(s.value)score[s.dataset.k]=Number(s.value);});
     const mc=document.getElementById('mc').checked;
     const patch={status:document.getElementById('status').value,score,notes:document.getElementById('notes').value,managerConfirmed:mc,managerConfirmedAt:mc?(a.managerConfirmedAt||new Date().toISOString()):null};
-    const upd=await api('/api/applications/'+a.id,{method:'PATCH',body:JSON.stringify(patch)});
-    Object.assign(a,upd); document.getElementById('saved').textContent='Saved'; render();
+    const sv=document.getElementById('saved'),btn=document.getElementById('save');btn.disabled=true;btn.textContent='Saving...';sv.textContent='';sv.style.color='';
+    try{const upd=await api('/api/applications/'+a.id,{method:'PATCH',body:JSON.stringify(patch)});if(!upd||upd.error)throw new Error(upd&&upd.error||'no response');
+      Object.assign(a,upd); render(); const t=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+      const sv2=document.getElementById('saved');if(sv2){sv2.textContent='\u2713 Saved at '+t+' (status: '+a.status+')';sv2.style.color='#1f7a4d';sv2.style.fontWeight='700';}}
+    catch(err){if(err.message!=='passcode'){sv.textContent='Could not save. Check your connection and try again.';sv.style.color='#b42318';sv.style.fontWeight='700';}}
+    finally{const b2=document.getElementById('save');if(b2){b2.disabled=false;b2.textContent='Save';}}
   };
   document.getElementById('del').onclick=async()=>{
     const b=document.getElementById('del'); if(b.textContent==='Delete'){b.textContent='Really delete? Click again';return;}
