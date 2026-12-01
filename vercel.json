@@ -5,10 +5,35 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/for-employers", "destination": "/#employers", "permanent": false }
+    {
+      "source": "/for-employers",
+      "destination": "/#employers",
+      "permanent": false
+    },
+    {
+      "source": "/preview",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/volta", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/volta",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
