@@ -201,21 +201,13 @@ Please send your answers by [date]. After that I'll invite a small group to a 20
 
 Jitakshi
 Builder Track, with Volta`;}
-function callEmail(a){const n=a.answers.fullName.split(' ')[0];const fo=(a.answers.focus||'').trim().replace(/[.]$/,'');return `Subject: Builder Track: let's find 20 minutes to talk
+function callEmail(a){const n=a.answers.fullName.split(' ')[0];const fo=(a.answers.focus||'').trim().replace(/[.]$/,'');return `Subject: Builder Track: let's talk
 
 Hi ${n},
 
-Thank you for applying to Builder Track. I've read your application, and I'd love to talk.
-${fo?`\nYou mentioned ${fo.replace(/^./,c=>c.toLowerCase())}, and I'd like to hear more about it.\n`:''}
-The next step is a 20-minute call with me. It's a conversation, not a test, so there's nothing to prepare. It helps to think about two things beforehand:
-→ the one task that takes up the most time on your team, and what would change if it were solved
-→ how the cost would be covered, if you're not sure yet
+Thank you for applying to Builder Track! I'd love to find 20 minutes to talk and hear more about ${fo?fo.replace(/^./,c=>c.toLowerCase()):'your work'}.
 
-You can pick a time that suits you here: ${BOOKING_URL}
-
-Calls run until December 16, and everyone hears back by Friday, December 18.
-
-If anything comes up before then, just reply to this email.
+Pick any time before December 16 here: ${BOOKING_URL}
 
 Talk soon,
 Jitakshi`;}
