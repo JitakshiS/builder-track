@@ -13,7 +13,7 @@ const DATA_DIR = path.join(ROOT, 'data');
 const APPS_FILE = path.join(DATA_DIR, 'applications.json');
 const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 const HOURS_FILE = path.join(DATA_DIR, 'hours.json');
-const { summarize, validHours, validateApplication, validatePrep, cleanPrep, newRecord } = require('./shared');
+const { summarize, validHours, validateApplication, validatePrep, cleanPrep, newRecord, validateStart } = require('./shared');
 const BACKUP_DIR = path.join(ROOT, 'backups');
 const MAX_BACKUPS = 50;
 
@@ -67,6 +67,21 @@ const server = http.createServer(async (req, res) => {
   // API
   if (p === '/api/applications' && req.method === 'POST') {
     let a; try { a = await body(req); } catch { return send(res, 400, { error: 'Bad JSON' }); }
+    if (a.stage === 'start') {
+      const e1 = validateStart(a); if (e1) return send(res, 400, { error: e1 });
+      const list = apps();
+      const rec = newRecord({ fullName: a.fullName, email: a.email, organization: a.organization, seat: a.seat, source: a.source }, crypto.randomBytes(5).toString('hex'), crypto.randomBytes(6).toString('hex'));
+      rec.status = 'started'; list.push(rec); saveApps(list);
+      return send(res, 201, { ok: true, id: rec.id, t: rec.prepToken });
+    }
+    if (a.id && a.t) {
+      const list = apps(); const rec = list.find(r => r.id === a.id && r.prepToken === a.t);
+      if (!rec) return send(res, 404, { error: 'We could not find your application. Please start again' });
+      const merged = { ...rec.answers, ...a }; delete merged.id; delete merged.t; delete merged.stage;
+      const e2 = validateApplication(merged); if (e2) return send(res, 400, { error: e2 });
+      rec.answers = merged; if (rec.status === 'started') { rec.status = 'new'; rec.completedAt = new Date().toISOString(); }
+      saveApps(list); return send(res, 200, { ok: true, id: rec.id });
+    }
     const problem = validateApplication(a);
     if (problem) return send(res, 400, { error: problem });
     const list = apps();

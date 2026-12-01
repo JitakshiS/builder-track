@@ -15,7 +15,25 @@ const HOURS_TOTAL = 126;
 // Step one: register interest. Who she is, her role, and who would cover the cost.
 const REQUIRED = ['fullName', 'email', 'organization', 'role', 'years', 'teamSize', 'payer'];
 // Statuses, in pipeline order.
-const STATUSES = ['new', 'step two sent', 'step two in', 'call booked', 'offered', 'waitlist', 'confirmed', 'declined', 'withdrawn'];
+const STATUSES = ['started', 'new', 'step two sent', 'step two in', 'call booked', 'offered', 'waitlist', 'confirmed', 'declined', 'withdrawn'];
+
+// Step one of the page form: name, email and organization, saved straight away so we can follow up.
+function validateStart(a) {
+  if (!a || typeof a !== 'object') return 'Bad request';
+  if (!String(a.fullName || '').trim() || !String(a.organization || '').trim()) return 'Please add your name and organization.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(a.email || '').trim())) return 'Please add a valid email.';
+  return null;
+}
+function startedEmail(rec, site) {
+  const a = rec.answers;
+  return `Someone started a Builder Track application (step one only so far)
+
+${a.fullName}, ${a.organization}
+${a.email}
+
+If she doesn't finish, you can reach out. Open the hub: ${site}/admin
+`;
+}
 
 function validateApplication(a) {
   if (!a || typeof a !== 'object') return 'Bad request';
@@ -96,4 +114,4 @@ function newRecord(a, idHex, tokenHex) {
   return { id: 'app-' + idHex, submittedAt: new Date().toISOString(), status: 'new', score: {}, notes: '', managerConfirmed: false, managerConfirmedAt: null, prepToken: tokenHex, prep: null, prepAt: null, answers: a };
 }
 
-module.exports = { HOURS_PLAN, HOURS_TOTAL, REQUIRED, STATUSES, validateApplication, validatePrep, cleanPrep, teamEmail, applicantEmail, summarize, validHours, newRecord };
+module.exports = { HOURS_PLAN, HOURS_TOTAL, REQUIRED, STATUSES, validateStart, startedEmail, validateApplication, validatePrep, cleanPrep, teamEmail, applicantEmail, summarize, validHours, newRecord };

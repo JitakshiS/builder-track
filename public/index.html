@@ -307,6 +307,60 @@
   .seat .done{padding:28px 24px 30px;display:grid;gap:10px;color:var(--accent);border-top:1px solid var(--line)}
   .seat .done h3{color:var(--ink)}
   .seat .done p{font-size:15px;color:var(--body)}
+
+  .bpills{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .bpills li{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 7px;font-size:15px;font-weight:650;color:var(--ink);box-shadow:0 10px 22px -18px rgba(26,24,20,.55);transition:transform .2s ease}
+  .bpills li:hover{transform:translateY(-2px)}
+  .bpills .pi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--wash);color:var(--accent);flex:none}
+  .bpills li.hot{background:var(--ink);border-color:var(--ink);color:var(--on-dark)}
+  .bpills li.hot .pi{background:var(--accent);color:#fff}
+  .forg{margin-top:22px;font-size:15.5px;color:var(--body);max-width:56ch}
+  .forg b{color:var(--ink)}
+  .coupon{position:relative;margin:14px 24px 0;display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;background:linear-gradient(135deg,#fff6f1,var(--wash));border:1px solid rgba(193,74,38,.28);border-radius:18px;overflow:visible;box-shadow:0 16px 30px -22px rgba(193,74,38,.7)}
+  .cstub{align-self:stretch;position:relative;overflow:hidden;border-radius:17px 0 0 17px;background:linear-gradient(160deg,#d8582f,var(--accent) 55%,var(--accent-deep));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;border-right:2px dashed rgba(255,255,255,.55)}
+  .cstub b{font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1}
+  .cstub span{font-size:13px;font-weight:800;letter-spacing:.14em;margin-top:2px}
+  .cstub::after{content:"";position:absolute;top:-40%;left:-60%;width:40%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:rotate(18deg);animation:sheen 3.2s ease-in-out 1s 2}
+  @keyframes sheen{to{left:140%}}
+  .cstub .ck{position:absolute;inset:0;display:grid;place-items:center;background:var(--accent-deep);opacity:0;transform:scale(.6);transition:all .35s ease}
+  .cstub .ck svg{width:38px;height:38px}
+  .coupon::before,.coupon::after{content:"";position:absolute;left:83px;width:18px;height:18px;border-radius:50%;background:var(--card);z-index:2}
+  .coupon::before{top:-10px;box-shadow:inset 0 -1px 0 rgba(193,74,38,.28)}
+  .coupon::after{bottom:-10px;box-shadow:inset 0 1px 0 rgba(193,74,38,.28)}
+  .cbody{padding:12px 10px 12px 16px;display:grid;gap:3px;min-width:0}
+  .ctag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .ctitle{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-0.01em;line-height:1.25}
+  .cmeta{font-size:12.5px;color:var(--muted)}
+  .cmeta i{font-style:normal;font-weight:800;color:var(--ink);letter-spacing:.06em;border:1px dashed rgba(193,74,38,.55);border-radius:6px;padding:1px 6px;background:#fff}
+  .capply{margin-right:14px;appearance:none;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 14px inherit;font-family:inherit;padding:10px 16px;cursor:pointer;white-space:nowrap}
+  .capply:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .coupon.on .cstub .ck{opacity:1;transform:none}
+  .coupon.on .capply{background:var(--accent);pointer-events:none}
+  .confetti{position:absolute;right:40px;top:50%;pointer-events:none}
+  .confetti i{position:absolute;width:7px;height:7px;border-radius:2px;background:var(--accent);opacity:0}
+  .confetti i:nth-child(2n){background:#e98a68}.confetti i:nth-child(3n){background:var(--ink)}
+  .coupon.burst .confetti i{animation:conf .9s ease-out forwards}
+  .coupon.burst .confetti i:nth-child(1){--x:-60px;--y:-46px}.coupon.burst .confetti i:nth-child(2){--x:-20px;--y:-58px}.coupon.burst .confetti i:nth-child(3){--x:24px;--y:-50px}.coupon.burst .confetti i:nth-child(4){--x:50px;--y:-20px}
+  .coupon.burst .confetti i:nth-child(5){--x:44px;--y:30px}.coupon.burst .confetti i:nth-child(6){--x:-8px;--y:44px}.coupon.burst .confetti i:nth-child(7){--x:-52px;--y:26px}.coupon.burst .confetti i:nth-child(8){--x:-70px;--y:-8px}
+  @keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}}
+  @media (prefers-reduced-motion:reduce){.cstub::after,.coupon.burst .confetti i{animation:none}}
+  .cnote{display:none;margin:8px 24px 0;font-size:13px;font-weight:650;color:var(--accent-deep)}
+  .cnote button{background:none;border:0;padding:0;margin-left:6px;color:var(--muted);font:600 13px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+  .seat.on .cnote{display:block}
+  .seat .sum .save{display:none;justify-self:end;background:var(--accent);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;letter-spacing:.02em}
+  .seat.on .sum .save{display:inline-block}
+  .seat .sum{display:grid}
+  .hform .prog{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .hform .prog span{height:5px;border-radius:999px;background:var(--line)}
+  .hform .prog span.on{background:var(--accent)}
+  .hform .ft small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px;letter-spacing:0}
+  .hform .more{border:0}
+  .hform .more summary{cursor:pointer;font-size:13.5px;font-weight:650;color:var(--accent);padding:2px 0;list-style:none}
+  .hform .more summary::-webkit-details-marker{display:none}
+  .hform .more summary::after{display:none}
+  .hform .more summary em{font-style:normal;font-weight:500;color:var(--muted)}
+  .hform .more[open]{display:grid;gap:12px}
+  @media (max-width:420px){.coupon{grid-template-columns:76px minmax(0,1fr);margin:14px 16px 0}.coupon::before,.coupon::after{left:67px}.cstub{grid-row:1 / span 2}.capply{grid-column:2;margin:0 12px 12px 16px;justify-self:start}.bpills li{font-size:14px;padding:6px 14px 6px 6px}.bpills .pi{width:30px;height:30px}}
 </style></head>
 <body>
 
@@ -321,59 +375,68 @@
     <div class="hleft">
       <span class="eyebrow">For women in mid-career and senior roles &middot; 10 seats &middot; Volta, Halifax</span>
       <h1>Become the woman who <span>brings AI to your team.</span></h1>
-      <p class="lead">Eight weeks of hands-on mentorship in an intimate cohort of 10, at Volta from February 9 to March 31. No coding needed.</p>
-      <div class="gains">
-        <div><span class="gk">For you</span><ul>
-          <li>Learn AI hands-on, with help in every session and a one-on-one with Jitakshi each week.</li>
-          <li>Build a working AI tool on your own work.</li>
-          <li>Become the person your team turns to for AI, a skill that goes with you into every role.</li></ul></div>
-        <div><span class="gk">For your organization</span><ul>
-          <li>A working tool on a problem your team already has, rolled out by March 31.</li>
-          <li>Someone in-house who can build the next one.</li>
-          <li>A demo night on March 31 where you see it live.</li></ul></div>
-      </div>
+      <p class="lead">Eight weeks at Volta, February 9 to March 31. You learn AI by building a working tool for a real task on your team, with hands-on help in the room. No coding needed.</p>
+      <ul class="bpills" aria-label="What you get"><li class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span><span>Upskill in AI</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span>Learn by doing</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span>In person, hands-on help</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>Weekly one-on-one mentorship</span></li><li class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span>Certificate for your credentials</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="9" cy="15" r="2"/><circle cx="15" cy="15" r="2"/></svg></span><span>An intimate cohort of 10</span></li></ul>
+      <p class="forg"><b>For your organization:</b> a working AI tool on a real problem, rolled out by March 31, and someone in-house who can build the next one.</p>
       <p class="heroproof"><b>10 of 10</b> women in our last cohort at Volta shipped a working app. None had written code before.</p>
-      <p class="meta">Applications close Friday, December 11. Tuesday and Wednesday evenings, 5:30 to 8:00 pm.</p>
       <div class="mcta"><a class="btn" href="#seat">Apply in 2 minutes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
     </div>
 
     <div class="seat" id="seat">
       <div class="hd"><b>Your seat &middot; Builder Track</b><span>Feb 9 to Mar 31, 2027</span></div>
-      <p class="incl">16 evenings at Volta &middot; a weekly one-on-one &middot; demo night and certificate</p>
-      <div class="code">
-        <p>Volta sponsors half of every seat. Apply it here.</p>
-        <div class="f"><span>VOLTA-SPONSORED</span><button type="button" id="applyspon">Apply</button></div>
-        <div class="ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Volta is sponsoring half your seat<button type="button" id="removespon">Pay full price</button></div>
+      <p class="incl">16 evenings at Volta &middot; weekly one-on-one &middot; certificate of completion</p>
+
+      <div class="coupon" id="coupon">
+        <div class="cstub"><b>50%</b><span>OFF</span><i class="ck" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+        <div class="cbody">
+          <span class="ctag">Exclusive &middot; Founding cohort</span>
+          <b class="ctitle">Volta sponsors half your seat</b>
+          <span class="cmeta">Code <i>VOLTA50</i> &middot; Valid until Dec 11</span>
+        </div>
+        <button type="button" class="capply" id="applyspon">Apply</button>
+        <span class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </div>
+      <p class="cnote" id="cnote">Offer applied. <button type="button" id="removespon">Remove</button></p>
+
       <div class="sum">
+        <div><span>Seat</span><span>$2,200</span></div>
+        <div class="disc"><span>Volta founding partner offer</span><span>&minus;$1,100</span></div>
         <div class="tot"><span>You pay</span><b><s>$2,200</s><span id="amt">$2,200</span><small>+ HST</small></b></div>
+        <span class="save" id="save">You save $1,100</span>
       </div>
 
-      <form id="apply" class="hform" novalidate>
-        <p class="ft">Apply in 2 minutes</p>
-        <input type="hidden" name="seat" id="seatval" value="full">
-        <div class="two">
-          <div class="fd"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name"></div>
-          <div class="fd"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email"></div>
-        </div>
-        <div class="two">
-          <div class="fd"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization"></div>
-          <div class="fd"><label for="role">Your role or title</label><input id="role" name="role" autocomplete="organization-title"></div>
-        </div>
+      <form id="s1" class="hform" novalidate>
+        <div class="prog"><span class="on"></span><span></span></div>
+        <p class="ft">Apply in 2 minutes <small>Step 1 of 2</small></p>
+        <div class="fd"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name"></div>
+        <div class="fd"><label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" inputmode="email"></div>
+        <div class="fd"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization"></div>
+        <div class="error" id="err1" role="alert"></div>
+        <button class="btn" type="submit" id="go1">Continue</button>
+        <p class="after">Free to apply. Nothing to pay today.</p>
+      </form>
+
+      <form id="s2" class="hform" novalidate hidden>
+        <div class="prog"><span class="on"></span><span class="on"></span></div>
+        <p class="ft"><span id="hi">Thanks!</span> A few quick questions <small>Step 2 of 2</small></p>
+        <div class="fd"><label for="role">Your role or title</label><input id="role" name="role" autocomplete="organization-title"></div>
         <div class="two">
           <div class="fd"><label for="years">Years in your field</label><select id="years" name="years"><option value="">Choose</option><option>Under 5 years</option><option>5 to 10 years</option><option>10 to 20 years</option><option>Over 20 years</option></select></div>
           <div class="fd"><label for="teamSize">People you work with</label><select id="teamSize" name="teamSize"><option value="">Choose</option><option>Just me</option><option>2 to 5</option><option>6 to 15</option><option>More than 15</option></select></div>
         </div>
         <div class="fd"><label for="payer">Who would cover the cost?</label><select id="payer" name="payer"><option value="">Choose</option><option value="My organization">My organization</option><option value="Myself">Myself</option><option value="Not sure yet">Not sure yet. I need to ask.</option></select></div>
-        <div class="fd"><label for="linkedin">LinkedIn profile <em>optional</em></label><input id="linkedin" name="linkedin" placeholder="linkedin.com/in/..."></div>
         <div class="fd"><label for="focus">What part of your work would you most like to improve? <em>optional</em></label><input id="focus" name="focus" maxlength="200" placeholder="For example: the monthly board report"></div>
-        <div class="fd"><label for="heard">How did you hear about it? <em>optional</em></label><select id="heard" name="heard"><option value="">Choose one</option><option>A LinkedIn post</option><option>A message from Jitakshi</option><option>Volta (website, email or the screens)</option><option>Someone recommended it</option><option>My employer</option><option>A community or newsletter</option><option>Other</option></select></div>
+        <details class="more"><summary>Add LinkedIn and how you heard about it <em>optional</em></summary>
+          <div class="fd"><label for="linkedin">LinkedIn profile</label><input id="linkedin" name="linkedin" placeholder="linkedin.com/in/..."></div>
+          <div class="fd"><label for="heard">How did you hear about it?</label><select id="heard" name="heard"><option value="">Choose one</option><option>A LinkedIn post</option><option>A message from Jitakshi</option><option>Volta (website, email or the screens)</option><option>Someone recommended it</option><option>My employer</option><option>A community or newsletter</option><option>Other</option></select></div>
+        </details>
         <label class="ck"><input type="checkbox" name="commit" value="ready">I can attend every session (Tuesdays and Wednesdays, 5:30 to 8:00 pm, February 9 to March 31), build for about four hours a week, and present my tool on demo night.</label>
         <label class="ck"><input type="checkbox" name="commit" value="accurate">The information here is accurate, and you can contact me about my application.</label>
-        <div class="error" id="err" role="alert"></div>
-        <button class="btn" type="submit" id="submit">Submit application</button>
+        <div class="error" id="err2" role="alert"></div>
+        <button class="btn" type="submit" id="go2">Submit application</button>
         <p class="after">Nothing to pay today. You pay only if you&rsquo;re accepted.</p>
       </form>
+
       <div class="done" id="done" hidden>
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
         <h3>Thank you. Your application is in.</h3>
@@ -575,29 +638,39 @@ if('IntersectionObserver' in window && !location.search.includes('static')){
 <script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v&&!localStorage.getItem('bt-src'))localStorage.setItem('bt-src',v.slice(0,40));if(!v&&!localStorage.getItem('bt-src')&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)localStorage.setItem('bt-src',h);}}catch(e){}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>
-(function(){var c=document.getElementById('seat'),amt=document.getElementById('amt'),sv=document.getElementById('seatval');
-function set(on){c.classList.toggle('on',on);amt.textContent=on?'$1,100':'$2,200';sv.value=on?'sponsored':'full';c.classList.remove('pop');void c.offsetWidth;if(on)c.classList.add('pop');}
+(function(){
+var c=document.getElementById('seat'),cp=document.getElementById('coupon'),amt=document.getElementById('amt'),seat='full';
+function set(on){seat=on?'sponsored':'full';c.classList.toggle('on',on);cp.classList.toggle('on',on);amt.textContent=on?'$1,100':'$2,200';
+  document.getElementById('applyspon').textContent=on?'Applied':'Apply';
+  cp.classList.remove('burst');c.classList.remove('pop');void cp.offsetWidth;if(on){cp.classList.add('burst');c.classList.add('pop');}}
 document.getElementById('applyspon').addEventListener('click',function(){set(true)});
 document.getElementById('removespon').addEventListener('click',function(){set(false)});
-var LABELS={fullName:'your name',email:'your email',organization:'your organization',role:'your role',years:'years in your field',teamSize:'people you work with',payer:'who would cover the cost'};
-var f=document.getElementById('apply');
-f.addEventListener('submit',async function(e){
-  e.preventDefault();
-  var fd=new FormData(f),a={};
-  for(var [k,v] of fd.entries()){ if(k==='commit'){(a[k]=a[k]||[]).push(v);} else a[k]=String(v).trim(); }
-  var missing=Object.keys(LABELS).filter(function(k){return !a[k]}).map(function(k){return LABELS[k]});
-  var cm=a.commit||[]; if(cm.indexOf('ready')<0) missing.push('the attendance tick'); if(cm.indexOf('accurate')<0) missing.push('the last tick');
-  var err=document.getElementById('err');
-  if(missing.length){err.style.display='block';err.textContent='Please fill in: '+missing.join(', ')+'.';return;}
-  err.style.display='none';
-  try{ a.source=localStorage.getItem('bt-src')||(document.referrer&&new URL(document.referrer).hostname!==location.hostname?new URL(document.referrer).hostname:'')||''; }catch(x){}
-  var b=document.getElementById('submit'); b.disabled=true; b.textContent='Sending...';
-  try{
-    var r=await fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});
-    if(!r.ok){var j=await r.json().catch(function(){return {}});throw new Error(j.error||'Something went wrong');}
-    f.hidden=true; document.getElementById('done').hidden=false; c.scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(ex){err.style.display='block';err.textContent=ex.message+'. Please try again, or email creativej.me@gmail.com.';b.disabled=false;b.textContent='Submit application';}
-});
+var s1=document.getElementById('s1'),s2=document.getElementById('s2'),done=document.getElementById('done');
+function src(){try{return localStorage.getItem('bt-src')||(document.referrer&&new URL(document.referrer).hostname!==location.hostname?new URL(document.referrer).hostname:'')||'';}catch(x){return ''}}
+function store(v){try{v?localStorage.setItem('bt-app',JSON.stringify(v)):localStorage.removeItem('bt-app')}catch(x){}}
+function stored(){try{return JSON.parse(localStorage.getItem('bt-app')||'null')}catch(x){return null}}
+function toStep2(first){s1.hidden=true;s2.hidden=false;document.getElementById('hi').textContent='Thanks, '+first+'!';}
+var prev=stored(); if(prev&&prev.id&&prev.t){toStep2(prev.first||'');}
+function fail(id,msg){var e=document.getElementById(id);e.style.display='block';e.textContent=msg;}
+async function post(body){var r=await fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});var j=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(j.error||'Something went wrong');return j;}
+s1.addEventListener('submit',async function(e){e.preventDefault();
+  var a={stage:'start',fullName:s1.fullName.value.trim(),email:s1.email.value.trim(),organization:s1.organization.value.trim(),seat:seat,source:src()};
+  if(!a.fullName||!a.email||!a.organization)return fail('err1','Please add your name, email and organization.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email))return fail('err1','Please check your email address.');
+  document.getElementById('err1').style.display='none';var b=document.getElementById('go1');b.disabled=true;b.textContent='Saving...';
+  try{var j=await post(a);var first=a.fullName.split(' ')[0];store({id:j.id,t:j.t,first:first});toStep2(first);s2.role.focus({preventScroll:true});}
+  catch(x){fail('err1',x.message+'. Please try again, or email creativej.me@gmail.com.');}
+  b.disabled=false;b.textContent='Continue';});
+var L={role:'your role',years:'years in your field',teamSize:'people you work with',payer:'who would cover the cost'};
+s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored();if(!p){s2.hidden=true;s1.hidden=false;return;}
+  var fd=new FormData(s2),a={id:p.id,t:p.t,seat:seat,source:src(),commit:[]};
+  for(var [k,v] of fd.entries()){if(k==='commit')a.commit.push(v);else a[k]=String(v).trim();}
+  var miss=Object.keys(L).filter(function(k){return !a[k]}).map(function(k){return L[k]});
+  if(a.commit.indexOf('ready')<0)miss.push('the attendance tick');if(a.commit.indexOf('accurate')<0)miss.push('the last tick');
+  if(miss.length)return fail('err2','Please fill in: '+miss.join(', ')+'.');
+  document.getElementById('err2').style.display='none';var b=document.getElementById('go2');b.disabled=true;b.textContent='Sending...';
+  try{await post(a);store(null);s2.hidden=true;done.hidden=false;c.scrollIntoView({behavior:'smooth',block:'start'});}
+  catch(x){fail('err2',x.message+'. Please try again, or email creativej.me@gmail.com.');b.disabled=false;b.textContent='Submit application';}});
 })();
 </script>
 </body></html>
