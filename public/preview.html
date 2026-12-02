@@ -741,7 +741,7 @@
         <div class="fd"><label for="email">Work email</label><input id="email" type="email" name="email" autocomplete="email" inputmode="email"></div>
         <div class="fd"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization"></div>
         <div class="error" id="err1" role="alert"></div>
-        <button class="btn" type="submit" id="go1">Continue</button>
+        <button class="btn" type="submit" id="go1">Get started</button>
         <p class="after">Free to apply. Nothing to pay today.</p>
       </form>
 
@@ -917,7 +917,7 @@ s1.addEventListener('submit',async function(e){e.preventDefault();
   document.getElementById('err1').style.display='none';var b=document.getElementById('go1');b.disabled=true;b.textContent='Saving...';
   try{var j=await post(a);var first=a.fullName.split(' ')[0];store({id:j.id,t:j.t,first:first});toStep2(first);s2.role.focus({preventScroll:true});}
   catch(x){fail('err1',x.message+'. Please try again, or email creativej.me@gmail.com.');}
-  b.disabled=false;b.textContent='Continue';});
+  b.disabled=false;b.textContent='Get started';});
 var L={role:'your role',years:'years in your field',teamSize:'people you work with',payer:'who would cover the cost'};
 s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored();if(!p){s2.hidden=true;s1.hidden=false;return;}
   var fd=new FormData(s2),a={id:p.id,t:p.t,seat:seat,source:src(),commit:[]};
