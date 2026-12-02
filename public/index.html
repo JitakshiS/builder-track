@@ -361,27 +361,361 @@
   .hform .more summary em{font-style:normal;font-weight:500;color:var(--muted)}
   .hform .more[open]{display:grid;gap:12px}
   @media (max-width:420px){.coupon{grid-template-columns:76px minmax(0,1fr);margin:14px 16px 0}.coupon::before,.coupon::after{left:67px}.cstub{grid-row:1 / span 2}.capply{grid-column:2;margin:0 12px 12px 16px;justify-self:start}.bpills li{font-size:14px;padding:6px 14px 6px 6px}.bpills .pi{width:30px;height:30px}}
+
+  /* scroll story */
+  .story{--sbg:#f6f1e7;--sfg:#1a1814;--sbody:#4a4640;--sline:rgba(26,24,20,.16);position:relative;background:var(--sbg)}
+  .sstage{background:var(--sbg);color:var(--sfg)}
+  .swrap{max-width:1200px;margin:0 auto;padding:96px 24px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+  .stl{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;position:relative;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--sbody)}
+  .stl li{position:relative;padding-top:18px;opacity:.55;transition:opacity .3s ease;white-space:nowrap}
+  .stl li.on{opacity:1;color:var(--sfg)}
+  .stl-bar{position:absolute;left:0;right:0;top:4px;height:2px;background:var(--sline);border-radius:2px}
+  .stl-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#c14a26;border-radius:2px}
+  .stl-bar i::after{content:"";position:absolute;right:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:#c14a26;box-shadow:0 0 0 5px rgba(193,74,38,.18)}
+  .stext{display:grid;gap:56px}
+  .ch .chk{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c14a26;margin-bottom:14px}
+  .ch h2{font-size:clamp(34px,4vw,56px);line-height:1.02;letter-spacing:-0.025em;color:var(--sfg);max-width:13ch}
+  .ch p{margin-top:18px;font-size:18px;line-height:1.55;color:var(--sbody);max-width:44ch}
+  .ch .btn{margin-top:28px}
+  .sviz{position:relative;width:100%;aspect-ratio:600/520}
+  .vbox{position:absolute;left:0;top:0;width:600px;height:520px;transform-origin:0 0}
+  .vlines{position:absolute;inset:0;width:600px;height:520px;overflow:visible}
+  .vlines path,.vlines line{fill:none;stroke:var(--sline);stroke-width:1.6;stroke-dasharray:5 6}
+  #l3 line{stroke:#c14a26;stroke-dasharray:none;stroke-width:2;opacity:.75}
+  #l5 line{stroke:#e98a68;stroke-dasharray:none;stroke-width:1.2;opacity:.6}
+  .tk{position:absolute;width:170px}
+  .tki{background:#fffdf8;border:1px solid rgba(26,24,20,.12);border-radius:16px;padding:12px 14px;box-shadow:0 14px 26px -20px rgba(26,24,20,.6);animation:drift 6s ease-in-out infinite}
+  .tk:nth-of-type(2n) .tki{animation-delay:-2s}.tk:nth-of-type(3n) .tki{animation-delay:-4s}
+  .tki b{display:block;font-size:14px;color:#1a1814;letter-spacing:-0.01em}
+  .tki small{display:block;font-size:12px;color:#8a8278;margin-top:2px;line-height:1.35}
+  .tkd{float:right;width:9px;height:9px;border-radius:50%;background:#c14a26;margin:4px 0 0 6px}
+  @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .you{position:absolute;left:262px;top:222px;width:76px;height:76px;border-radius:50%;background:#c14a26;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;box-shadow:0 0 0 10px rgba(193,74,38,.16),0 18px 30px -14px rgba(193,74,38,.8);z-index:5}
+  .win{position:absolute;left:150px;top:110px;width:300px;height:240px;background:#fffdf8;border:1px solid rgba(26,24,20,.14);border-radius:18px;box-shadow:0 30px 50px -28px rgba(26,24,20,.7);overflow:hidden;opacity:0;z-index:4}
+  .wbar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(26,24,20,.08);font-size:12px}
+  .wbar i{width:8px;height:8px;border-radius:50%;background:#e2d6c2}.wbar b{margin-left:6px;color:#1a1814}
+  .wbody{padding:12px;display:grid;gap:8px}
+  .wbody p{margin:0;font-size:12px;line-height:1.4;border-radius:12px;padding:8px 10px;max-width:86%}
+  .b1{justify-self:end;background:#c14a26;color:#fff;border-bottom-right-radius:4px}
+  .b2{background:#f3ecdf;color:#1a1814;border-bottom-left-radius:4px}
+  .wdoc{display:grid;gap:5px;padding:8px 10px;border:1px dashed rgba(193,74,38,.4);border-radius:10px}
+  .wdoc span{height:7px;border-radius:4px;background:#ede5d3}.wdoc span:nth-child(2){width:80%}.wdoc span:nth-child(3){width:60%}
+  .wprog{position:absolute;left:12px;right:12px;bottom:10px;height:5px;border-radius:9px;background:#ede5d3;overflow:hidden}
+  .wprog i{display:block;height:100%;width:0;background:#c14a26}
+  .av{position:absolute;width:44px;height:44px;border-radius:50%;background:#fffdf8;border:2px solid rgba(26,24,20,.18);display:grid;place-items:center;opacity:0;z-index:3}
+  .av i{width:16px;height:16px;border-radius:50%;background:#c9bfae;box-shadow:0 14px 0 -4px #c9bfae}
+  .av.lit{background:#c14a26;border-color:#c14a26}.av.lit i{background:#fff;box-shadow:0 14px 0 -4px #fff}
+  .cert{position:absolute;left:165px;top:245px;width:270px;padding:18px 20px;background:#fffdf8;border-radius:16px;border:1px solid rgba(26,24,20,.1);box-shadow:0 30px 50px -24px rgba(0,0,0,.55);opacity:0;z-index:6}
+  .cert small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c14a26}
+  .cert b{display:block;font-size:24px;letter-spacing:-0.02em;color:#1a1814;margin-top:6px}
+  .cert span{display:block;font-size:12.5px;color:#8a8278;margin-top:2px}
+  .cert .seal{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#e98a68 0 40%,#c14a26 41%);box-shadow:0 0 0 4px #f7e3d9}
+  .seats{position:absolute;left:60px;top:440px;width:480px;display:flex;justify-content:space-between;opacity:0;z-index:5}
+  .seats span{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.28);display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff}
+  .seats .me{background:#fff;color:#c14a26;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+  .onode{position:absolute;width:14px;height:14px;border-radius:50%;background:#e98a68;opacity:0;z-index:2}
+  .js-story .story{height:620vh}
+  .js-story .sstage{position:sticky;top:0;height:100vh;overflow:hidden}
+  .js-story .swrap{height:100vh;padding-top:84px;padding-bottom:40px;grid-template-rows:auto 1fr}
+  .js-story .stext{position:relative;display:block;height:100%}
+  .js-story .ch{position:absolute;left:0;right:0;top:50%;opacity:0;visibility:hidden}
+  .js-story .ch[data-i="0"]{opacity:1;visibility:visible}
+  .js-story .sviz{align-self:center}
+  html:not(.js-story) .sviz{display:none}
+  @media (max-width:900px){
+    .swrap{grid-template-columns:minmax(0,1fr);gap:16px}
+    .stl li:not(.on){font-size:0}.stl li:not(.on)::before{content:'';display:block;width:1px;height:1px}
+    .js-story .swrap{grid-template-rows:auto minmax(0,1fr) auto;padding-top:76px}
+    .js-story .sviz{grid-row:2;width:min(100%,50vh);aspect-ratio:600/520;height:auto;justify-self:center}
+    .js-story .stext{grid-row:3;height:36vh}
+    .js-story .ch{top:0}
+    .ch h2{font-size:clamp(28px,8vw,40px)}.ch p{font-size:16px;margin-top:10px}
+    .stl{font-size:10.5px}.stl li:nth-child(n){letter-spacing:0}
+  }
+  .sprog{position:fixed;left:0;top:0;height:3px;width:0;background:#c14a26;z-index:100}
+  #tk0{left:40px;top:40px}#tk1{left:350px;top:24px}#tk2{left:420px;top:170px}#tk3{left:10px;top:290px}#tk4{left:400px;top:360px}#tk5{left:90px;top:440px}#av0{left:278px;top:8px}#av1{left:437px;top:68px}#av2{left:503px;top:213px}#av3{left:437px;top:358px}#av4{left:278px;top:418px}#av5{left:119px;top:358px}#av6{left:53px;top:213px}#av7{left:119px;top:68px}#on0{left:458px;top:247px}#on1{left:442px;top:298px}#on2{left:449px;top:345px}#on3{left:440px;top:376px}#on4{left:392px;top:402px}#on5{left:332px;top:392px}#on6{left:264px;top:461px}#on7{left:236px;top:399px}#on8{left:127px;top:415px}#on9{left:132px;top:343px}#on10{left:141px;top:277px}#on11{left:115px;top:239px}#on12{left:134px;top:224px}#on13{left:93px;top:148px}#on14{left:145px;top:121px}#on15{left:221px;top:97px}#on16{left:273px;top:114px}#on17{left:299px;top:100px}#on18{left:381px;top:98px}#on19{left:422px;top:106px}#on20{left:443px;top:164px}#on21{left:508px;top:211px}
+
+  .emphead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end}
+  .emphead .lead{margin:0}
+  .ecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+  .ecard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:10px;min-height:200px}
+  .ecard .en{font-size:13px;font-weight:800;color:var(--accent)}
+  .ecard h3{margin-top:auto}
+  .ecard p{font-size:15.5px}
+  @media (max-width:860px){.emphead,.ecards{grid-template-columns:1fr}.emphead{gap:16px}.ecard{min-height:0}}
+  .js-story .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+  .wi{display:inline-block}
+  .hero h1 .w,.hero h1 .wi{color:inherit}
+  .js-story .final h2 .wi{color:rgba(255,255,255,.28)}
+
+  /* immersive dark hero */
+  nav.top.dk{background:rgba(14,13,11,.72);border-bottom-color:rgba(246,241,231,.08)}
+  nav.top.dk .brand{color:#f6f1e7}nav.top.dk .brand small{color:#968d7f}
+  nav.top.dk .links a{color:#cfc6b6}nav.top.dk .links a:hover{color:#e98a68}
+  .hero.dk{position:relative;overflow:hidden;background:radial-gradient(1200px 700px at 78% 35%,#2a1710 0%,rgba(14,13,11,0) 60%),radial-gradient(900px 600px at 10% 90%,#1f1410 0%,rgba(14,13,11,0) 60%),#0e0d0b;color:#f6f1e7;padding:72px 0 96px;min-height:calc(100vh - 70px)}
+  .hero.dk > .wrap{position:relative;z-index:3}
+  #field{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+  .fglow{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(620px 520px at 22% 50%,rgba(14,13,11,.78),rgba(14,13,11,0) 72%)}
+  .flabels{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .flab{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:650;color:rgba(246,241,231,.82);background:rgba(14,13,11,.55);border:1px solid rgba(246,241,231,.12);border-radius:999px;padding:4px 10px 4px 8px;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);will-change:transform,opacity}
+  .flab i{width:7px;height:7px;border-radius:50%;flex:none}
+  .fcap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;font-size:12.5px;color:rgba(246,241,231,.45);margin:0;white-space:nowrap}
+  .hero.dk .eyebrow{color:#e98a68}
+  .hero.dk .eyebrow::before{background:#e98a68}
+  .hero.dk h1{color:#f6f1e7}
+  .hero.dk h1 .hl{background:linear-gradient(100deg,#f2c46d 0%,#e98a68 40%,#d8582f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero.dk h1 .hl .w,.hero.dk h1 .hl .wi{color:transparent;background:inherit;-webkit-background-clip:text;background-clip:text}
+  .hero.dk h1 .w{padding:0 .06em .14em 0;margin:0 -.06em -.14em 0}
+  .hero.dk .lead{color:rgba(246,241,231,.74)}
+  .hero.dk .bpills li{background:rgba(246,241,231,.06);border-color:rgba(246,241,231,.14);color:#f6f1e7;box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .hero.dk .bpills .pi{background:rgba(233,138,104,.16);color:#e98a68}
+  .hero.dk .bpills li.hot{background:linear-gradient(135deg,#d8582f,#c14a26);border-color:transparent}
+  .hero.dk .bpills li.hot .pi{background:rgba(255,255,255,.2);color:#fff}
+  .hero.dk .forg{color:rgba(246,241,231,.7)}.hero.dk .forg b{color:#f6f1e7}
+  .hero.dk .heroproof{color:rgba(246,241,231,.75)}.hero.dk .heroproof b{color:#fff}
+  .hero.dk #seat{box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(246,241,231,.06)}
+  @media (max-width:960px){.fglow{background:linear-gradient(180deg,rgba(14,13,11,.55),rgba(14,13,11,.75))}.fcap{display:none}}
+
+  .hero.dk .grid.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero.dk h1{font-size:clamp(38px,4.2vw,60px);max-width:15ch}
+  .hero.dk .bpills{max-width:560px}
+  .hero.dk .heroproof{margin-top:22px}
+  .hero.dk .bpills li{font-size:14px;padding:6px 14px 6px 6px}.hero.dk .bpills .pi{width:30px;height:30px}
+  .hero.dk{min-height:100vh;display:flex;align-items:center;padding:40px 0 80px}
+  .hero.dk > .wrap{width:100%}
+  .hcta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:30px}
+  .hchip{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#f6f1e7;font-size:14px;font-weight:600;border:1px dashed rgba(233,138,104,.6);border-radius:999px;padding:6px 14px 6px 6px;background:rgba(233,138,104,.08)}
+  .hchip b{background:linear-gradient(135deg,#d8582f,#c14a26);color:#fff;border-radius:999px;padding:5px 10px;font-size:12px;letter-spacing:.06em}
+  .seatsec{background:linear-gradient(180deg,#0e0d0b 0%,#17120f 100%);color:#f6f1e7;padding:40px 0 110px}
+  .sgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+  .seatsec .eyebrow{color:#e98a68}.seatsec .eyebrow::before{background:#e98a68}
+  .seatsec h2{color:#f6f1e7;font-size:clamp(34px,4vw,54px);max-width:12ch}
+  .seatsec .lead{color:rgba(246,241,231,.72);margin-top:20px}
+  .slist{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid rgba(246,241,231,.12)}
+  .slist li{padding:16px 0;border-bottom:1px solid rgba(246,241,231,.12);display:grid;gap:3px}
+  .slist b{color:#f6f1e7;font-size:16px}.slist span{color:rgba(246,241,231,.6);font-size:14.5px}
+  .sclose{margin-top:22px;color:#e98a68;font-weight:650;font-size:15px}
+  .seatsec #seat{box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(246,241,231,.06)}
+  @media (max-width:960px){.hero.dk .grid.hgrid{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr;gap:32px}.hero.dk{min-height:auto;padding:56px 0 64px}}
+
+  .flabels .flab{pointer-events:auto;cursor:pointer}
+  .hero.dk > .wrap{pointer-events:none}.hero.dk .hleft{pointer-events:auto}
+  .hero.dk [data-pop]{cursor:pointer}
+  .hero.dk .heroproof{border-bottom:1px dashed rgba(246,241,231,.25);padding-bottom:4px;display:inline-block}
+  .hpop{position:absolute;z-index:20;width:300px;max-width:calc(100vw - 32px);background:rgba(22,19,16,.94);color:#f6f1e7;border:1px solid rgba(246,241,231,.14);border-radius:18px;padding:16px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:none;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .2s ease,transform .2s ease}
+  .hpop.show{opacity:1;transform:none}
+  .hpop .pk{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e98a68}
+  .hpop h4{margin:4px 0 0;font-size:17px;letter-spacing:-0.01em;color:#fff}
+  .hpop p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:rgba(246,241,231,.75)}
+  .hpop .ba{display:grid;gap:8px;margin-top:12px}
+  .hpop .ba div{border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.45}
+  .hpop .ba .b{background:rgba(246,241,231,.06);color:rgba(246,241,231,.72)}
+  .hpop .ba .a{background:linear-gradient(135deg,rgba(216,88,47,.35),rgba(193,74,38,.2));color:#fff}
+  .hpop .ba small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+  .hpop ul{margin:10px 0 0;padding-left:16px;font-size:13.5px;line-height:1.5;color:rgba(246,241,231,.78)}
+  .hpop .pcert{margin-top:12px;background:#fffdf8;color:#1a1814;border-radius:12px;padding:12px 14px;position:relative}
+  .hpop .pcert small{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c14a26}
+  .hpop .pcert b{display:block;font-size:18px;margin-top:3px}.pop .pcert span{font-size:11.5px;color:#8a8278}
+  .hpop .pcert i{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#e98a68 0 40%,#c14a26 41%)}
+  .hpop .pdots{display:flex;gap:6px;margin-top:12px}.pop .pdots i{width:18px;height:18px;border-radius:50%;background:rgba(246,241,231,.18)}.pop .pdots i.me{background:#e98a68;box-shadow:0 0 0 3px rgba(233,138,104,.3)}
+  .hpop .prow{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-bottom:1px dashed rgba(246,241,231,.14);color:rgba(246,241,231,.78)}
+  .hpop .prow.t{border:0;color:#fff;font-weight:800;font-size:15px}
+
+  .share{background:#0e0d0b;color:#f6f1e7;overflow:hidden;position:relative}
+  .share::before{content:"";position:absolute;right:-200px;top:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(216,88,47,.28),rgba(14,13,11,0) 65%);pointer-events:none}
+  .shgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;position:relative}
+  .share .eyebrow{color:#e98a68}.share .eyebrow::before{background:#e98a68}
+  .share h2{color:#f6f1e7;max-width:16ch}
+  .share .lead{color:rgba(246,241,231,.72);margin-top:18px}
+  .shform{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+  .shform .fd{display:grid;gap:6px}
+  .shform label{font-size:13px;font-weight:650;color:#f6f1e7}.shform label em{font-style:normal;font-weight:500;color:rgba(246,241,231,.5)}
+  .shform input{font:inherit;font-size:15px;color:#fff;background:rgba(246,241,231,.06);border:1px solid rgba(246,241,231,.16);border-radius:12px;padding:11px 13px;min-width:0}
+  .shform input::placeholder{color:rgba(246,241,231,.4)}
+  .shform input:focus{outline:2px solid #e98a68;outline-offset:1px}
+  .shbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .shb{appearance:none;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(246,241,231,.18);background:rgba(246,241,231,.05);color:#f6f1e7;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}
+  .shb:hover{transform:translateY(-2px);background:rgba(246,241,231,.1)}
+  .shb.main{background:linear-gradient(135deg,#d8582f,#c14a26);border-color:transparent}
+  .shb:focus-visible{outline:3px solid #e98a68;outline-offset:2px}
+  .shnote{margin-top:12px;min-height:20px;font-size:14px;color:#e98a68;font-weight:650}
+  .invite{perspective:1200px}
+  .inv{background:linear-gradient(160deg,#fffdf8,#f6efe3);color:#1a1814;border-radius:24px;padding:28px;box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);transform:rotateY(-10deg) rotateX(4deg);transition:transform .5s ease;position:relative;overflow:hidden}
+  .inv::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);transform:translateX(-120%);animation:invsheen 5s ease-in-out 1.5s infinite}
+  @keyframes invsheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+  .invite:hover .inv{transform:rotateY(0) rotateX(0)}
+  .invtop{display:flex;align-items:center;gap:8px;font-size:15px}.invtop b{letter-spacing:-0.01em}.invtop small{color:#8a8278}
+  .invtop .mk{width:20px;height:20px;border-radius:6px;background:#c14a26}
+  .invtag{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c14a26;border:1px dashed rgba(193,74,38,.5);border-radius:999px;padding:4px 10px}
+  .invto{margin:34px 0 0;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-0.025em;line-height:1.08}
+  .invto span{color:#c14a26}
+  .invbody{margin-top:12px;font-size:15.5px;color:#4a4640;max-width:34ch}
+  .invseats{display:flex;gap:8px;margin-top:24px}.invseats i{width:22px;height:22px;border-radius:50%;background:#ede5d3}.invseats i.me{background:#c14a26;box-shadow:0 0 0 5px rgba(193,74,38,.18)}
+  .invfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px dashed rgba(26,24,20,.18);font-size:13px;color:#8a8278}.invfoot b{color:#1a1814}
+  .inv.pulse{animation:invpop .45s ease}
+  @keyframes invpop{50%{transform:rotateY(-4deg) scale(1.03)}}
+  @media (prefers-reduced-motion:reduce){.inv::after{animation:none}}
+  @media (max-width:900px){.shgrid{grid-template-columns:1fr;gap:36px}.shform{grid-template-columns:1fr}.inv{transform:none}}
+  .dshare{margin-top:18px;padding:16px;border-radius:16px;background:var(--wash);display:grid;gap:6px}
+  .dshare b{color:var(--ink);font-size:15px}.dshare span{font-size:14px;color:var(--body)}.dshare .btn{justify-self:start;margin-top:6px}
+
+  /* character journey */
+  .jstory{--jink:#1a1814;--jpaper:#fffdf8;--jgrey:#ddd4c5;--jgrey2:#c9bead;--jleg1:#8c867d;--jleg2:#5b564f;--jgold:#e8b04b;--jlight:#fff1c9}
+  .jstory .sstage{background:radial-gradient(1200px 500px at 50% 110%,#efe6d4,rgba(246,241,231,0)),#f6f1e7}
+  .jwrap{grid-template-columns:1fr!important}
+  .jview{position:relative}
+  .jsvg{width:100%;height:auto;display:block;overflow:visible}
+  .jhint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:12.5px;color:#8a8278;margin:0;transition:opacity .4s}
+  .jstory .ch h2{max-width:none}
+  @keyframes jflo{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .jflo{animation:jflo 3.2s ease-in-out infinite;transform-box:fill-box}
+  @keyframes jspin{to{transform:rotate(360deg)}}
+  .jspin{animation:jspin 2.4s linear infinite;transform-origin:0 0}
+  @keyframes jpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  .jpulse>*{animation:jpulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes jpop{0%,100%{transform:scale(1)}40%{transform:scale(1.15)}}
+  .jpop>*{animation:jpop 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes jconf{0%{transform:translateY(-14px);opacity:0}30%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+  .jconf{animation:jconf 2.2s ease-in infinite;transform-box:fill-box}
+  @keyframes jtype{0%,15%{opacity:0;transform:translateY(6px)}30%,100%{opacity:1;transform:none}}
+  .jb1{animation:jtype 4s ease infinite}.jb2{animation:jtype 4s ease .9s infinite;opacity:0}
+  @keyframes jprog{0%{width:0}70%,100%{width:176px}}
+  .jprog{animation:jprog 4s ease infinite}
+  @keyframes jspark{0%,100%{opacity:.2;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+  .jspark>*{animation:jspark 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes jtalk{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
+  .jtalk>*{animation:jtalk 2s ease-in-out infinite}
+  .jclap>*{animation:jtalk .6s ease-in-out infinite}
+  @keyframes jchk{0%,40%{opacity:0}60%,100%{opacity:1}}
+  .jchk{animation:jchk 3s ease infinite}
+  #bubble{transition:opacity .3s ease}
+  #bubin text{font-family:Inter,sans-serif}
+  .bpopin{animation:jpop .45s ease}
+  .js-story .jstory{height:1000vh}
+  .js-story .jwrap{grid-template-rows:auto auto minmax(0,1fr);gap:18px;padding-top:86px;padding-bottom:18px}
+  .js-story .jstory .stext{height:170px;position:relative}
+  .js-story .jstory .ch{position:absolute;inset:0 auto auto 0;top:0;max-width:760px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
+  .js-story .jstory .ch.on{opacity:1;visibility:visible;transform:none}
+  .js-story .jstory .ch[data-i="0"]{opacity:0;visibility:hidden}
+  .js-story .jstory .ch[data-i="0"].on{opacity:1;visibility:visible}
+  .js-story .jview{align-self:end}
+  .jstory .ch h2{font-size:clamp(30px,3.6vw,50px)}
+  .jstory .ch p{font-size:17px;margin-top:10px;max-width:56ch}
+  .jstory .ch .btn{margin-top:14px}
+  @media (max-width:900px){.js-story .jstory .stext{height:210px}.jstory .ch h2{font-size:clamp(26px,7vw,34px)}.jstory .ch p{font-size:15.5px}}
+  html:not(.js-story) .jview{display:none}
+
+  .seatsec .bpills li{background:rgba(246,241,231,.06);border-color:rgba(246,241,231,.14);color:#f6f1e7;box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .seatsec .bpills .pi{background:rgba(233,138,104,.16);color:#e98a68}
+  .seatsec .bpills li.hot{background:linear-gradient(135deg,#d8582f,#c14a26);border-color:transparent}
+  .seatsec .bpills li.hot .pi{background:rgba(255,255,255,.2);color:#fff}
+  .seatsec .heroproof{color:rgba(246,241,231,.75)}.seatsec .heroproof b{color:#fff}
+  .seatsec .bpills{max-width:560px}
+  .seatsec .heroproof{margin-top:22px}
+  .seatsec .bpills li{font-size:14px;padding:6px 14px 6px 6px}.seatsec .bpills .pi{width:30px;height:30px}
+  .seatsec .heroproof{border-bottom:1px dashed rgba(246,241,231,.25);padding-bottom:4px;display:inline-block}
+  .seatsec{position:relative}
+  .seatsec .bpills{margin-top:26px}
+  .seatsec .heroproof{margin-top:22px;cursor:pointer}
+  .seatsec [data-pop]{cursor:pointer}
+  .jintro{grid-column:1/-1;max-width:760px;transition:opacity .5s ease,transform .5s ease}
+  .jintro h1{font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-0.025em;max-width:14ch}
+  .jintro h1 .hl{color:var(--accent)}
+  .jintro .lead{margin-top:18px;max-width:52ch}
+  .jicta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+  .jscroll{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:650;color:var(--muted)}
+  .jscroll svg{animation:jfloat 1.6s ease-in-out infinite}
+  @keyframes jfloat{50%{transform:translateY(5px)}}
+  .js-story .jintro{position:absolute;left:24px;right:24px;top:110px;margin:0 auto;max-width:1152px;z-index:4}
+  .js-story .jstory.started .jintro{opacity:0;transform:translateY(-30px);pointer-events:none}
+  .js-story .jstory:not(.started) .stl,.js-story .jstory:not(.started) .stext{opacity:0}
+  .js-story .jstory .stl,.js-story .jstory .stext{transition:opacity .5s ease}
+  .js-story .jstory:not(.started) #bubble{opacity:0}
+  .jlink{display:inline-block;margin-top:10px;font-weight:700;color:var(--accent);text-decoration:none;font-size:15px}
+  .ch .wd{display:inline-block;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .ch.on .wd{opacity:1;transform:none}
+  .js-story .jstory .ch{transform:none;transition:opacity .35s ease,visibility .35s}
+  .face{transition:opacity .35s ease}
+  .bt{transition:opacity .3s ease}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+  .eye{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+  @media (max-width:900px){.js-story .jintro{top:96px}.jintro h1{font-size:clamp(34px,10vw,46px)}}
+
+  .js-story .jstory .sstage{top:70px;height:calc(100vh - 70px)}
+  .js-story .jstory .jwrap{height:calc(100vh - 70px);padding-top:22px}
+  .js-story .jintro{top:64px}
+  @media (max-width:900px){.js-story .jintro{top:40px}}
+
+  .js-story .jstory .jview{height:100%;min-height:0;align-self:stretch}
+  .js-story .jstory .jsvg{height:100%;width:100%}
+  @media (max-width:900px){.js-story .jstory:not(.started) .jview{opacity:.18}.js-story .jstory .jview{transition:opacity .5s ease}}
+
+  .jstory{padding:0!important}
+
+  .emo{transition:opacity .4s ease}
+  @keyframes emopop{0%{transform:scale(.2) translateY(10px);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+  .emo.pop>g{animation:emopop .6s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:center}
+  @keyframes emof{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+  .emo .fl{animation:emof 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes emob{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+  .emo .bu{animation:emob 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+
+  .jcue{position:absolute;right:24px;bottom:14px;display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:650;color:var(--accent);background:rgba(255,253,248,.9);border:1px solid rgba(193,74,38,.25);border-radius:999px;padding:7px 14px;opacity:0;transition:opacity .5s ease;pointer-events:none}
+  .jcue svg{animation:jfloat 1.6s ease-in-out infinite}
+  #bubble{transition:opacity .35s ease}
+
+  @media (max-width:760px){.jcue{bottom:auto;top:-6px;right:50%;transform:translateX(50%);font-size:12px;padding:6px 12px}}
+
+  .jskip{position:absolute;left:24px;bottom:14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--ink);text-decoration:none;background:rgba(255,253,248,.92);border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px;z-index:5;transition:opacity .4s ease,background .2s ease}
+  .jskip:hover{background:#fff;border-color:var(--accent);color:var(--accent)}
+  .jstory:not(.started) .jskip{opacity:0;pointer-events:none}
+  @media (max-width:760px){.jskip{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;padding:9px 16px;box-shadow:0 10px 24px -12px rgba(26,24,20,.4)}.jstory:not(.eng) .jskip{opacity:0;pointer-events:none}}
 </style></head>
-<body>
+<body><div class="sprog" id="sprog"></div>
 
 <nav class="top"><div class="wrap">
   <a class="brand" href="#top"><span class="mark"></span>Builder Track <small>with Volta</small></a>
-  <div class="links"><a href="#who">Who it's for</a><a href="#weeks">The eight weeks</a><a href="#seat">Your seat</a><a href="#employers">For employers</a><a href="#apply-steps">How to apply</a></div>
+  <div class="links"><a href="#story">Your eight weeks</a><a href="#proof">Results</a><a href="#employers">For employers</a><a href="#share">Invite someone</a><a href="#faq">FAQ</a></div>
   <a class="btn" href="#seat">Apply free</a>
 </div></nav>
-
-<header class="hero" id="top" style="padding-bottom:72px"><div class="wrap">
-  <div class="grid hgrid">
-    <div class="hleft">
-      <span class="eyebrow">For women in mid-career and senior roles &middot; 10 seats &middot; Volta, Halifax</span>
-      <h1>Become the woman who <span>brings AI to your team.</span></h1>
-      <p class="lead">Eight weeks at Volta, February 9 to March 31. You learn AI by building a working tool for a real task on your team, with hands-on help in the room. No coding needed.</p>
-      <ul class="bpills" aria-label="What you get"><li class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span><span>Upskill in AI</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span>Learn by doing</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span>In person, hands-on help</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>Weekly one-on-one mentorship</span></li><li class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span>Certificate for your credentials</span></li><li class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="9" cy="15" r="2"/><circle cx="15" cy="15" r="2"/></svg></span><span>An intimate cohort of 10</span></li></ul>
-      <p class="forg"><b>For your organization:</b> a working AI tool on a real problem, rolled out by March 31, and someone in-house who can build the next one.</p>
-      <p class="heroproof"><b>10 of 10</b> women in our last cohort at Volta shipped a working app. None had written code before.</p>
-      <div class="mcta"><a class="btn" href="#seat">Apply in 2 minutes<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+<section class="story jstory" id="story" aria-label="Her journey, from where you are now to demo night">
+  <div class="sstage">
+    <div class="swrap jwrap">
+      <div class="jintro" id="jintro">
+        <span class="eyebrow">For women in mid-career and senior roles &middot; 10 seats &middot; Volta, Halifax</span>
+        <h1>Become the woman who <span class="hl">brings AI to your team.</span></h1>
+        <p class="lead">Eight weeks at Volta, February 9 to March 31. Walk through it with her, from her busiest week to demo night.</p>
+        <div class="jicta"><a class="btn" href="#seat">Claim your seat</a><span class="jscroll">Scroll to begin<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div>
+      </div>
+      <ol class="stl" aria-hidden="true"><span class="stl-bar"><i></i></span><li data-i="0">Now</li><li data-i="1">Hear</li><li data-i="2">Apply</li><li data-i="3">In</li><li data-i="4">Start</li><li data-i="5">Build</li><li data-i="6">Team</li><li data-i="7">Final</li><li data-i="8">Demo</li><li data-i="9">After</li></ol>
+      <div class="stext"><article class="ch" data-i="0"><span class="chk">Right now</span><h2>You know your work inside out.</h2><p>You can see exactly where the hours go, and you know AI could help. You just haven&rsquo;t had the time, or someone beside you, to figure it out.</p></article><article class="ch" data-i="1"><span class="chk">Then</span><h2>You hear about Builder Track.</h2><p>A post, a colleague or a friend: eight weeks at Volta to build an AI tool for your own team, with hands-on help.</p></article><article class="ch" data-i="2"><span class="chk">Two minutes</span><h2>You apply.</h2><p>Volta sponsors half your seat, and there&rsquo;s nothing to pay unless you&rsquo;re accepted.</p><a class="jlink" href="#seat">Apply now, it takes two minutes &rarr;</a></article><article class="ch" data-i="3"><span class="chk">December 18</span><h2>You get the email: you&rsquo;re in.</h2><p>After a 20-minute call with Jitakshi, one of ten seats is yours.</p></article><article class="ch" data-i="4"><span class="chk">Week 1 &middot; February 9</span><h2>You walk into Volta.</h2><p>Ten women at your level, in one room, two evenings a week. You pick the one task worth solving.</p></article><article class="ch" data-i="5"><span class="chk">Weeks 3 to 5</span><h2>You build it.</h2><p>With hands-on help every session and a one-on-one each week, you build a working AI tool. By week five, it works.</p></article><article class="ch" data-i="6"><span class="chk">Weeks 6 and 7</span><h2>You bring it to your team.</h2><p>They try it on real work and tell you what to change.</p></article><article class="ch" data-i="7"><span class="chk">Together</span><h2>You make the final version together.</h2><p>You improve it with your team until it fits how they actually work.</p></article><article class="ch" data-i="8"><span class="chk">Week 8 &middot; March 31</span><h2>You present it on demo night.</h2><p>On stage at Volta, with your team in the room, you show what you built and receive your certificate.</p></article><article class="ch" data-i="9"><span class="chk">After Builder Track</span><h2>Your team uses it.</h2><p>And you&rsquo;re the person they turn to for AI, in this role and every one after it.</p><a class="btn" href="#seat">Claim your seat</a></article></div>
+      <div class="jview"><svg class="jsvg" id="jsvg" viewBox="0 -460 1400 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<g id="jclouds"><g transform="translate(0,-377) scale(1)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(520,-374) scale(0.8)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(1040,-372) scale(1)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(1560,-362) scale(1.2)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(2080,-371) scale(1.2)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(2600,-344) scale(1.2)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(3120,-349) scale(0.8)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(3640,-341) scale(1.2)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4160,-386) scale(1)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4680,-390) scale(1)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(5200,-365) scale(1)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(5720,-354) scale(1)"><path d="M0 0 q4 -18 26 -14 q8 -18 32 -10 q20 -10 34 6 q18 0 18 18 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g id="jworld"><path d="M-400 0 Q-250 -6 -100 0 Q50 6 200 0 Q350 -3 500 0 Q650 -3 800 0 Q950 -6 1100 0 Q1250 -6 1400 0 Q1550 4 1700 0 Q1850 4 2000 0 Q2150 -6 2300 0 Q2450 -3 2600 0 Q2750 -6 2900 0 Q3050 4 3200 0 Q3350 6 3500 0 Q3650 -6 3800 0 Q3950 -3 4100 0 Q4250 4 4400 0 Q4550 4 4700 0 Q4850 -6 5000 0 Q5150 -6 5300 0 Q5450 -6 5600 0 Q5750 4 5900 0 Q6050 -3 6200 0 Q6350 -3 6500 0 Q6650 6 6800 0 Q6950 -6 7100 0 Q7250 -3 7400 0 Q7550 -6 7700 0 Q7850 -6 8000 0 Q8150 -6 8300 0 Q8450 -6 8600 0 Q8750 6 8900 0 Q9050 4 9200 0 Q9350 -3 9500 0 Q9650 -3 9800 0 Q9950 6 10100 0 Q10250 -6 10400 0" fill="none" stroke="var(--jink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(80,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(510,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(940,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(1370,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(1800,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(2230,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(2660,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(3090,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(3520,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(3950,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4380,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4810,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(5240,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(5670,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(6100,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(6530,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(6960,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(7390,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(7820,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(8250,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(8680,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(9110,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(9540,0)"><path d="M0 0 q-18 -30 -6 -50 q8 18 6 50 M0 0 q10 -36 26 -40 q-4 24 -26 40 M0 0 q-30 -10 -34 -30 q22 4 34 30" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(9970,0) scale(1)"><path d="M-26 0 q-6 -22 12 -24 q4 -16 20 -10 q14 -8 20 8 q16 4 8 26" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jsc" data-i="0"><path d="M460 0 v-70 M600 0 v-70 M450 -70 h150" fill="none" stroke="var(--jink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 -70 l10 -46 h70 l10 46" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M518 -106 h40 M518 -96 h30 M518 -86 h46" fill="none" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g class="jflo" style="animation-delay:-0.0s"><g transform="translate(440,-150) rotate(-12)"><path d="M-16 -20 h32 v40 h-32 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -10 h18 M-9 -2 h18 M-9 6 h12" fill="none" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jflo" style="animation-delay:-0.7s"><g transform="translate(540,-175) rotate(8)"><path d="M-16 -20 h32 v40 h-32 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -10 h18 M-9 -2 h18 M-9 6 h12" fill="none" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jflo" style="animation-delay:-1.4s"><g transform="translate(630,-140) rotate(14)"><path d="M-16 -20 h32 v40 h-32 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -10 h18 M-9 -2 h18 M-9 6 h12" fill="none" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jflo" style="animation-delay:-2.0999999999999996s"><g transform="translate(490,-210) rotate(-6)"><path d="M-16 -20 h32 v40 h-32 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -10 h18 M-9 -2 h18 M-9 6 h12" fill="none" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jflo" style="animation-delay:-2.8s"><g transform="translate(590,-220) rotate(10)"><path d="M-16 -20 h32 v40 h-32 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -10 h18 M-9 -2 h18 M-9 6 h12" fill="none" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(690,-260)"><circle r="20" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.6"/><g class="jspin"><path d="M0 0 v-13" fill="none" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M0 0 h9" fill="none" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jsc" data-i="1"><path d="M1460 0 v-150" fill="none" stroke="var(--jink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(1380,-300)"><path d="M0 0 h170 v120 h-170 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="12" width="26" height="26" rx="7" fill="var(--accent)"/><text x="48" y="30" font-size="15" font-weight="800" fill="var(--jink)" text-anchor="start" font-family="Inter,sans-serif">Builder Track</text><text x="48" y="46" font-size="11" font-weight="500" fill="var(--jink)" text-anchor="start" font-family="Inter,sans-serif">with Volta</text><path d="M14 64 h140 M14 78 h120 M14 92 h100" fill="none" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="104" y="96" width="56" height="18" rx="9" fill="var(--accent)"/><text x="132" y="109" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">Apply</text></g><g class="jpulse" transform="translate(1548,-312)"><circle r="12" fill="var(--accent)"/><text x="0" y="4.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">1</text></g></g><g class="jsc" data-i="2"><g transform="translate(2250,-250)"><path d="M0 0 h150 v190 h-150 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="75" y="30" font-size="14" font-weight="800" fill="var(--jink)" text-anchor="middle" font-family="Inter,sans-serif">Apply in 2 min</text><path d="M18 50 h114 v20 h-114 z" fill="var(--wash)" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 84 h114 v20 h-114 z" fill="var(--wash)" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 118 h114 v20 h-114 z" fill="var(--wash)" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="156" width="114" height="22" rx="11" fill="var(--accent)"/><text x="75" y="171" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">Continue</text></g><g class="jpop" transform="translate(2410,-260)"><circle r="22" fill="var(--accent)"/><path d="M-9 0 l6 7 l12 -14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jsc" data-i="3"><g transform="translate(3140,-200)"><path d="M0 0 h170 v110 h-170 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0 l85 62 l85 -62" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(40,-70)"><path d="M0 0 h90 v80 h-90 z" fill="#fff" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="45" y="32" font-size="13" font-weight="800" fill="var(--accent)" text-anchor="middle" font-family="Inter,sans-serif">You&rsquo;re in!</text><text x="45" y="52" font-size="10" font-weight="600" fill="var(--jink)" text-anchor="middle" font-family="Inter,sans-serif">Seat confirmed</text></g></g><rect class="jconf" x="3229" y="-156" width="8" height="8" rx="2" fill="var(--accent)" transform="rotate(47 3229 -156)" style="animation-delay:-1.8s"/><rect class="jconf" x="3096" y="-217" width="8" height="8" rx="2" fill="var(--jink)" transform="rotate(77 3096 -217)" style="animation-delay:-0.0s"/><rect class="jconf" x="3274" y="-284" width="8" height="8" rx="2" fill="var(--jgold)" transform="rotate(29 3274 -284)" style="animation-delay:-0.4s"/><rect class="jconf" x="3194" y="-301" width="8" height="8" rx="2" fill="var(--accent)" transform="rotate(70 3194 -301)" style="animation-delay:-1.0s"/><rect class="jconf" x="3156" y="-275" width="8" height="8" rx="2" fill="var(--jink)" transform="rotate(81 3156 -275)" style="animation-delay:-0.3s"/><rect class="jconf" x="3321" y="-260" width="8" height="8" rx="2" fill="var(--jgold)" transform="rotate(1 3321 -260)" style="animation-delay:-1.3s"/><rect class="jconf" x="3344" y="-198" width="8" height="8" rx="2" fill="var(--accent)" transform="rotate(75 3344 -198)" style="animation-delay:-0.1s"/><rect class="jconf" x="3245" y="-312" width="8" height="8" rx="2" fill="var(--jink)" transform="rotate(34 3245 -312)" style="animation-delay:-0.9s"/><rect class="jconf" x="3191" y="-313" width="8" height="8" rx="2" fill="var(--jgold)" transform="rotate(54 3191 -313)" style="animation-delay:-0.8s"/><rect class="jconf" x="3256" y="-296" width="8" height="8" rx="2" fill="var(--accent)" transform="rotate(17 3256 -296)" style="animation-delay:-1.8s"/><rect class="jconf" x="3300" y="-196" width="8" height="8" rx="2" fill="var(--jink)" transform="rotate(27 3300 -196)" style="animation-delay:-0.5s"/><rect class="jconf" x="3155" y="-302" width="8" height="8" rx="2" fill="var(--jgold)" transform="rotate(38 3155 -302)" style="animation-delay:-0.8s"/><rect class="jconf" x="3282" y="-294" width="8" height="8" rx="2" fill="var(--accent)" transform="rotate(68 3282 -294)" style="animation-delay:-1.2s"/><rect class="jconf" x="3095" y="-273" width="8" height="8" rx="2" fill="var(--jink)" transform="rotate(87 3095 -273)" style="animation-delay:-1.8s"/><rect class="jconf" x="3325" y="-218" width="8" height="8" rx="2" fill="var(--jgold)" transform="rotate(77 3325 -218)" style="animation-delay:-1.3s"/><rect class="jconf" x="3293" y="-157" width="8" height="8" rx="2" fill="var(--accent)" transform="rotate(69 3293 -157)" style="animation-delay:-1.8s"/></g><g class="jsc" data-i="4"><path d="M4326 0 v-44 h40 M4366 -44 v44 M4326 -44 v-58" fill="none" stroke="var(--jink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4382 0 v-78 M4492 0 v-78 M4375 -78 h120" fill="none" stroke="var(--jink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(4420,-78)"><path d="M0 0 l8 -40 h52 l8 40" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M3960 0 v-280 h330 v280" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="4060" y="-262" width="120" height="34" rx="8" fill="var(--jink)"/><text x="4120" y="-239" font-size="18" font-weight="900" fill="var(--jpaper)" text-anchor="middle" font-family="Inter,sans-serif">VOLTA</text><g transform="translate(3990,-128) scale(0.55)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4055,-128) scale(0.55)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4120,-128) scale(0.55)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4185,-128) scale(0.55)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4250,-128) scale(0.55)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(3990,-38) scale(0.55)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4055,-60)"><circle r="16" fill="var(--accent)"/><text x="0" y="4" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">You</text></g><g transform="translate(4120,-38) scale(0.55)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4185,-38) scale(0.55)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(4250,-38) scale(0.55)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jsc" data-i="5"><path d="M4876 0 v-44 h40 M4916 -44 v44 M4876 -44 v-58" fill="none" stroke="var(--jink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4940 0 v-80 M5120 0 v-80 M4930 -80 h200" fill="none" stroke="var(--jink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(4930,-290)"><path d="M0 0 h200 v150 h-200 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 22 h200" fill="none" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="4" fill="var(--jgrey)"/><text x="60" y="15" font-size="10" font-weight="800" fill="var(--jink)" text-anchor="start" font-family="Inter,sans-serif">Your AI tool</text><rect class="jb1" x="70" y="34" width="118" height="24" rx="10" fill="var(--accent)"/><text x="129" y="50" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">Draft the Friday report</text><g class="jb2"><path d="M12 66 h120 v34 h-120 z" fill="var(--wash)" stroke="var(--jink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="80" font-size="8.5" font-weight="600" fill="var(--jink)" text-anchor="start" font-family="Inter,sans-serif">Done. Here&rsquo;s your draft,</text><text x="18" y="93" font-size="8.5" font-weight="600" fill="var(--jink)" text-anchor="start" font-family="Inter,sans-serif">ready to review.</text></g><rect x="12" y="120" width="176" height="8" rx="4" fill="var(--wash)"/><rect class="jprog" x="12" y="120" width="176" height="8" rx="4" fill="var(--accent)"/></g><g class="jspark" style="animation-delay:-0.0s" transform="translate(4900,-200)"><path d="M0 -10 v20 M-10 0 h20" fill="none" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jspark" style="animation-delay:-0.5s" transform="translate(5150,-230)"><path d="M0 -10 v20 M-10 0 h20" fill="none" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jspark" style="animation-delay:-1.0s" transform="translate(5170,-120)"><path d="M0 -10 v20 M-10 0 h20" fill="none" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jsc" data-i="6"><g transform="translate(5860,-250)"><path d="M0 0 h160 v105 h-160 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="18" width="128" height="16" rx="7" fill="var(--accent)"/><path d="M16 48 h110 M16 62 h90 M16 76 h100" fill="none" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 105 v40 M50 145 h60" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(5770,0) scale(1)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(5825,0) scale(1)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey2)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(6030,0) scale(1)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(6085,0) scale(1)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey2)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jtalk" style="animation-delay:-0.0s" transform="translate(5798,-120)"><path d="M-16 -12 h32 v18 h-18 l-8 8 v-8 h-6 z" fill="#fff" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -3 h18" fill="none" stroke="var(--jink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jtalk" style="animation-delay:-0.8s" transform="translate(6060,-120)"><path d="M-16 -12 h32 v18 h-18 l-8 8 v-8 h-6 z" fill="#fff" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -3 h18" fill="none" stroke="var(--jink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jsc" data-i="7"><path d="M6710 0 v-60 M6930 0 v-60" fill="none" stroke="var(--jink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6700 -60 h240 v-190 h-240 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(6730,-210) rotate(-4)"><path d="M0 0 h58 v50 h-58 z" fill="var(--jgold)" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="29" y="30" font-size="13" font-weight="800" fill="var(--jink)" text-anchor="middle" font-family="Inter,sans-serif">v1</text></g><g transform="translate(6800,-215) rotate(3)"><path d="M0 0 h58 v50 h-58 z" fill="var(--wash)" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="29" y="30" font-size="13" font-weight="800" fill="var(--jink)" text-anchor="middle" font-family="Inter,sans-serif">v2</text></g><g transform="translate(6730,-140) rotate(2)"><path d="M0 0 h58 v50 h-58 z" fill="var(--wash)" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="29" y="30" font-size="13" font-weight="800" fill="var(--jink)" text-anchor="middle" font-family="Inter,sans-serif">v3</text></g><g transform="translate(6810,-140) rotate(-2)"><path d="M0 0 h58 v50 h-58 z" fill="var(--accent)" stroke="var(--jink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="29" y="30" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">Final</text></g><g class="jpop" transform="translate(6905,-170)"><circle r="20" fill="var(--accent)"/><path d="M-8 0 l5 6 l11 -12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(6670,0) scale(0.95)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(6970,0) scale(0.95)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jsc" data-i="8"><path d="M7720 -330 L7550 0 L7890 0 Z" fill="var(--jlight)" opacity=".55"/><path d="M7540 -40 h360 v40 h-360 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(7600,-330)"><path d="M0 0 h240 v46 h-240 z" fill="var(--jink)" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="120" y="29" font-size="15" font-weight="800" fill="var(--jpaper)" text-anchor="middle" font-family="Inter,sans-serif">Demo night &middot; March 31</text></g><g transform="translate(7420,40) scale(0.8)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(7520,40) scale(0.8)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(7620,40) scale(0.8)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(7890,40) scale(0.8)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(7960,40) scale(0.8)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(8030,40) scale(0.8)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jclap" style="animation-delay:-0.0s" transform="translate(7470,-60)"><path d="M-8 -8 l-6 -6 M0 -10 v-8 M8 -8 l6 -6" fill="none" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jclap" style="animation-delay:-0.3s" transform="translate(7950,-60)"><path d="M-8 -8 l-6 -6 M0 -10 v-8 M8 -8 l6 -6" fill="none" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="jsc" data-i="9"><path d="M8395 0 v-55 M8465 0 v-55 M8385 -55 h90" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(8400,-112)"><path d="M0 0 h60 v42 h-60 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="8" width="44" height="8" rx="4" fill="var(--accent)"/><g class="jchk" style="animation-delay:-0.0s"><path d="M20 26 l6 6 l12 -12" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(8360,0) scale(0.75)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M8525 0 v-55 M8595 0 v-55 M8515 -55 h90" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(8530,-112)"><path d="M0 0 h60 v42 h-60 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="8" width="44" height="8" rx="4" fill="var(--accent)"/><g class="jchk" style="animation-delay:-0.4s"><path d="M20 26 l6 6 l12 -12" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(8490,0) scale(0.75)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M8655 0 v-55 M8725 0 v-55 M8645 -55 h90" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(8660,-112)"><path d="M0 0 h60 v42 h-60 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="8" width="44" height="8" rx="4" fill="var(--accent)"/><g class="jchk" style="animation-delay:-0.8s"><path d="M20 26 l6 6 l12 -12" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(8620,0) scale(0.75)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M8785 0 v-55 M8855 0 v-55 M8775 -55 h90" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(8790,-112)"><path d="M0 0 h60 v42 h-60 z" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="8" width="44" height="8" rx="4" fill="var(--accent)"/><g class="jchk" style="animation-delay:-1.2000000000000002s"><path d="M20 26 l6 6 l12 -12" fill="none" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g><g transform="translate(8750,0) scale(0.75)"><path d="M-20 0 Q-22 -46 0 -50 Q22 -46 20 0" fill="var(--jgrey)" stroke="var(--jink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="13" fill="var(--jpaper)" stroke="var(--jink)" stroke-width="2.4"/><path d="M-13 -68 Q-12 -82 0 -81 Q12 -82 13 -70 Q6 -74 -2 -72 Q-8 -71 -13 -68Z" fill="var(--jink)" stroke="var(--jink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(8540,-300) rotate(-4)"><path d="M0 0 h170 v90 h-170 z" fill="#fff" stroke="var(--jink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="85" y="26" font-size="8.5" font-weight="800" fill="var(--accent)" text-anchor="middle" font-family="Inter,sans-serif">CERTIFICATE OF COMPLETION</text><text x="85" y="52" font-size="17" font-weight="800" fill="var(--jink)" text-anchor="middle" font-family="Inter,sans-serif">Builder Track</text><text x="85" y="70" font-size="8.5" font-weight="600" fill="var(--jink)" text-anchor="middle" font-family="Inter,sans-serif">with Volta &middot; March 31, 2027</text><circle cx="150" cy="20" r="11" fill="var(--accent)"/></g></g></g><g id="her"><g id="herflip"><ellipse cx="0" cy="2" rx="34" ry="5" fill="var(--jink)" opacity=".12"/><g id="bob"><g class="lb" transform="translate(0,-86)"><line x1="0" y1="0" x2="0" y2="42" stroke="var(--jink)" stroke-width="19" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="42" stroke="var(--jleg2)" stroke-width="13" stroke-linecap="round"/><g class="lbk" transform="translate(0,42)"><line x1="0" y1="0" x2="0" y2="40" stroke="var(--jink)" stroke-width="19" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="40" stroke="var(--jleg2)" stroke-width="13" stroke-linecap="round"/><path d="M-6 38 q2 6 22 6 q4 -6 -4 -9" fill="#fff" stroke="var(--jink)" stroke-width="2.4" stroke-linejoin="round"/></g></g><g class="ab" transform="translate(2,-134)"><line x1="0" y1="0" x2="0" y2="28" stroke="var(--jink)" stroke-width="12" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="28" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g class="abe" transform="translate(0,28)"><line x1="0" y1="0" x2="0" y2="26" stroke="var(--jink)" stroke-width="12" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="26" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="26" r="6" fill="#fff" stroke="var(--jink)" stroke-width="2.4"/></g></g>
+  <path d="M-18 -140 q18 -8 36 0 l-2 58 q-16 6 -32 0 z" fill="#fff" stroke="var(--jink)" stroke-width="2.6" stroke-linejoin="round"/>
+  <g class="lf" transform="translate(0,-86)"><line x1="0" y1="0" x2="0" y2="42" stroke="var(--jink)" stroke-width="19" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="42" stroke="var(--jleg1)" stroke-width="13" stroke-linecap="round"/><g class="lfk" transform="translate(0,42)"><line x1="0" y1="0" x2="0" y2="40" stroke="var(--jink)" stroke-width="19" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="40" stroke="var(--jleg1)" stroke-width="13" stroke-linecap="round"/><path d="M-6 38 q2 6 22 6 q4 -6 -4 -9" fill="#fff" stroke="var(--jink)" stroke-width="2.4" stroke-linejoin="round"/></g></g>
+  <g id="head"><g id="ponyt" transform="translate(-12,-176)"><path d="M0 0 q-26 -6 -36 12 q16 -4 22 4 q-14 6 -14 18 q16 -12 30 -20 z" fill="var(--jink)" stroke="var(--jink)" stroke-width="2" stroke-linejoin="round"/></g>
+  <circle cx="4" cy="-166" r="18" fill="#fff" stroke="var(--jink)" stroke-width="2.6"/>
+  <path d="M-14 -168 q0 -22 20 -20 q14 2 16 14 q-10 -6 -20 -2 q-6 -6 -10 4 q-2 4 -6 4z" fill="var(--jink)" stroke="var(--jink)" stroke-width="2" stroke-linejoin="round"/>
+  <g transform="translate(15,-160) scale(1.32) translate(-15,160)"><g id="faceA" class="face"></g><g id="faceB" class="face"></g></g></g><g id="emote" transform="translate(30,-205)"><g id="emA" class="emo"></g><g id="emB" class="emo"></g></g>
+  <g class="af" transform="translate(2,-134)"><line x1="0" y1="0" x2="0" y2="28" stroke="var(--jink)" stroke-width="12" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="28" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g class="afe" transform="translate(0,28)"><line x1="0" y1="0" x2="0" y2="26" stroke="var(--jink)" stroke-width="12" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="26" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect class="phone" x="-6" y="12" width="12" height="20" rx="3" fill="var(--jink)" opacity="0"/><circle cx="0" cy="26" r="6" fill="#fff" stroke="var(--jink)" stroke-width="2.4"/></g></g>
+  <g id="bubble" transform="translate(30,-250)"><path d="M16 0 h184 a16 16 0 0 1 16 16 v22 a16 16 0 0 1 -16 16 h-152 l-14 14 l2 -14 h-18 a16 16 0 0 1 -16 -16 v-22 a16 16 0 0 1 16 -16z" fill="#fff" stroke="var(--jink)" stroke-width="2.4"/><text class="bt" id="btA" x="108" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--jink)"></text><text class="bt" id="btB" x="108" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--jink)"></text></g>
+</g></g></g></svg><p class="jhint">Scroll to walk with her</p><a class="jskip" id="jskip" href="#seatsec">Skip to your seat<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><p class="jcue" id="jcue">Step 1 of 10 &middot; scroll for the next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p></div>
     </div>
+  </div>
+</section>
 
+
+<section class="seatsec" id="seatsec"><div class="hpop" id="pop" role="tooltip" hidden></div><div class="wrap sgrid">
+  <div class="sleft">
+    <span class="eyebrow">Your seat &middot; Cohort one</span>
+    <h2>Ten seats. One of them could be yours.</h2>
+    <p class="lead">Apply in two minutes. Your details are saved after the first step, and there&rsquo;s nothing to pay unless you&rsquo;re accepted.</p>
+    <ul class="bpills" aria-label="What you get"><li data-pop="up" tabindex="0" class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span><span>Upskill in AI</span></li><li data-pop="do" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span>Learn by doing</span></li><li data-pop="room" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span>In person, hands-on help</span></li><li data-pop="one" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>Weekly one-on-one mentorship</span></li><li data-pop="cert" tabindex="0" class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span>Certificate for your credentials</span></li><li data-pop="ten" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="9" cy="15" r="2"/><circle cx="15" cy="15" r="2"/></svg></span><span>An intimate cohort of 10</span></li></ul>
+    <p class="heroproof" data-pop="proof" tabindex="0"><b>10 of 10</b> women in our last cohort at Volta shipped a working app. None had written code before.</p>
+    <div class="hcta"><a class="hchip" href="#seat" data-pop="deal"><b>50% OFF</b>Volta sponsors half your seat</a></div>
+    <p class="sclose">Applications close Friday, December 11. Offers by December 18.</p>
+  </div>
     <div class="seat" id="seat">
       <div class="hd"><b>Your seat &middot; Builder Track</b><span>Feb 9 to Mar 31, 2027</span></div>
       <p class="incl">16 evenings at Volta &middot; weekly one-on-one &middot; certificate of completion</p>
@@ -441,15 +775,17 @@
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
         <h3>Thank you. Your application is in.</h3>
         <p>A confirmation is on its way to your inbox. Jitakshi reads every application. If it looks like a fit, you'll get an email with a link to book a 20-minute call with her. Everyone hears back by Friday, December 18.</p>
+        <div class="dshare"><b>Know another woman who&rsquo;d love this?</b><span>Send her the invitation. Seats are limited to 10.</span><a class="btn" href="#share">Invite a colleague</a></div>
       </div>
     </div>
-  </div>
-</div></header>
+</div></section>
 
 <div class="ticker" aria-hidden="true"><div class="track">
   <span>No coding background needed</span><span>Your problem, your tool</span><span>Ten women, one room, eight weeks</span><span>Hands-on help every week</span><span>Half of every seat sponsored by Volta</span><span>Demo night in week eight</span><span>Applications close December 11</span>
   <span>No coding background needed</span><span>Your problem, your tool</span><span>Ten women, one room, eight weeks</span><span>Hands-on help every week</span><span>Half of every seat sponsored by Volta</span><span>Demo night in week eight</span><span>Applications close December 11</span>
 </div></div>
+
+
 
 
 <section class="proof" id="proof"><div class="wrap">
@@ -476,82 +812,34 @@
   <p class="qnote">From the Volta AI Sprint, 2026, in participants' own words on LinkedIn.</p>
   <div class="midcta reveal"><a class="btn" href="#seat">Apply free in 2 minutes</a><span>Applications close Friday, December 11.</span></div>
 </div></section>
-<section><div class="wrap">
-  <div class="reveal" style="max-width:760px">
-    <span class="eyebrow">The skills that stay with you</span>
-    <h2>Three things you'll be able to do on your own.</h2>
-  </div>
-  <div class="three reveal">
-    <div><div class="n">01</div><h3>Pick the right problem</h3><p>You know which problems cost time or money, and when AI is the right answer and when it isn't.</p></div>
-    <div><div class="n">02</div><h3>Build it yourself</h3><p>You build the tool, check what AI produces, and keep company data safe while you do it.</p></div>
-    <div><div class="n">03</div><h3>Bring others along</h3><p>You get your team using it, handle the pushback, and help colleagues build their own.</p></div>
-  </div>
-</div></section>
-<section id="who"><div class="wrap split reveal">
-  <div>
-    <span class="eyebrow">Is this you?</span>
-    <h2>Women who know their work inside out and want to build for it.</h2>
-    <p class="lead">You've been working for a while. You run a team, a process or a business, and you can see exactly where the time goes. You don't need a technical background. You need a real problem and the time to build.</p>
-  </div>
-  <div>
-    <ul class="list">
-      <li><b>01</b>You're in a mid-career or senior role, typically eight to twenty years in.</li>
-      <li><b>02</b>You have a problem at work that costs time or money and keeps coming back.</li>
-      <li><b>03</b>You can use what you build at work, and your organization is behind you.</li>
-      <li><b>04</b>You can give two evenings a week plus about four hours of building for eight weeks.</li>
-      <li><b>05</b>You're excited to learn and want to keep building afterwards.</li>
-    </ul>
-    <p class="aside">Not sure your problem is the right size? Apply anyway and tell us the area. Finding the right problem is what the first two weeks are for.</p>
-  </div>
-</div></section>
-<section class="ideas" id="build"><div class="wrap">
-  <div class="head2 reveal">
-    <div><span class="eyebrow">What you walk away with on March 31</span><h2>One working tool for one problem that matters.</h2></div>
-    <p class="lead">Small enough to have a first version by week five. Real enough that your team wants it. These are the kinds of tools people in your position build.</p>
-  </div>
-  <div class="grid3 reveal">
-    <div class="card"><span class="k">Reporting</span><h3>The weekly report that writes its first draft</h3><p>Pulls the numbers and notes from where they already live and gives you a draft to review instead of a blank page.</p></div>
-    <div class="card"><span class="k">Operations</span><h3>A sorter for incoming requests</h3><p>Reads what comes into the shared inbox or form, tags it, and routes it to the right person with a summary.</p></div>
-    <div class="card"><span class="k">Client work</span><h3>An intake assistant for new clients</h3><p>Turns a messy first conversation into a clean brief, with the questions you always forget to ask.</p></div>
-    <div class="card"><span class="k">People</span><h3>Onboarding that answers itself</h3><p>A guide new hires can ask, built from the documents and answers your team already has.</p></div>
-    <div class="card"><span class="k">Finance</span><h3>Meeting numbers, prepared</h3><p>Gathers the figures for the monthly meeting, flags what changed, and drafts the talking points.</p></div>
-    <div class="card fill"><span class="k">Yours</span><h3>The thing only you can see</h3><p>The best tools come from the problem you've been living with. Bring it, and we'll shape it together in the first two weeks.</p></div>
-  </div>
-</div></section>
-<section class="dark" id="weeks"><div class="wrap">
-  <div class="reveal" style="max-width:760px">
-    <span class="eyebrow">The eight weeks</span>
-    <h2>From a problem you can describe to a tool your team uses.</h2>
-  </div>
-  <div class="phases reveal">
-    <div class="phase"><span class="w">Weeks 1 and 2</span><div class="big num">01</div><h3>Choose the problem</h3><p>Pick a problem worth solving, size it, and agree it with the people it affects.</p></div>
-    <div class="phase"><span class="w">Weeks 3 to 5</span><div class="big num">02</div><h3>Build the tool</h3><p>Build a working first version and test it with the people who will use it.</p></div>
-    <div class="phase"><span class="w">Weeks 6 and 7</span><div class="big num">03</div><h3>Roll it out</h3><p>Get your team using it, handle the questions, and measure what changed.</p></div>
-    <div class="phase"><span class="w">Week 8</span><div class="big num">04</div><h3>Demo night</h3><p>Present your tool to the cohort, your team and your employer. Certificate and completion gift included.</p></div>
-  </div>
-  <div class="rhythm reveal">
-    <div><h3 style="font-size:24px">How a week works</h3><p style="margin-top:10px;font-size:15px">Two sessions at Volta, building in between, and a one-on-one with Jitakshi.</p></div>
-    <div class="day"><span>Tuesday, 5:30 pm</span><b>Teaching session</b><p>New skills, worked examples, and the week's build set out clearly.</p></div>
-    <div class="day"><span>Wednesday, 5:30 pm</span><b>Build clinic</b><p>You work on your own tool with hands-on help in the room.</p></div>
-    <div class="day"><span>In between</span><b>Build and check in</b><p>About four hours of building, and a 30-minute one-on-one, usually inside a working day.</p></div>
-  </div>
-  <div class="midcta dark-cta reveal"><a class="btn" href="#seat">Apply free in 2 minutes</a><span>Volta sponsors half of every seat.</span></div>
 
-  <div class="weeks-cal"><div class="season" aria-label="The sixteen sessions, February 9 to March 31">
-      <div class="top"><b>Sixteen evenings at Volta</b><span>Feb 9 to Mar 31, 2027</span></div>
-      <div class="weeks">
-        <div class="wk choose"><span class="n">Week 1</span><span class="d">Tue Feb 9<i></i></span><span class="d">Wed Feb 10<i></i></span><span class="ph">Choose</span></div>
-        <div class="wk choose"><span class="n">Week 2</span><span class="d">Tue Feb 16<i></i></span><span class="d">Wed Feb 17<i></i></span><span class="ph">Choose</span></div>
-        <div class="wk build"><span class="n">Week 3</span><span class="d">Tue Feb 23<i></i></span><span class="d">Wed Feb 24<i></i></span><span class="ph">Build</span></div>
-        <div class="wk build"><span class="n">Week 4</span><span class="d">Tue Mar 2<i></i></span><span class="d">Wed Mar 3<i></i></span><span class="ph">Build</span></div>
-        <div class="wk build"><span class="n">Week 5</span><span class="d">Tue Mar 9<i></i></span><span class="d">Wed Mar 10<i></i></span><span class="ph">Build</span></div>
-        <div class="wk roll"><span class="n">Week 6</span><span class="d">Tue Mar 16<i></i></span><span class="d">Wed Mar 17<i></i></span><span class="ph">Roll out</span></div>
-        <div class="wk roll"><span class="n">Week 7</span><span class="d">Tue Mar 23<i></i></span><span class="d">Wed Mar 24<i></i></span><span class="ph">Roll out</span></div>
-        <div class="wk demo"><span class="n">Week 8</span><span class="d">Tue Mar 30<i></i></span><span class="d last">Demo night<i></i></span><span class="ph">Present</span></div>
-      </div>
-      
-      
+<section class="share" id="share"><div class="wrap shgrid">
+  <div class="shleft">
+    <span class="eyebrow">Know someone?</span>
+    <h2>Who&rsquo;s the woman on your team who always fixes things?</h2>
+    <p class="lead">Send her an invitation. It takes ten seconds, and it might be the nudge she needs.</p>
+    <div class="shform">
+      <div class="fd"><label for="herName">Her first name</label><input id="herName" placeholder="For example: Priya" autocomplete="off"></div>
+      <div class="fd"><label for="myName">Your name <em>optional</em></label><input id="myName" placeholder="So she knows who sent it" autocomplete="off"></div>
     </div>
+    <div class="shbtns">
+          <button type="button" class="shb main" data-sh="native"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg><span>Share</span></button>
+          <button type="button" class="shb" data-sh="copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy message</span></button>
+          <a class="shb" data-sh="email" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
+          <a class="shb" data-sh="wa" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
+          <a class="shb" data-sh="li" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn</span></a>
+        </div>
+    <p class="shnote" id="shnote" aria-live="polite"></p>
+  </div>
+  <div class="invite" aria-hidden="true">
+    <div class="inv">
+      <div class="invtop"><span class="mk"></span><b>Builder Track</b><small>with Volta</small><span class="invtag">Invitation</span></div>
+      <p class="invto"><span id="invName">Someone special</span>, you&rsquo;re invited.</p>
+      <p class="invbody">Eight weeks at Volta to build an AI tool for your team, with hands-on help. No coding needed.</p>
+      <div class="invseats"><i></i><i></i><i></i><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i></div>
+      <div class="invfoot"><span>10 seats &middot; Volta sponsors half</span><span>From <b id="invFrom">a friend</b></span></div>
+    </div>
+  </div>
 </div></section>
 <section class="people"><div class="wrap split reveal">
   <div class="photo" role="img" aria-label="Jitakshi Sharma"><span>Jitakshi Sharma<small>Designs and runs Builder Track</small></span></div>
@@ -563,41 +851,17 @@
   </div>
 </div></section>
 <section class="emp" id="employers"><div class="wrap">
-  <div class="reveal" style="max-width:780px">
-    <span class="eyebrow">For employers</span>
-    <h2>Someone on your team wants to build for your organization.</h2>
-    <p class="lead" style="margin-top:22px">If a member of your team sent you this page, she's asking for two things: her evenings for eight weeks and $1,100 plus HST for the seat. Volta sponsors the other half. Here's what you get for it, and how the next steps work.</p>
+  <div class="emphead">
+    <div><span class="eyebrow">For employers</span>
+    <h2>Someone on your team wants to build for your organization.</h2></div>
+    <p class="lead">She&rsquo;s asking for her evenings for eight weeks and $1,100 plus HST for the seat. Volta sponsors the other half. Nothing is owed when she applies.</p>
   </div>
-  <div class="cols3 reveal">
-    <div class="col"><h3>What your organization gets</h3><ul>
-      <li><b>A working tool</b> on a problem you already have, chosen with you in the first two weeks. It belongs to your organization.</li>
-      <li><b>Her team using it</b> by week seven, with a before-and-after measure of what changed.</li>
-      <li><b>Someone who can do it again.</b> She can take the next problem, decide if it's worth building for, and build it.</li>
-    </ul></div>
-    <div class="col"><h3>What we ask of you</h3><ul>
-      <li><b>Her time.</b> Two evenings a week at Volta, outside work hours, plus about four hours of building. Attendance at every session is part of the program.</li>
-      <li><b>$1,100 plus HST for the seat.</b> The full seat is $2,200; Volta sponsors the other half. Nothing is owed when she applies. If she's accepted, you receive the payment details in December, due by January 31.</li>
-      <li><b>Permission to use the tool at work,</b> and real company data where your policies allow it.</li>
-    </ul></div>
-    <div class="col"><h3>How the next steps work</h3><ul class="steps">
-      <li><span>By Dec 11</span><p>She applies and has a short call with Jitakshi, where she names you as the person who approves the cost.</p></li>
-      <li><span>Then</span><p>You get a short email from Jitakshi. A reply of "yes, confirmed" is all it takes.</p></li>
-      <li><span>Dec 18</span><p>Offers go out with the payment details. Her seat is confirmed once payment is arranged.</p></li>
-      <li><span>Feb 9</span><p>The cohort starts. Withdraw before this and you're refunded. After, the fee stands.</p></li>
-    </ul></div>
+  <div class="ecards">
+    <div class="ecard"><span class="en">01</span><h3>A working tool</h3><p>On a problem your team already has. It belongs to your organization.</p></div>
+    <div class="ecard"><span class="en">02</span><h3>Your team using it</h3><p>Rolled out by week seven, with a before-and-after measure of what changed.</p></div>
+    <div class="ecard"><span class="en">03</span><h3>Someone who can do it again</h3><p>She can spot the next problem worth solving and build the tool for it.</p></div>
   </div>
-  <div class="actions reveal"><a class="btn ink" href="/Builder-Track-For-Employers.pdf" download>Download as a one-page PDF</a><span class="m">Questions: creativej.me@gmail.com</span></div>
-</div></section>
-<section class="howapply" id="apply-steps"><div class="wrap">
-  <div class="head2 reveal">
-    <div><span class="eyebrow">How applying works</span><h2>Three steps, and the first takes two minutes.</h2></div>
-    <a class="btn" href="#seat">Apply free in 2 minutes</a>
-  </div>
-  <ol class="flow reveal">
-    <li><b class="num">1</b><h3>Apply</h3><p>Who you are, your role and team, and who would cover the cost. Two minutes.</p><span>By December 11</span></li>
-    <li><b class="num">2</b><h3>A short call</h3><p>If it looks like a fit, you book a 20-minute conversation with Jitakshi.</p><span>About 20 minutes</span></li>
-    <li><b class="num">3</b><h3>Offers</h3><p>Ten seats and a short waitlist. Payment is due before the cohort starts.</p><span>December 18</span></li>
-  </ol>
+  <div class="actions"><a class="btn ink" href="/Builder-Track-For-Employers.pdf" download>Download the one-page summary</a><span class="m">If she&rsquo;s accepted, you get one short email to confirm the cost. Questions: creativej.me@gmail.com</span></div>
 </div></section>
 <section id="faq" style="padding-top:40px"><div class="wrap faqgrid">
   <div class="side reveal">
@@ -606,15 +870,13 @@
     <p>Anything else, ask on the call if you're shortlisted, or email creativej.me@gmail.com.</p>
   </div>
   <div class="reveal">
+    <details><summary>Is this for me?</summary><p>If you&rsquo;re in a mid-career or senior role, have a task at work that costs time and keeps coming back, and can give two evenings a week for eight weeks, yes. You don&rsquo;t need a technical background.</p></details>
     <details><summary>Do I need to know how to code?</summary><p>No. You'll build with AI tools that work in plain language. What matters is knowing your work and being willing to try things.</p></details>
     <details><summary>How does applying work?</summary><p>First, a two-minute application: who you are, your role and team, and who would cover the cost. If it looks like a fit, Jitakshi emails you a link to book a 20-minute call. Offers go out December 18.</p></details>
-    <details><summary>What counts as a "real problem"?</summary><p>Something that happens regularly in your work, costs time or money, and is small enough to have a working first version by week five. A weekly report, a repeated request, a process with too many steps. If you're not sure, apply anyway and tell us the area.</p></details>
     <details><summary>How much time is it, really?</summary><p>About nine hours a week: two sessions of 2.5 hours at Volta, and about four hours of building in between. The one-on-one is 30 minutes, usually inside a working day.</p></details>
     <details><summary>Who pays, and when?</summary><p>A full seat is $2,200 plus HST. Volta sponsors half of every seat, so you pay $1,100 plus HST. We strongly recommend your organization covers it, and on the call we ask who approves it, so we can confirm with them. If you're paying yourself, that's fine too. Payment is due by January 31, once your seat is confirmed. If you withdraw before February 9, your seat goes to someone on the waitlist and you're refunded. Once the cohort has started, the fee stands.</p></details>
     <details><summary>Can I use my company's data?</summary><p>Only if your organization allows it. If not, you build with sample or anonymized data and switch to real data afterwards, with approval.</p></details>
-    <details><summary>Which AI tools will we use?</summary><p>Mainly Claude. Each participant needs a Claude Pro subscription for the two months, which is reimbursed when you complete the program. If your project needs more, we'll talk about it.</p></details>
     <details><summary>What if I miss a session?</summary><p>Each week builds on the last, so we ask you to attend every session. If something unavoidable comes up, tell Jitakshi ahead of time and catch up with the materials before the next session.</p></details>
-    <details><summary>Who owns the tool I build?</summary><p>Your organization, since it's built for your work. You keep the skills.</p></details>
     <details><summary>Is it only for women?</summary><p>Yes. Cohort one is ten women in mid-career or senior roles, learning alongside people at a similar stage.</p></details>
   </div>
 </div></section>
@@ -642,7 +904,7 @@ if('IntersectionObserver' in window && !location.search.includes('static')){
 var c=document.getElementById('seat'),cp=document.getElementById('coupon'),amt=document.getElementById('amt'),seat='full';
 function set(on){seat=on?'sponsored':'full';c.classList.toggle('on',on);cp.classList.toggle('on',on);amt.textContent=on?'$1,100':'$2,200';
   document.getElementById('applyspon').textContent=on?'Applied':'Apply';
-  cp.classList.remove('burst');c.classList.remove('pop');void cp.offsetWidth;if(on){cp.classList.add('burst');c.classList.add('pop');}}
+  cp.classList.remove('burst');c.classList.remove('pop');void cp.offsetWidth;if(on){cp.classList.add('burst');c.classList.add('pop');document.dispatchEvent(new Event('bt-burst'));}}
 document.getElementById('applyspon').addEventListener('click',function(){set(true)});
 document.getElementById('removespon').addEventListener('click',function(){set(false)});
 var s1=document.getElementById('s1'),s2=document.getElementById('s2'),done=document.getElementById('done');
@@ -671,6 +933,225 @@ s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
   document.getElementById('err2').style.display='none';var b=document.getElementById('go2');b.disabled=true;b.textContent='Sending...';
   try{await post(a);store(null);s2.hidden=true;done.hidden=false;c.scrollIntoView({behavior:'smooth',block:'start'});}
   catch(x){fail('err2',x.message+'. Please try again, or email creativej.me@gmail.com.');b.disabled=false;b.textContent='Submit application';}});
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var bar=document.getElementById('sprog');
+  function pg(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';}
+  addEventListener('scroll',pg,{passive:true});pg();
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger||/[?&]static/.test(location.search))return;
+  document.documentElement.classList.add('js-story');
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){var lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();if(window.btLeave)window.btLeave();lenis.scrollTo(id,{offset:id==='#seatsec'?-70:-80,force:true,duration:1.3});}});});}
+  var q=function(x){return document.querySelectorAll(x)},one=function(x){return document.querySelector(x)};
+  var story=one('#story'),chs=q('#story .ch'),lis=q('#story .stl li'),fill=one('#story .stl-bar i'),svgEl=one('#jsvg'),world=one('#jworld'),clouds=one('#jclouds'),her=one('#her'),flip=one('#herflip'),bob=one('#bob'),hint=one('.jhint'),bubble=one('#bubble');
+  var P={lf:one('.lf'),lfk:one('.lfk'),lb:one('.lb'),lbk:one('.lbk'),pony:one('#ponyt')};
+  var BUB=['Where do the hours go?','Wait, I could build that?','Applied!','I&rsquo;m in!','Here we go.','It works!','Want to try it?','Final version!','Demo night!','Our tool.'];
+  // faces, drawn in profile facing right
+  var INK='var(--jink)',ACC='var(--accent)';
+  var EYE='<circle class="eye" cx="15" cy="-164" r="2.3" fill="'+INK+'"/>',HAPPY='<path d="M11.5 -163.5 q3.5 -4 7 0" fill="none" stroke="'+INK+'" stroke-width="2.2" stroke-linecap="round"/>';
+  function brow(d){return '<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="2" stroke-linecap="round"/>';}
+  var BW=brow('M10.5 -170.5 q4 -4 9 -1'),BR=brow('M10.5 -173 q4 -4 9 -1.5'),BN=brow('M10.5 -170.5 l9 -1'),BF=brow('M10.5 -171.5 l9 2.2'),BD=brow('M10.5 -172 l8.5 -1.5');
+  function mouth(d,f){return '<path d="'+d+'" fill="'+(f?INK:'none')+'" stroke="'+INK+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';}
+  var MW=mouth('M13.5 -153.5 q3 -3 6 0'),MO='<ellipse cx="17" cy="-154.5" rx="2" ry="2.6" fill="'+INK+'"/>',MS=mouth('M12.5 -156 q3.5 4 7.5 0'),MB=mouth('M12 -157 q4.5 8 9 0 z',1),MN=mouth('M13.5 -155 h5.5');
+  var BL='<ellipse cx="7" cy="-157.5" rx="4" ry="2.4" fill="'+ACC+'" opacity=".35"/>',SW='<path d="M-2 -183 q-3 5 0 7 q3 -2 0 -7z" fill="#9fd0f0" stroke="'+INK+'" stroke-width="1.2"/>';
+  var FACES=[BW+EYE+MW+SW, BR+EYE+MO, BD+EYE+MS, BR+HAPPY+MB+BL, BR+EYE+MS+BL, BF+EYE+MN, BN+EYE+MS+BL, BR+EYE+MS, BR+EYE+MB, BR+HAPPY+MB+BL];
+  var fA=one('#faceA'),fB=one('#faceB'),bA=one('#btA'),bB=one('#btB'),flipFace=false,flipBub=false;
+  function setFace(i){var on=flipFace?fA:fB,off=flipFace?fB:fA;on.innerHTML=FACES[i];on.style.opacity=1;off.style.opacity=0;flipFace=!flipFace;}
+  function setBub(i){var on=flipBub?bA:bB,off=flipBub?bB:bA;on.innerHTML=BUB[i];on.style.opacity=1;off.style.opacity=0;flipBub=!flipBub;}
+  fA.innerHTML=FACES[0];fA.style.opacity=1;fB.style.opacity=0;flipFace=true;
+  // split chapter copy into words for a soft, staggered landing
+  chs.forEach(function(c){[].forEach.call(c.querySelectorAll('h2,p'),function(el){var k=0;el.innerHTML=el.innerHTML.split(/(<[^>]+>|\s+)/).map(function(t){if(!t||/^\s+$/.test(t)||t[0]==='<')return t;k++;return '<span class="wd" style="transition-delay:'+(k*22)+'ms">'+t+'</span>';}).join('');});});
+  var lift=0,HX=430,X0=520,SP=900,INTRO=.06,phi=0,A=0,prevW=null,cur=-1,pend=-1,pendT=0,dir=1,wD=null,actD=0,Rc=null,tilt=0,lean=0;
+  var C=function(i){return X0+i*SP};
+  var STOP=[C(0)-95,C(1)-110,C(2)-130,C(3)+160,C(4)+228,C(5)-122,C(6)-35,C(7)-60,C(8),C(9)+310],FACE=[1,1,1,1,1,1,1,1,1,-1];
+  var STAND=[0,4,0,4,6,-6,-6,-6,0];
+  var POSE=[[0,4,0,4,-150,-125,-142,-128,0],[0,4,0,4,-95,-105,8,-10,0],[0,4,0,4,-88,-8,10,-6,0],[-10,30,10,30,-150,-10,150,10,0],[-88,88,-84,84,-62,-38,-52,-44,42],[-88,88,-84,84,-62,-38,-52,-44,42],[0,4,0,4,-138,-6,12,-10,0],[0,4,0,4,-150,-15,8,-8,-4],[0,4,0,4,-100,-45,40,-20,0],[-6,20,6,20,-148,-10,148,10,0]];
+  var TILT=[10,-12,-2,-16,-6,8,-6,-10,-8,-16],LEAN=[5,-3,3,0,0,7,-2,-3,-4,0];
+  var head=one('#head'),emA=one('#emA'),emB=one('#emB'),emFlip=false;
+  var A2='var(--accent)',K='var(--jink)',G='var(--jgold)';
+  function star(x,y,r,c){var pts=[];for(var i=0;i<10;i++){var a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;pts.push((x+Math.cos(a)*rr).toFixed(1)+','+(y+Math.sin(a)*rr).toFixed(1));}return '<polygon points="'+pts.join(' ')+'" fill="'+c+'" stroke="'+K+'" stroke-width="1.4" stroke-linejoin="round"/>';}
+  function heart(x,y,s,c){return '<path transform="translate('+x+','+y+') scale('+s+')" d="M0 4 C-8 -4 -8 -12 0 -8 C8 -12 8 -4 0 4Z" fill="'+c+'" stroke="'+K+'" stroke-width="1.2"/>';}
+  function bu(inner,x,y,d){return '<g class="bu" style="--x:'+x+'px;--y:'+y+'px;animation-delay:'+d+'s">'+inner+'</g>';}
+  var EMO=[
+    '<g class="fl"><path d="M-6 -6 q6 -10 12 0 q6 10 12 0 M-2 6 q6 -10 12 0 q6 10 12 0" fill="none" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round"/></g>',
+    '<g class="fl"><path d="M4 -24 v18" stroke="'+A2+'" stroke-width="6" stroke-linecap="round"/><circle cx="4" cy="4" r="3.6" fill="'+A2+'"/><path d="M-12 -18 l-6 -6 M20 -18 l6 -6" stroke="'+K+'" stroke-width="2.2" stroke-linecap="round"/></g>',
+    '<g class="fl"><circle cx="4" cy="-6" r="12" fill="#fff" stroke="'+K+'" stroke-width="2.2"/><path d="M-2 -6 l4 4 l8 -8" fill="none" stroke="'+A2+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>',
+    '<g>'+bu(star(0,0,9,G),-34,-36,0)+bu(heart(0,0,1.3,A2),20,-44,.3)+bu(star(0,0,7,A2),40,-12,.6)+bu(heart(0,0,1,G),-40,0,.9)+bu(star(0,0,6,G),6,-56,1.2)+'</g>',
+    '<g class="fl">'+star(-6,-10,8,G)+star(14,4,5,A2)+'</g>',
+    '<g class="fl"><circle cx="4" cy="-14" r="11" fill="#fff4c9" stroke="'+K+'" stroke-width="2.2"/><path d="M-1 -2 h10 M0 2 h8" stroke="'+K+'" stroke-width="2.2" stroke-linecap="round"/><path d="M-12 -28 l-5 -5 M4 -32 v-7 M20 -28 l5 -5" stroke="'+G+'" stroke-width="2.4" stroke-linecap="round"/></g>',
+    '<g class="fl">'+heart(-6,-8,1.3,A2)+heart(12,4,.9,A2)+'</g>',
+    '<g class="fl"><rect x="-8" y="-22" width="26" height="22" rx="3" fill="'+A2+'" stroke="'+K+'" stroke-width="1.6" transform="rotate(-6)"/><path d="M-2 -12 l4 4 l9 -9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>',
+    '<g>'+bu(star(0,0,8,G),-30,-30,0)+bu(star(0,0,6,G),30,-34,.5)+bu(star(0,0,7,A2),0,-50,1)+'</g>',
+    '<g>'+bu(heart(0,0,1.4,A2),-36,-40,0)+bu(star(0,0,9,G),30,-46,.25)+bu(heart(0,0,1.1,G),44,-8,.5)+bu(star(0,0,7,A2),-44,-6,.75)+bu(heart(0,0,1,A2),4,-60,1)+bu(star(0,0,6,G),18,-30,1.25)+'</g>'];
+  function setEmo(i){var on=emFlip?emA:emB,off=emFlip?emB:emA;on.classList.remove('pop');on.innerHTML=EMO[i];void on.getBBox();on.classList.add('pop');on.style.opacity=1;off.style.opacity=0;emFlip=!emFlip;}
+  her.setAttribute('transform','translate('+HX+',0)');
+  var phone=one('.phone'),PE={af:one('.af'),afe:one('.afe'),ab:one('.ab'),abe:one('.abe')};
+  function vb(){var m=innerWidth<760;svgEl.setAttribute('viewBox',m?'200 -440 620 470':'40 -450 1120 480');}
+  addEventListener('resize',vb);vb();
+  function prog(){var r=story.getBoundingClientRect(),h=story.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h));}
+  var NEUTRAL=BN+EYE+MS,arrived=-1,shown=-1,pos=STOP[0],vel=0,actT0=0,leaving=false,settleT=0;
+  var cue=one('#jcue');
+  function showStage(ch){shown=ch;chs.forEach(function(c,i){c.classList.toggle('on',i===ch)});lis.forEach(function(l,i){l.classList.toggle('on',i<=ch)});setBub(ch);setFace(ch);setEmo(ch);bubble.style.opacity=1;}
+  function hideStage(){chs.forEach(function(c){c.classList.remove('on')});emA.style.opacity=0;emB.style.opacity=0;bubble.style.opacity=0;var on=flipFace?fA:fB,off=flipFace?fB:fA;on.innerHTML=NEUTRAL;on.style.opacity=1;off.style.opacity=0;flipFace=!flipFace;shown=-1;}
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  // one gesture = one stage
+  var L=(typeof lenis!=='undefined')?lenis:null,lock=false,lockUntil=0,lastWheel=0,usedGesture=false,acc=0,goal=null,ty0=null;
+  function bounds(){var top=story.getBoundingClientRect().top+scrollY,h=story.offsetHeight-innerHeight;return [top,h];}
+  function yFor(i){var b=bounds();return i<0?b[0]+2:b[0]+b[1]*(INTRO+(1-INTRO)*(i+.5)/10);}
+  function engaged(){var r=story.getBoundingClientRect();return r.top<=72&&r.bottom>=innerHeight-2;}
+  function curStage(){var p=prog();return p<INTRO?-1:Math.min(9,Math.floor(Math.max(0,(p-INTRO)/(1-INTRO))*10));}
+  function jump(y){if(L){L.scrollTo(y,{immediate:true,force:true});}else{window.scrollTo(0,y);}}
+  function release(dirn){lock=true;var b=bounds();if(L)L.start();var y=dirn>0?b[0]+b[1]+4:b[0]-innerHeight*.6;if(L){L.scrollTo(Math.max(0,y),{force:true,duration:1.1});}else{window.scrollTo({top:Math.max(0,y),behavior:'smooth'});}setTimeout(function(){lock=false;},1400);}
+  function step(dirn){var c=goal!==null?goal:curStage(),n=c+dirn;if(n>9){goal=null;release(1);return;}if(n<-1){goal=null;release(-1);return;}goal=n;lock=true;lockUntil=performance.now()+(n<0?500:900);jump(yFor(n));}
+  function onWheel(e){if(!engaged()||lock&&e.deltaY===0)return;var now=performance.now();if(now-lastWheel>220){usedGesture=false;acc=0;}lastWheel=now;
+    var c=curStage();if((c>=9&&e.deltaY>0&&!lock&&goal===null)&&arrived===9&&false){return;}
+    e.preventDefault();if(lock||usedGesture)return;acc+=e.deltaY;if(Math.abs(acc)>30){usedGesture=true;step(acc>0?1:-1);acc=0;}}
+  window.btLeave=function(){lock=true;goal=null;if(L)L.start();setTimeout(function(){lock=false;},1700);};
+  addEventListener('wheel',onWheel,{passive:false});
+  addEventListener('touchstart',function(e){if(engaged())ty0=e.touches[0].clientY;},{passive:true});
+  addEventListener('touchmove',function(e){if(engaged()&&ty0!==null)e.preventDefault();},{passive:false});
+  addEventListener('touchend',function(e){if(ty0===null)return;var dy=ty0-(e.changedTouches[0].clientY);ty0=null;if(!engaged()||lock)return;if(Math.abs(dy)>36)step(dy>0?1:-1);});
+  addEventListener('keydown',function(e){if(!engaged()||lock)return;var k2=e.key;if(k2==='ArrowDown'||k2==='PageDown'||k2===' '){e.preventDefault();step(1);}else if(k2==='ArrowUp'||k2==='PageUp'){e.preventDefault();step(-1);}});
+  var last=performance.now();
+  gsap.ticker.add(function(){
+    var now=performance.now(),dt=Math.min(50,now-last)/16.7;last=now;var tt=now/1000;
+    var eng=engaged();story.classList.toggle('eng',eng);if(L){if(eng&&!lock&&!L.isStopped)L.stop();else if(!eng&&L.isStopped)L.start();}
+    if(lock&&goal!==null&&now>lockUntil&&(goal<0||arrived===goal)){lock=false;goal=null;}
+    if(lock&&goal===null&&!eng&&now>lockUntil)lock=false;
+    var p=prog(),started=p>INTRO*.6;story.classList.toggle('started',started);
+    var jp=Math.max(0,(p-INTRO)/(1-INTRO)),k=p<INTRO?-1:Math.min(9,Math.floor(jp*10)),tgt=STOP[Math.max(0,k)];
+    // walk toward the chosen stage at a steady, natural pace
+    var dist=tgt-pos,ad=Math.abs(dist),stagesAway=ad/SP,maxV=(6.4+Math.min(4,Math.max(0,stagesAway-1))*6);
+    var want=Math.sign(dist)*Math.min(maxV,Math.max(.8,ad*.05));
+    vel+=(want-vel)*(1-Math.pow(1-.1,dt));if(Math.abs(vel*dt)>=ad||ad<2.5&&Math.abs(vel)<1.5){pos=tgt;vel=0;}else{pos+=vel*dt;}
+    var moving=pos!==tgt;
+    if(moving&&shown!==-1){hideStage();}
+    if(!moving&&k>=0&&pos===tgt&&arrived!==k){arrived=k;actT0=now;showStage(k);settleT=now;}
+    if(moving)arrived=-1;
+    if(k<0&&shown!==-1){hideStage();lis.forEach(function(l){l.classList.remove('on')});}
+    var act=arrived>=0?Math.min(1,(now-actT0)/650):0;act=ease(act);var ks=arrived>=0?arrived:Math.max(0,k);
+    fill.style.width=(Math.max(0,Math.min(1,(pos-STOP[0])/(STOP[9]-STOP[0])))*100)+'%';
+    if(cue){var showCue=arrived>=0&&arrived<9&&now-settleT>1600;cue.style.opacity=showCue?1:0;if(arrived>=0)cue.firstChild.textContent='Step '+(arrived+1)+' of 10 · scroll for the next ';}
+    var w=pos,dw=vel*dt;
+    world.setAttribute('transform','translate('+(HX-w).toFixed(2)+',0)');clouds.setAttribute('transform','translate('+(-(w*.35)%2600).toFixed(2)+',0)');
+    var sx=C(8),onStage=(w>sx-175&&w<sx+175)?1:0;lift+=(onStage*-40-lift)*.12*dt;her.setAttribute('transform','translate('+HX+','+lift.toFixed(2)+')');
+    if(moving){dir=vel>0?1:-1;}else if(arrived>=0){dir=FACE[arrived];}
+    flip.setAttribute('transform','scale('+dir+',1)');bubble.setAttribute('transform',dir>0?'translate(30,-250)':'translate(262,-250) scale(-1,1)');
+    one('#emote').setAttribute('transform',dir>0?'translate(-12,-214)':'translate(16,-214) scale(-1,1)');
+    var target=Math.min(1,Math.abs(vel)/2.2);A+=(target-A)*(1-Math.pow(1-.15,dt));
+    phi+=Math.abs(dw)/150*Math.PI*2;var sn=Math.sin(phi),cs=Math.cos(phi);
+    var Wk=[-30*sn*A,(6+42*Math.max(0,Math.sin(phi-1.1)))*A,30*sn*A,(6+42*Math.max(0,Math.sin(phi+Math.PI-1.1)))*A,26*sn*A,-8*A,-26*sn*A,-8*A,0];
+    var P2=POSE[ks].slice();
+    if(ks===3||ks===9){var j=Math.abs(Math.sin(tt*(ks===3?4.2:3.4)));P2[8]=-j*(ks===3?42:24);P2[1]+=(1-j)*30;P2[3]+=(1-j)*30;P2[4]+=Math.sin(tt*8)*12;P2[6]-=Math.sin(tt*8)*12;}
+    if(ks===4||ks===5){P2[5]+=Math.sin(tt*16)*8;P2[7]+=Math.sin(tt*16+1.6)*8;}
+    if(ks===0){P2[4]+=Math.sin(tt*2.4)*6;P2[6]+=Math.sin(tt*2.4+1)*6;}
+    if(ks===8){P2[4]+=Math.sin(tt*1.8)*16;P2[5]+=Math.sin(tt*1.8)*12;}
+    if(ks===6){P2[4]+=Math.sin(tt*1.6)*8;}
+    var idle=STAND.map(function(v){return v*(1-A);});
+    var R=Wk.map(function(v,i){return (v+idle[i])*(1-act)+P2[i]*act;});
+    if(!Rc)Rc=R.slice();var rk=1-Math.pow(1-.2,dt);for(var i=0;i<R.length;i++)Rc[i]+=(R[i]-Rc[i])*rk;R=Rc;
+    var tT=k<0?TILT[0]*0:TILT[ks]*act,lT=LEAN[ks]*act;tilt+=(tT-tilt)*.08*dt;lean+=(lT-lean)*.08*dt;
+    if(ks===0&&act>.5)tilt+=Math.sin(tt*2)*.3;
+    head.setAttribute('transform','rotate('+tilt.toFixed(2)+' 2 -148)');
+    P.lf.setAttribute('transform','translate(0,-86) rotate('+R[0].toFixed(2)+')');P.lfk.setAttribute('transform','translate(0,42) rotate('+R[1].toFixed(2)+')');
+    P.lb.setAttribute('transform','translate(0,-86) rotate('+R[2].toFixed(2)+')');P.lbk.setAttribute('transform','translate(0,42) rotate('+R[3].toFixed(2)+')');
+    PE.af.setAttribute('transform','translate(2,-134) rotate('+R[4].toFixed(2)+')');PE.afe.setAttribute('transform','translate(0,28) rotate('+R[5].toFixed(2)+')');
+    PE.ab.setAttribute('transform','translate(2,-134) rotate('+R[6].toFixed(2)+')');PE.abe.setAttribute('transform','translate(0,28) rotate('+R[7].toFixed(2)+')');
+    phone.setAttribute('opacity',ks===1&&act>.5?1:0);
+    P.pony.setAttribute('transform','translate(-12,-176) rotate('+(8*Math.sin(phi*2)*A+4*A+((ks===3||ks===9)?act*14*Math.sin(tt*9):0)).toFixed(2)+')');
+    var breathe=Math.sin(now/800)*1.4*(1-A);
+    bob.setAttribute('transform','translate(0,'+(-4*Math.abs(cs)*A+breathe+R[8]).toFixed(2)+') rotate('+lean.toFixed(2)+' 0 -86)');
+    if(hint)hint.style.opacity=started&&k<0?1:0;
+  });
+  function split(el){if(!el)return [];el.innerHTML=el.innerHTML.split(/(<[^>]+>|\s+)/).map(function(t){return (!t||/^\s+$/.test(t)||t[0]==='<')?t:'<span class="w"><span class="wi">'+t+'</span></span>';}).join('');return el.querySelectorAll('.wi');}
+  var ht=gsap.timeline({defaults:{ease:'power3.out'}});
+  ht.from('.jintro .eyebrow',{y:16,opacity:0,duration:.6}).from(split(one('.jintro h1')),{yPercent:110,duration:.9,stagger:.05},'-=.3').from('.jintro .lead,.jicta',{y:20,opacity:0,duration:.7,stagger:.12},'-=.5').from('#her',{opacity:0,duration:.8},'-=.6');
+  gsap.from('.sleft > *',{y:28,opacity:0,duration:.7,stagger:.08,scrollTrigger:{trigger:'#seatsec',start:'top 75%'}});
+  gsap.from('#seat',{y:70,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#seatsec',start:'top 75%'}});
+  gsap.from('#coupon',{scale:.9,opacity:0,duration:.7,ease:'back.out(1.6)',scrollTrigger:{trigger:'#seatsec',start:'top 60%'}});
+  q('section:not(.story):not(.final) h2').forEach(function(h){gsap.from(split(h),{yPercent:110,duration:.8,stagger:.035,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 85%'}});});
+  gsap.to(split(one('.final h2')),{color:'#ffffff',stagger:.1,ease:'none',scrollTrigger:{trigger:'.final',start:'top 75%',end:'top 20%',scrub:true}});
+  gsap.from('.final p,.final .cta',{y:24,opacity:0,duration:.7,stagger:.12,scrollTrigger:{trigger:'.final',start:'top 50%'}});
+  q('section:not(.story) .eyebrow').forEach(function(e){gsap.from(e,{x:-16,opacity:0,duration:.6,scrollTrigger:{trigger:e,start:'top 88%'}});});
+  if(one('.pphoto')){gsap.fromTo('.pphoto',{clipPath:'inset(12% 10% 12% 10% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)',ease:'none',scrollTrigger:{trigger:'.pphoto',start:'top 90%',end:'top 35%',scrub:true}});
+    gsap.fromTo('.pphoto img',{scale:1.2},{scale:1,ease:'none',scrollTrigger:{trigger:'.pphoto',start:'top bottom',end:'bottom top',scrub:true}});}
+  q('.pstats b').forEach(function(b){var m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;var o={v:0},end=+m[1],rest=m[2];gsap.to(o,{v:end,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 85%'},onUpdate:function(){b.textContent=Math.round(o.v)+rest;}});});
+  gsap.from('.q',{y:70,opacity:0,rotate:function(i){return i%2?2:-2},duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.quotes',start:'top 80%'}});
+  if(one('.photo'))gsap.fromTo('.photo',{y:60},{y:-40,ease:'none',scrollTrigger:{trigger:'.people',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.people .lead,.people .btn',{y:24,opacity:0,duration:.7,stagger:.12,scrollTrigger:{trigger:'.people',start:'top 70%'}});
+  gsap.from('.ecard',{y:60,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.ecards',start:'top 85%'}});
+  gsap.from('.emphead .lead,.emp .actions',{y:20,opacity:0,duration:.7,stagger:.15,scrollTrigger:{trigger:'.emphead',start:'top 80%'}});
+  gsap.from('.shleft > *',{y:24,opacity:0,duration:.6,stagger:.08,scrollTrigger:{trigger:'#share',start:'top 75%'}});
+  gsap.from('.inv',{y:80,rotateY:-30,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#share',start:'top 70%'}});
+  gsap.from('#faq details',{y:24,opacity:0,duration:.5,stagger:.06,scrollTrigger:{trigger:'#faq',start:'top 75%'}});
+  ScrollTrigger.refresh();
+})();
+</script>
+
+<script>
+(function(){
+  var hero=document.getElementById('seatsec'),pop=document.getElementById('pop');if(!pop)return;
+  function ba(k,t,b,a){return '<span class="pk">'+k+'</span><h4>'+t+'</h4><div class="ba"><div class="b"><small>Today</small>'+b+'</div><div class="a"><small>The tool you build</small>'+a+'</div></div>';}
+  var D={
+    c0:ba('An example build','The Friday report','Rebuilt by hand from three sheets every Friday.','Pulls the numbers and drafts the report, ready for you to review.'),
+    c1:ba('An example build','The shared inbox','Sorted by hand every morning.','Reads each request, tags it and sends it to the right person with a summary.'),
+    c2:ba('An example build','Onboarding questions','The same ten questions from every new hire.','A guide new staff can ask, answering from your own documents.'),
+    c3:ba('An example build','Client notes','Typed into three places after every call.','Turns one conversation into a clean brief and fills in the file.'),
+    c4:ba('An example build','The board pack','Days of copy and paste every month.','Assembles the pack from your sources into a first draft.'),
+    c5:ba('An example build','Meeting follow-ups','Written from memory, late at night.','Drafts the follow-up with actions and owners from your notes.'),
+    you:'<span class="pk">At the centre</span><h4>You</h4><p>The person who knows the work best, building the tool for it. Scroll, and watch everything come together around you.</p>',
+    up:'<span class="pk">Upskill in AI</span><h4>What you&rsquo;ll learn</h4><ul><li>How to pick a task AI can really help with</li><li>How to build and test a working tool</li><li>How to roll it out so your team actually uses it</li></ul>',
+    do:'<span class="pk">Learn by doing</span><h4>Every session, you build</h4><p>You work on your own tool from the first week, on a real task from your job. By week five, the first version works.</p>',
+    room:'<span class="pk">In person, hands-on help</span><h4>Two evenings a week at Volta</h4><p>Tuesdays and Wednesdays on Argyle Street, with Jitakshi in the room and Volta&rsquo;s Lab team for the first two weeks. Help is beside you, not behind a screen.</p>',
+    one:'<span class="pk">Weekly one-on-one mentorship</span><h4>30 minutes, every week</h4><p>Time with Jitakshi on your build, where you&rsquo;re stuck, and what to do next.</p>',
+    cert:'<span class="pk">For your credentials</span><h4>A certificate of completion</h4><div class="pcert"><small>Certificate of completion</small><b>Builder Track</b><span>with Volta &middot; March 31, 2027</span><i></i></div><p>Presented on demo night. Add it to your LinkedIn profile.</p>',
+    ten:'<span class="pk">An intimate cohort</span><h4>Ten seats, at your level</h4><div class="pdots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i></div><p>Ten women in mid-career and senior roles, in the same room for eight weeks.</p>',
+    deal:'<span class="pk">Founding cohort offer</span><h4>Volta sponsors half your seat</h4><div class="prow"><span>Full seat</span><span>$2,200</span></div><div class="prow"><span>Volta sponsors</span><span>&minus;$1,100</span></div><div class="prow t"><span>You pay</span><span>$1,100 + HST</span></div><p>Apply the code VOLTA50 on your seat card. Nothing to pay unless you&rsquo;re accepted.</p>',
+    proof:'<span class="pk">Volta AI Sprint, 2026</span><h4>What they built</h4><ul><li>A catalogue of two decades of mycology data</li><li>A tool helping people with ADHD navigate the internet</li><li>A guide to non-profit programs and funding</li><li>A client intake portal for a tax law practice</li><li>Support for newcomers experiencing isolation</li></ul>'
+  };
+  var cur=null;
+  function show(key,x,y,above){if(!D[key])return;if(cur!==key){pop.innerHTML=D[key];cur=key;}pop.hidden=false;
+    var r=hero.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,px=above?x:x+18,py=above?y-h-12:y+18;
+    if(px+w>r.width-12)px=x-w-18;if(px<12)px=12;if(py+h>r.height-12)py=y-h-18;if(py<12)py=12;
+    pop.style.left=px+'px';pop.style.top=py+'px';requestAnimationFrame(function(){pop.classList.add('show')});}
+  function hide(){cur=null;pop.classList.remove('show');window.btHover=-1;}
+  function rel(e){var r=hero.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+  function at(el){var b=el.getBoundingClientRect(),r=hero.getBoundingClientRect();var k=el.dataset.pop;if(/^c\d$/.test(k))window.btHover=+k.slice(1);var lab=/^c\d$/.test(k);show(k,lab?b.left-r.left+b.width+8:b.left-r.left,lab?b.top-r.top:b.top-r.top,!lab);}
+  hero.addEventListener('pointerover',function(e){var el=e.target.closest('[data-pop]');if(el)at(el);});
+  hero.addEventListener('pointerout',function(e){var el=e.target.closest('[data-pop]');if(el&&!el.contains(e.relatedTarget))hide();});
+  hero.addEventListener('focusin',function(e){var el=e.target.closest('[data-pop]');if(el)at(el);});
+  hero.addEventListener('focusout',hide);
+  hero.addEventListener('pointermove',function(e){if(e.target.closest('[data-pop]'))return;var k=window.btNearest?window.btNearest(e):null;var p=rel(e);
+    if(k!==null){window.btHover=k==='you'?-2:k;show(k==='you'?'you':'c'+k,p[0],p[1]);}else if(cur&&(/^c\d$/.test(cur)||cur==='you')){hide();}});
+  hero.addEventListener('pointerleave',hide);
+  document.addEventListener('pointerdown',function(e){if(!hero.contains(e.target))hide();});
+})();
+</script>
+<script>
+(function(){
+  var SITE='https://builder-track-lime.vercel.app',her=document.getElementById('herName'),me=document.getElementById('myName');if(!her)return;
+  var invN=document.getElementById('invName'),invF=document.getElementById('invFrom'),inv=document.querySelector('.inv'),note=document.getElementById('shnote');
+  function slug(v){return v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24);}
+  function link(ch){var m=me.value.trim();return SITE+'/?src='+(m?'ref-'+slug(m):'share-'+ch);}
+  function msg(ch){var h=her.value.trim(),m=me.value.trim();return (h?'Hi '+h+',':'Hi,')+'\n\nI came across this and thought of you straight away. Builder Track with Volta is eight weeks in Halifax for women in mid-career and senior roles. You build an AI tool for a real task on your team, with hands-on help, and no coding is needed. Volta sponsors half of every seat.\n\nThere are only 10 seats, and applications close December 11: '+link(ch)+(m?'\n\n'+m:'');}
+  var t;function upd(){invN.textContent=her.value.trim()||'Someone special';invF.textContent=me.value.trim()||'a friend';clearTimeout(t);t=setTimeout(function(){inv.classList.remove('pulse');void inv.offsetWidth;inv.classList.add('pulse');},250);}
+  her.addEventListener('input',upd);me.addEventListener('input',upd);
+  function say(x){note.textContent=x;setTimeout(function(){if(note.textContent===x)note.textContent='';},3500);}
+  document.querySelectorAll('[data-sh]').forEach(function(b){b.addEventListener('click',function(e){var k=b.dataset.sh;
+    if(k==='copy'){e.preventDefault();var tx=msg('copy');(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){say('Copied. Paste it into a message to her.');},function(){window.prompt('Copy this message:',tx);});}
+    else if(k==='native'){e.preventDefault();var tx2=msg('native');if(navigator.share){navigator.share({title:'Builder Track with Volta',text:tx2}).catch(function(){});}else{(navigator.clipboard?navigator.clipboard.writeText(tx2):Promise.reject()).then(function(){say('Copied. Paste it into a message to her.');},function(){});}}
+    else if(k==='email'){b.href='mailto:?subject='+encodeURIComponent((her.value.trim()?her.value.trim()+', ':'')+'I thought of you for this')+'&body='+encodeURIComponent(msg('email'));}
+    else if(k==='wa'){b.href='https://wa.me/?text='+encodeURIComponent(msg('wa'));}
+    else if(k==='li'){var tx3=msg('linkedin');if(navigator.clipboard)navigator.clipboard.writeText(tx3).catch(function(){});say('Message copied. Paste it into your LinkedIn post or message.');b.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(link('linkedin'));}
+  });});
 })();
 </script>
 </body></html>

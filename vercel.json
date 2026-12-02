@@ -9,6 +9,16 @@
       "source": "/for-employers",
       "destination": "/#employers",
       "permanent": false
+    },
+    {
+      "source": "/preview",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/preview-:v",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [
