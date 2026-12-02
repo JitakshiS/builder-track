@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const { send, authed, allApplications, findApplication, saveApplication, sendEmail } = require('../_lib');
 const { validateStart, startedEmail, validateApplication, teamEmail, applicantEmail, newRecord } = require('../../shared');
 
-const SITE = process.env.SITE_URL || 'https://buildertrack.creativej.me';
+const SITE = process.env.SITE_URL || 'https://buildertrack.voltaeffect.com';
 
 module.exports = async (req, res) => {
   if (req.method === 'GET') {
