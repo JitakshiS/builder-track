@@ -101,7 +101,7 @@ async function load(){
 }
 function render(s){
   const c=s.applications.counts; const n=k=>c[k]||0;
-  const calls=n('call booked')+n('offered')+n('waitlist')+n('confirmed');
+  const calls=n('call booked')+n('call done')+n('offered')+n('waitlist')+n('confirmed');
   const invited=n('step two sent')+n('step two in')+calls;
   document.getElementById('upd').textContent='Updated '+new Date(s.updatedAt).toLocaleString('en-CA',{dateStyle:'medium',timeStyle:'short'});
   document.getElementById('cards').innerHTML=[

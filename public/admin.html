@@ -90,7 +90,7 @@
 </div>
 <script>
 const KEY='bt-passcode'; let pass=localStorage.getItem(KEY)||''; let APPS=[]; let cur=null;
-const STATUSES=['started','new','step two sent','step two in','call booked','offered','waitlist','confirmed','declined','withdrawn'];
+const STATUSES=['started','new','step two sent','step two in','call booked','call done','offered','waitlist','confirmed','declined','withdrawn'];
 const CRIT=[['role','Seniority'],['problem','Problem'],['employer','Cost covered'],['time','Commitment']];
 const BOOKING_URL=(function(v){return v&&v.indexOf('/15min')<0?v:'https://cal.com/jitakshi/builder-program-voltasprint';})(localStorage.getItem('bt-booking'));
 const EMAIL_TO={'creativej.me@gmail.com':1};
@@ -123,7 +123,7 @@ document.getElementById('weekly').onclick=()=>{
 
 Quick Builder Track update for the week.
 
-Applications: ${APPS.length-n('started')} complete so far, plus ${n('started')} started but not finished (${newApps} new this week). ${n('call booked')+n('offered')+n('waitlist')+n('confirmed')} calls booked, ${n('offered')} offers out, ${n('confirmed')} seats confirmed.
+Applications: ${APPS.length-n('started')} complete so far, plus ${n('started')} started but not finished (${newApps} new this week). ${n('call booked')+n('call done')+n('offered')+n('waitlist')+n('confirmed')} calls booked, ${n('offered')} offers out, ${n('confirmed')} seats confirmed.
 Hours: ${hrsWeek} this week, ${hrsTot} of 126 in total.
 
 Next week: [what's coming]

@@ -15,7 +15,7 @@ const HOURS_TOTAL = 126;
 // Step one: register interest. Who she is, her role, and who would cover the cost.
 const REQUIRED = ['fullName', 'email', 'organization', 'role', 'years', 'teamSize', 'payer'];
 // Statuses, in pipeline order.
-const STATUSES = ['started', 'new', 'step two sent', 'step two in', 'call booked', 'offered', 'waitlist', 'confirmed', 'declined', 'withdrawn'];
+const STATUSES = ['started', 'new', 'step two sent', 'step two in', 'call booked', 'call done', 'offered', 'waitlist', 'confirmed', 'declined', 'withdrawn'];
 
 // Step one of the page form: name, email and organization, saved straight away so we can follow up.
 function validateStart(a) {
