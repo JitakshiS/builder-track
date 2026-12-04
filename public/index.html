@@ -684,6 +684,15 @@
   .sdates li{display:grid;grid-template-columns:70px 1fr 1fr;gap:8px;font-size:14px;color:rgba(246,241,231,.8)}
   .sdates li span{color:rgba(246,241,231,.5)}.sdates li b{font-weight:600}.sdates li em{font-style:normal;color:#e98a68;font-weight:800;margin-left:4px}
   @media (max-width:560px){.srow{grid-template-columns:1fr;gap:2px}}
+
+  .jskip{left:50%!important;right:auto;bottom:22px!important;transform:translateX(-50%);background:var(--accent)!important;color:#fff!important;border:0!important;font-size:15px!important;font-weight:750!important;padding:12px 20px!important;box-shadow:0 14px 30px -12px rgba(193,74,38,.7);animation:jskp 2.6s ease-in-out infinite}
+  .jskip:hover{background:var(--accent-deep)!important;color:#fff!important}
+  .jskip .jsm{background:rgba(255,255,255,.22);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
+  .jskip svg{width:16px;height:16px}
+  @keyframes jskp{0%,100%{box-shadow:0 14px 30px -12px rgba(193,74,38,.7),0 0 0 0 rgba(193,74,38,.35)}50%{box-shadow:0 14px 30px -12px rgba(193,74,38,.7),0 0 0 10px rgba(193,74,38,0)}}
+  @media (prefers-reduced-motion:reduce){.jskip{animation:none}}
+  @media (min-width:761px){.jcue{right:24px!important;bottom:28px!important}}
+  @media (max-width:760px){.jskip{font-size:14px!important;padding:11px 18px!important;bottom:20px!important;white-space:nowrap}}
 </style></head>
 <body><div class="sprog" id="sprog"></div>
 
@@ -713,7 +722,7 @@
   <g transform="translate(15,-160) scale(1.32) translate(-15,160)"><g id="faceA" class="face"></g><g id="faceB" class="face"></g></g></g><g id="emote" transform="translate(30,-205)"><g id="emA" class="emo"></g><g id="emB" class="emo"></g></g>
   <g class="af" transform="translate(2,-134)"><line x1="0" y1="0" x2="0" y2="28" stroke="var(--jink)" stroke-width="12" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="28" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g class="afe" transform="translate(0,28)"><line x1="0" y1="0" x2="0" y2="26" stroke="var(--jink)" stroke-width="12" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="26" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect class="phone" x="-6" y="12" width="12" height="20" rx="3" fill="var(--jink)" opacity="0"/><circle cx="0" cy="26" r="6" fill="#fff" stroke="var(--jink)" stroke-width="2.4"/></g></g>
   <g id="bubble" transform="translate(30,-250)"><path d="M16 0 h184 a16 16 0 0 1 16 16 v22 a16 16 0 0 1 -16 16 h-152 l-14 14 l2 -14 h-18 a16 16 0 0 1 -16 -16 v-22 a16 16 0 0 1 16 -16z" fill="#fff" stroke="var(--jink)" stroke-width="2.4"/><text class="bt" id="btA" x="108" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--jink)"></text><text class="bt" id="btB" x="108" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--jink)"></text></g>
-</g></g></g></svg><p class="jhint">Scroll to walk with her</p><a class="jskip" id="jskip" href="#seatsec">Skip to your seat<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><p class="jcue" id="jcue">Step 1 of 10 &middot; scroll for the next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p></div>
+</g></g></g></svg><p class="jhint">Scroll to walk with her</p><a class="jskip" id="jskip" href="#seatsec">Skip to the application <span class="jsm">2 min</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><p class="jcue" id="jcue">Step 1 of 10 &middot; scroll for the next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p></div>
     </div>
   </div>
 </section>
