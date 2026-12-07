@@ -693,12 +693,27 @@
   @media (prefers-reduced-motion:reduce){.jskip{animation:none}}
   @media (min-width:761px){.jcue{right:24px!important;bottom:28px!important}}
   @media (max-width:760px){.jskip{font-size:14px!important;padding:11px 18px!important;bottom:20px!important;white-space:nowrap}}
+
+  .whysec{background:var(--bg)}
+  .wgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:start}
+  .wleft h2{max-width:18ch}
+  .wleft .lead{margin-top:20px;max-width:52ch}
+  .wright{display:grid;gap:14px}
+  .wcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 28px}
+  .wcard .wk{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .wcard ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .wcard li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5;color:var(--body)}
+  .wcard li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+  .wcard li b{color:var(--ink)}
+  .wcard.wm{background:var(--ink);border-color:var(--ink)}
+  .wcard.wm .wk{color:#e98a68}.wcard.wm p{color:var(--on-dark-2);font-size:15.5px;line-height:1.55;margin:0}
+  @media (max-width:900px){.wgrid{grid-template-columns:1fr;gap:28px}}
 </style></head>
 <body><div class="sprog" id="sprog"></div>
 
 <nav class="top"><div class="wrap">
   <a class="brand" href="#top"><span class="mark"></span>Builder Track <small>with Volta</small></a>
-  <div class="links"><a href="#story">Your eight weeks</a><a href="#schedule">Schedule</a><a href="#proof">Results</a><a href="#employers">For employers</a><a href="#share">Invite someone</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#story">Your eight weeks</a><a href="#why">Why</a><a href="#schedule">Schedule</a><a href="#proof">Results</a><a href="#employers">For employers</a><a href="#share">Invite someone</a><a href="#faq">FAQ</a></div>
   <a class="btn" href="#seat">Apply free</a>
 </div></nav>
 <section class="story jstory" id="story" aria-label="Her journey, from where you are now to demo night">
@@ -728,6 +743,30 @@
 </section>
 
 
+<section class="whysec" id="why"><div class="wrap wgrid">
+  <div class="wleft">
+    <span class="eyebrow">Why Builder Track</span>
+    <h2>Women in mid-career and senior roles are in the best position to bring AI into their organizations.</h2>
+    <p class="lead">You know exactly where the time goes on your team, and what would change if it were fixed. What usually gets in the way is time, and a place to learn properly alongside people at the same stage.</p>
+    <p class="lead">The start of the year is when most of us have both. Whatever you learn in February has the rest of the year to become part of how you and your team work.</p>
+  </div>
+  <div class="wright">
+    <div class="wcard">
+      <span class="wk">What the eight weeks give you</span>
+      <ul>
+        <li><b>Learn how AI actually works,</b> so you can judge where it fits in your work and where it doesn&rsquo;t.</li>
+        <li><b>Pick one gap in your team&rsquo;s workflow</b> and plan it properly before building anything.</li>
+        <li><b>Build your own AI tool with Claude,</b> with hands-on support in every session.</li>
+        <li><b>Roll it out to your team</b> and present it at demo night on March 31.</li>
+        <li><b>Learn what matters at work:</b> checking AI output, keeping company data safe and bringing colleagues along.</li>
+      </ul>
+    </div>
+    <div class="wcard wm">
+      <span class="wk">How we measure it</span>
+      <p>We measure this cohort by how many women finish with a working tool on a real problem, the difference it makes for their team, and how many are still using it six months later. We check in at 30 days and again in November.</p>
+    </div>
+  </div>
+</div></section>
 <section class="seatsec" id="seatsec"><div class="hpop" id="pop" role="tooltip" hidden></div><div class="wrap sgrid">
   <div class="sleft">
     <span class="eyebrow">Your seat &middot; Cohort one</span>
@@ -1120,6 +1159,7 @@ s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
   gsap.from('.q',{y:70,opacity:0,rotate:function(i){return i%2?2:-2},duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.quotes',start:'top 80%'}});
   if(one('.photo'))gsap.fromTo('.photo',{y:60},{y:-40,ease:'none',scrollTrigger:{trigger:'.people',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.from('.people .lead,.people .btn',{y:24,opacity:0,duration:.7,stagger:.12,scrollTrigger:{trigger:'.people',start:'top 70%'}});
+  gsap.from('.wcard,.wleft .lead',{y:40,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#why',start:'top 75%'}});
   gsap.from('.ecard',{y:60,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.ecards',start:'top 85%'}});
   gsap.from('.emphead .lead,.emp .actions',{y:20,opacity:0,duration:.7,stagger:.15,scrollTrigger:{trigger:'.emphead',start:'top 80%'}});
   gsap.from('.shleft > *',{y:24,opacity:0,duration:.6,stagger:.08,scrollTrigger:{trigger:'#share',start:'top 75%'}});
