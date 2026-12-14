@@ -708,12 +708,39 @@
   .wcard.wm{background:var(--ink);border-color:var(--ink)}
   .wcard.wm .wk{color:#e98a68}.wcard.wm p{color:var(--on-dark-2);font-size:15.5px;line-height:1.55;margin:0}
   @media (max-width:900px){.wgrid{grid-template-columns:1fr;gap:28px}}
+
+  .xp .xs{min-height:92vh;display:flex;align-items:center;padding:96px 0}
+  .xs1,.xs3{background:var(--bg)}.xs2{background:var(--ink);color:var(--on-dark)}.xs4{background:var(--panel)}
+  .xin{width:100%}
+  .xn{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  .xs2 .xn{color:#e98a68}
+  .xh{font-size:clamp(38px,6.2vw,84px);line-height:1.02;font-weight:850;letter-spacing:-.025em;max-width:16ch;margin:0;color:inherit}
+  .xs1 .xh,.xs3 .xh,.xs4 .xh{color:var(--ink)}
+  .xrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px;max-width:980px}
+  .xrow p{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.4;font-weight:600;color:var(--ink);padding-top:16px;border-top:2px solid var(--accent)}
+  .xtl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:44px;max-width:980px}
+  .xtl div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+  .xtl b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+  .xtl span{font-size:16px;font-weight:700;color:var(--ink)}
+  .xcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px;max-width:1040px}
+  .xc{border:1px solid var(--dark-line);border-radius:var(--r-lg);padding:28px;background:rgba(246,241,231,.04)}
+  .xc b{display:block;font-size:22px;line-height:1.2;color:var(--on-dark);margin-bottom:10px}
+  .xc span{font-size:16px;line-height:1.5;color:var(--on-dark-2)}
+  .xq{margin:44px 0 0;max-width:680px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 28px}
+  .xq blockquote{margin:0;font-size:19px;line-height:1.45;color:var(--ink);font-weight:600}
+  .xq figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+  .xgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px;max-width:1040px}
+  .xgrid div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+  .xgrid b{display:block;font-size:22px;line-height:1.2;color:var(--ink)}
+  .xgrid span{display:block;margin-top:6px;font-size:16px;color:var(--body)}
+  .xfoot{margin:26px 0 0;font-size:15px;color:var(--body)}
+  @media (max-width:900px){.xp .xs{min-height:0;padding:72px 0}.xrow,.xcards{grid-template-columns:1fr;gap:14px;margin-top:32px}.xtl,.xgrid{grid-template-columns:1fr 1fr}.xtl{margin-top:28px}.xgrid{margin-top:32px}.xgrid b,.xc b{font-size:19px}}
 </style></head>
 <body><div class="sprog" id="sprog"></div>
 
 <nav class="top"><div class="wrap">
   <a class="brand" href="#top"><span class="mark"></span>Builder Track <small>with Volta</small></a>
-  <div class="links"><a href="#story">Your eight weeks</a><a href="#why">Why</a><a href="#schedule">Schedule</a><a href="#proof">Results</a><a href="#employers">For employers</a><a href="#share">Invite someone</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#story">Your eight weeks</a><a href="#why">The experience</a><a href="#schedule">Schedule</a><a href="#proof">Results</a><a href="#employers">For employers</a><a href="#share">Invite someone</a><a href="#faq">FAQ</a></div>
   <a class="btn" href="#seat">Apply free</a>
 </div></nav>
 <section class="story jstory" id="story" aria-label="Her journey, from where you are now to demo night">
@@ -743,30 +770,58 @@
 </section>
 
 
-<section class="whysec" id="why"><div class="wrap wgrid">
-  <div class="wleft">
-    <span class="eyebrow">Why Builder Track</span>
-    <h2>Women in mid-career and senior roles are in the best position to bring AI into their organizations.</h2>
-    <p class="lead">You know exactly where the time goes on your team, and what would change if it were fixed. What usually gets in the way is time, and a place to learn properly alongside people at the same stage.</p>
-    <p class="lead">The start of the year is when most of us have both. Whatever you learn in February has the rest of the year to become part of how you and your team work.</p>
-  </div>
-  <div class="wright">
-    <div class="wcard">
-      <span class="wk">What the eight weeks give you</span>
-      <ul>
-        <li><b>Learn how AI actually works,</b> so you can judge where it fits in your work and where it doesn&rsquo;t.</li>
-        <li><b>Pick one gap in your team&rsquo;s workflow</b> and plan it properly before building anything.</li>
-        <li><b>Build your own AI tool with Claude,</b> with hands-on support in every session.</li>
-        <li><b>Roll it out to your team</b> and present it at demo night on March 31.</li>
-        <li><b>Learn what matters at work:</b> checking AI output, keeping company data safe and bringing colleagues along.</li>
-      </ul>
+<section class="xp" id="why" aria-label="The Builder Track experience">
+  <div class="xs xs1"><div class="wrap xin">
+    <span class="xn">01 &middot; The experience</span>
+    <h2 class="xh">Eight weeks to learn AI by building something real.</h2>
+    <div class="xrow">
+      <p>Bring one task that takes up your team&rsquo;s time.</p>
+      <p>Build an AI tool that handles it.</p>
+      <p>Show it to your team at demo night.</p>
     </div>
-    <div class="wcard wm">
-      <span class="wk">How we measure it</span>
-      <p>We measure this cohort by how many women finish with a working tool on a real problem, the difference it makes for their team, and how many are still using it six months later. We check in at 30 days and again in November.</p>
+    <div class="xtl" aria-hidden="true">
+      <div><b>Weeks 1&ndash;2</b><span>Find the problem</span></div>
+      <div><b>Weeks 3&ndash;5</b><span>Build and test</span></div>
+      <div><b>Weeks 6&ndash;7</b><span>Roll it out</span></div>
+      <div><b>Week 8</b><span>Demo night</span></div>
     </div>
-  </div>
-</div></section>
+  </div></div>
+
+  <div class="xs xs2"><div class="wrap xin">
+    <span class="xn">02 &middot; The room</span>
+    <h2 class="xh">Time and space that&rsquo;s set aside just for this.</h2>
+    <div class="xcards">
+      <div class="xc"><b>Two evenings a week</b><span>Tuesdays to learn, Wednesdays to build, at Volta.</span></div>
+      <div class="xc"><b>Ten women at your level</b><span>Everyone on the same journey, at the same time.</span></div>
+      <div class="xc"><b>A one-on-one every week</b><span>30 minutes with Jitakshi on your own build.</span></div>
+    </div>
+  </div></div>
+
+  <div class="xs xs3"><div class="wrap xin">
+    <span class="xn">03 &middot; The culture</span>
+    <h2 class="xh">A room where every question is welcome.</h2>
+    <div class="xrow">
+      <p>All women, learning together.</p>
+      <p>No coding background needed.</p>
+      <p>Hands-on help whenever you get stuck.</p>
+    </div>
+    <figure class="xq"><blockquote>&ldquo;Brainstorming with a room full of brilliant women, debating ideas, and building impactful products.&rdquo;</blockquote><figcaption>Peike Cong, Volta AI Sprint</figcaption></figure>
+  </div></div>
+
+  <div class="xs xs4"><div class="wrap xin">
+    <span class="xn">04 &middot; What you walk away with</span>
+    <h2 class="xh">More than a tool.</h2>
+    <div class="xgrid">
+      <div><b>A working AI tool</b><span>that your team uses</span></div>
+      <div><b>The skills</b><span>to build the next one yourself</span></div>
+      <div><b>The judgment</b><span>to know where AI fits and where it doesn&rsquo;t</span></div>
+      <div><b>A certificate</b><span>with Volta</span></div>
+      <div><b>A network</b><span>of women who build</span></div>
+      <div><b>Half your seat</b><span>covered by Volta</span></div>
+    </div>
+    <p class="xfoot">We check in at 30 days and again at six months to see how your tool is being used.</p>
+  </div></div>
+</section>
 <section class="seatsec" id="seatsec"><div class="hpop" id="pop" role="tooltip" hidden></div><div class="wrap sgrid">
   <div class="sleft">
     <span class="eyebrow">Your seat &middot; Cohort one</span>
@@ -1159,7 +1214,7 @@ s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
   gsap.from('.q',{y:70,opacity:0,rotate:function(i){return i%2?2:-2},duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.quotes',start:'top 80%'}});
   if(one('.photo'))gsap.fromTo('.photo',{y:60},{y:-40,ease:'none',scrollTrigger:{trigger:'.people',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.from('.people .lead,.people .btn',{y:24,opacity:0,duration:.7,stagger:.12,scrollTrigger:{trigger:'.people',start:'top 70%'}});
-  gsap.from('.wcard,.wleft .lead',{y:40,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#why',start:'top 75%'}});
+  gsap.utils.toArray('.xs').forEach(function(x){gsap.from(x.querySelectorAll('.xn,.xh,.xrow p,.xtl div,.xc,.xq,.xgrid div,.xfoot'),{y:36,opacity:0,duration:.8,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:x,start:'top 70%'}})});
   gsap.from('.ecard',{y:60,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.ecards',start:'top 85%'}});
   gsap.from('.emphead .lead,.emp .actions',{y:20,opacity:0,duration:.7,stagger:.15,scrollTrigger:{trigger:'.emphead',start:'top 80%'}});
   gsap.from('.shleft > *',{y:24,opacity:0,duration:.6,stagger:.08,scrollTrigger:{trigger:'#share',start:'top 75%'}});
