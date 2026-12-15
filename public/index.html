@@ -741,12 +741,37 @@
   @media (max-width:560px){.seatsec .bpills{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .seatsec .bpills li{font-size:13px;gap:7px;padding:5px 10px 5px 5px;white-space:nowrap}
   .seatsec .bpills .pi{width:26px;height:26px}.seatsec .bpills .pi svg{width:14px;height:14px}
+
+  .inc{background:var(--bg);padding:120px 0 96px}
+  .ih{font-size:clamp(34px,5vw,64px);line-height:1.04;font-weight:850;letter-spacing:-.025em;max-width:18ch;margin:0;color:var(--ink)}
+  .isub{margin:18px 0 0;font-size:clamp(18px,1.6vw,21px);color:var(--body)}
+  .itiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:48px}
+  .it{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+  .it .ii{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--wash);color:var(--accent);margin-bottom:6px}
+  .it .ii svg{width:22px;height:22px}
+  .it b{font-size:21px;line-height:1.2;color:var(--ink)}
+  .it>span:last-child{font-size:15.5px;line-height:1.5;color:var(--body)}
+  .it.hl{background:var(--ink);border-color:var(--ink)}
+  .it.hl .ii{background:var(--accent);color:#fff}.it.hl b{color:var(--on-dark)}.it.hl>span:last-child{color:var(--on-dark-2)}
+  .it s{color:var(--on-dark-3)}.it em{font-style:normal;font-weight:800;color:#e98a68}
+  .xone{background:var(--panel);padding:96px 0}
+  .xone .xtl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px}
+  .xone .xtl div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+  .xone .xtl b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .xone .xtl span{font-size:17px;font-weight:700;line-height:1.3;color:var(--ink)}
+  .xwalk{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .xwk{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-right:6px}
+  .xwalk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .xwalk li{background:var(--ink);color:var(--on-dark);border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:650}
+  @media (max-width:1000px){.itiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.inc{padding:80px 0 64px}.xone{padding:64px 0}.itiles,.xone .xtl{grid-template-columns:1fr}.it b{font-size:19px}}
+  .share[hidden]{display:none!important}
 </style></head>
 <body><div class="sprog" id="sprog"></div>
 
 <nav class="top"><div class="wrap">
   <a class="brand" href="#top"><span class="mark"></span>Builder Track <small>with Volta</small></a>
-  <div class="links"><a href="#story">Your eight weeks</a><a href="#why">The experience</a><a href="#schedule">Schedule</a><a href="#proof">Results</a><a href="#employers">For employers</a><a href="#share">Invite someone</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#why">What&rsquo;s included</a><a href="#experience">The experience</a><a href="#schedule">Schedule</a><a href="#proof">Results</a><a href="#faq">FAQ</a></div>
   <a class="btn" href="#seat">Apply free</a>
 </div></nav>
 <section class="story jstory" id="story" aria-label="Her journey, from where you are now to demo night">
@@ -776,58 +801,31 @@
 </section>
 
 
-<section class="xp" id="why" aria-label="The Builder Track experience">
-  <div class="xs xs1"><div class="wrap xin">
-    <span class="xn">01 &middot; The experience</span>
-    <h2 class="xh">Eight weeks to learn AI by building something real.</h2>
-    <div class="xrow">
-      <p>Bring one task that takes up your team&rsquo;s time.</p>
-      <p>Build an AI tool that handles it.</p>
-      <p>Show it to your team at demo night.</p>
-    </div>
-    <div class="xtl" aria-hidden="true">
-      <div><b>Weeks 1&ndash;2</b><span>Find the problem</span></div>
-      <div><b>Weeks 3&ndash;5</b><span>Build and test</span></div>
-      <div><b>Weeks 6&ndash;7</b><span>Roll it out</span></div>
-      <div><b>Week 8</b><span>Demo night</span></div>
-    </div>
-  </div></div>
+<section class="inc" id="why" aria-label="What's included"><div class="wrap">
+  <span class="eyebrow">What&rsquo;s included</span>
+  <h2 class="ih">Everything you need to learn and build with AI, in one cohort.</h2>
+  <p class="isub">Eight weeks at Volta for women in mid-career and senior roles.</p>
+  <div class="itiles">
+    <div class="it"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3.5 19c.6-3.2 3-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.1 0 3.9 1.5 4.4 4"/></svg></span><b>A cohort just for women</b><span>Ten seats, so it&rsquo;s an intimate room of women at your level, on the same journey.</span></div>
+    <div class="it"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>Dedicated time and space</b><span>Two evenings a week at Volta with hands-on help, plus a one-on-one with Jitakshi every week.</span></div>
+    <div class="it hl"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg></span><b>Half your seat sponsored</b><span><s>$2,200</s> <em>$1,100 + HST</em>. Volta sponsors the other half.</span></div>
+    <div class="it"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><b>Your AI subscription reimbursed</b><span>Your Claude subscription is reimbursed for the length of the program.</span></div>
+  </div>
+</div></section>
 
-  <div class="xs xs2"><div class="wrap xin">
-    <span class="xn">02 &middot; The room</span>
-    <h2 class="xh">Time and space that&rsquo;s set aside just for this.</h2>
-    <div class="xcards">
-      <div class="xc"><b>Two evenings a week</b><span>Tuesdays to learn, Wednesdays to build, at Volta.</span></div>
-      <div class="xc"><b>Ten women at your level</b><span>Everyone on the same journey, at the same time.</span></div>
-      <div class="xc"><b>A one-on-one every week</b><span>30 minutes with Jitakshi on your own build.</span></div>
-    </div>
-  </div></div>
-
-  <div class="xs xs3"><div class="wrap xin">
-    <span class="xn">03 &middot; The culture</span>
-    <h2 class="xh">A room where every question is welcome.</h2>
-    <div class="xrow">
-      <p>All women, learning together.</p>
-      <p>No coding background needed.</p>
-      <p>Hands-on help whenever you get stuck.</p>
-    </div>
-    <figure class="xq"><blockquote>&ldquo;Brainstorming with a room full of brilliant women, debating ideas, and building impactful products.&rdquo;</blockquote><figcaption>Peike Cong, Volta AI Sprint</figcaption></figure>
-  </div></div>
-
-  <div class="xs xs4"><div class="wrap xin">
-    <span class="xn">04 &middot; What you walk away with</span>
-    <h2 class="xh">More than a tool.</h2>
-    <div class="xgrid">
-      <div><b>A working AI tool</b><span>that your team uses</span></div>
-      <div><b>The skills</b><span>to build the next one yourself</span></div>
-      <div><b>The judgment</b><span>to know where AI fits and where it doesn&rsquo;t</span></div>
-      <div><b>A certificate</b><span>with Volta</span></div>
-      <div><b>A network</b><span>of women who build</span></div>
-      <div><b>Half your seat</b><span>covered by Volta</span></div>
-    </div>
-    <p class="xfoot">We check in at 30 days and again at six months to see how your tool is being used.</p>
-  </div></div>
-</section>
+<section class="xone" id="experience" aria-label="The experience"><div class="wrap">
+  <span class="eyebrow">The experience</span>
+  <h2 class="ih">Eight weeks to learn AI by building something real.</h2>
+  <div class="xtl">
+    <div><b>Weeks 1&ndash;2</b><span>Find the problem worth solving</span></div>
+    <div><b>Weeks 3&ndash;5</b><span>Build your tool and test it</span></div>
+    <div><b>Weeks 6&ndash;7</b><span>Roll it out to your team</span></div>
+    <div><b>Week 8</b><span>Present it at demo night</span></div>
+  </div>
+  <div class="xwalk"><span class="xwk">You walk away with</span>
+    <ul><li>A working AI tool your team uses</li><li>The skills to build the next one yourself</li><li>The judgment to know where AI fits</li><li>A certificate with Volta</li></ul>
+  </div>
+</div></section>
 <section class="seatsec" id="seatsec"><div class="hpop" id="pop" role="tooltip" hidden></div><div class="wrap sgrid">
   <div class="sleft">
     <span class="eyebrow">Your seat &middot; Cohort one</span>
@@ -844,14 +842,13 @@
       <div class="srow tot"><span>In total</span><b>About 9.5 hours a week for 8 weeks</b></div>
       <details class="sdates"><summary>See all 16 dates</summary><ol><li><span>Week 1</span><b>Tue Feb 9</b><b>Wed Feb 10</b></li><li><span>Week 2</span><b>Tue Feb 16</b><b>Wed Feb 17</b></li><li><span>Week 3</span><b>Tue Feb 23</b><b>Wed Feb 24</b></li><li><span>Week 4</span><b>Tue Mar 2</b><b>Wed Mar 3</b></li><li><span>Week 5</span><b>Tue Mar 9</b><b>Wed Mar 10</b></li><li><span>Week 6</span><b>Tue Mar 16</b><b>Wed Mar 17</b></li><li><span>Week 7</span><b>Tue Mar 23</b><b>Wed Mar 24</b></li><li><span>Week 8</span><b>Tue Mar 30</b><b>Wed Mar 31 <em>Demo night</em></b></li></ol></details>
     </div>
-    <ul class="bpills" aria-label="What you get"><li data-pop="up" tabindex="0" class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span><span>Upskill in AI</span></li><li data-pop="do" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span>Learn by doing</span></li><li data-pop="room" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><span>Hands-on help</span></li><li data-pop="one" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span>Weekly 1:1</span></li><li data-pop="cert" tabindex="0" class="hot"><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span>Certificate</span></li><li data-pop="ten" tabindex="0" class=""><span class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="9" cy="15" r="2"/><circle cx="15" cy="15" r="2"/></svg></span><span>Cohort of 10</span></li></ul>
     <p class="heroproof" data-pop="proof" tabindex="0"><b>10 of 10</b> women in our last cohort at Volta shipped a working app. None had written code before.</p>
     <div class="hcta"><a class="hchip" href="#seat" data-pop="deal"><b>50% OFF</b>Volta sponsors half your seat</a></div>
     <p class="sclose">Applications close Friday, December 11. Offers by December 18.</p>
   </div>
     <div class="seat" id="seat">
       <div class="hd"><b>Your seat &middot; Builder Track</b><span>Feb 9 to Mar 31, 2027</span></div>
-      <p class="incl"><b>Tue and Wed, 5:30 to 8:00 pm</b> &middot; Feb 9 to Mar 31 &middot; 16 evenings at Volta &middot; weekly one-on-one &middot; certificate</p>
+      <p class="incl"><b>Tue and Wed, 5:30 to 8:00 pm</b> &middot; Feb 9 to Mar 31 &middot; 16 evenings at Volta &middot; weekly one-on-one &middot; certificate &middot; AI (Claude) subscription reimbursed</p>
 
       <div class="coupon" id="coupon">
         <div class="cstub"><b>50%</b><span>OFF</span><i class="ck" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
@@ -938,15 +935,13 @@
   </div>
   <div class="quotes reveal">
     <figure class="q big"><blockquote>"I was able to build an entire platform from scratch just over the four weeks."</blockquote><figcaption><img src="/p-primrose.png" alt=""><div><b>Primrose Watson</b><span>Lawyer, tax reform</span></div></figcaption></figure>
-    <figure class="q"><blockquote>"From ideas to real products in just a few weeks, and even more, the shift to thinking about real users and value."</blockquote><figcaption><img src="/p-shiran.png" alt=""><div><b>Shiran Hazon</b><span>Senior Product Designer</span></div></figcaption></figure>
-    <figure class="q"><blockquote>"Every week brought more clarity, deeper conversations, and real momentum. You could truly feel the shift from ideas to impact."</blockquote><figcaption><img src="/p-aquilya.png" alt=""><div><b>Aquilya Smith</b><span>Accounting and entrepreneurship</span></div></figcaption></figure>
     <figure class="q"><blockquote>"Brainstorming with a room full of brilliant women, debating ideas, and building impactful products."</blockquote><figcaption><img src="/p-peike.png" alt=""><div><b>Peike Cong</b><span>Volta AI Sprint participant</span></div></figcaption></figure>
   </div>
   <p class="qnote">From the Volta AI Sprint, 2026, in participants' own words on LinkedIn.</p>
   <div class="midcta reveal"><a class="btn" href="#seat">Apply free in 2 minutes</a><span>Applications close Friday, December 11.</span></div>
 </div></section>
 
-<section class="share" id="share"><div class="wrap shgrid">
+<section class="share" id="share" hidden><div class="wrap shgrid">
   <div class="shleft">
     <span class="eyebrow">Know someone?</span>
     <h2>Who&rsquo;s the woman on your team who always fixes things?</h2>
@@ -983,19 +978,6 @@
     <p class="lead">Volta is the program's home and partner. Sessions happen at Volta on Argyle Street, and Volta's Lab team joins the first two weeks to help shape each problem.</p>
   </div>
 </div></section>
-<section class="emp" id="employers"><div class="wrap">
-  <div class="emphead">
-    <div><span class="eyebrow">For employers</span>
-    <h2>Someone on your team wants to build for your organization.</h2></div>
-    <p class="lead">She&rsquo;s asking for her evenings for eight weeks and $1,100 plus HST for the seat. Volta sponsors the other half. Nothing is owed when she applies.</p>
-  </div>
-  <div class="ecards">
-    <div class="ecard"><span class="en">01</span><h3>A working tool</h3><p>On a problem your team already has. It belongs to your organization.</p></div>
-    <div class="ecard"><span class="en">02</span><h3>Your team using it</h3><p>Rolled out by week seven, with a before-and-after measure of what changed.</p></div>
-    <div class="ecard"><span class="en">03</span><h3>Someone who can do it again</h3><p>She can spot the next problem worth solving and build the tool for it.</p></div>
-  </div>
-  <div class="actions"><a class="btn ink" href="/Builder-Track-For-Employers.pdf" download>Download the one-page summary</a><span class="m">If she&rsquo;s accepted, you get one short email to confirm the cost. Questions: creativej.me@gmail.com</span></div>
-</div></section>
 <section id="faq" style="padding-top:40px"><div class="wrap faqgrid">
   <div class="side reveal">
     <span class="eyebrow">Questions</span>
@@ -1003,14 +985,12 @@
     <p>Anything else, ask on the call if you're shortlisted, or email creativej.me@gmail.com.</p>
   </div>
   <div class="reveal">
-    <details><summary>Is this for me?</summary><p>If you&rsquo;re in a mid-career or senior role, have a task at work that costs time and keeps coming back, and can give two evenings a week for eight weeks, yes. You don&rsquo;t need a technical background.</p></details>
-    <details><summary>Do I need to know how to code?</summary><p>No. You'll build with AI tools that work in plain language. What matters is knowing your work and being willing to try things.</p></details>
+    <details><summary>Is this for me?</summary><p>Builder Track is for women in mid-career and senior roles who have a task at work that costs time and keeps coming back, and who can give two evenings a week for eight weeks. You don&rsquo;t need to know how to code. You build with AI tools that work in plain language.</p></details>
     <details><summary>How does applying work?</summary><p>First, a two-minute application: who you are, your role and team, and who would cover the cost. If it looks like a fit, Jitakshi emails you a link to book a 20-minute call. Offers go out December 18.</p></details>
-    <details><summary>How much time is it, really?</summary><p>About nine hours a week: two sessions of 2.5 hours at Volta, and about four hours of building in between. The one-on-one is 30 minutes, usually inside a working day.</p></details>
-    <details><summary>Who pays, and when?</summary><p>A full seat is $2,200 plus HST. Volta sponsors half of every seat, so you pay $1,100 plus HST. We strongly recommend your organization covers it, and on the call we ask who approves it, so we can confirm with them. If you're paying yourself, that's fine too. Payment is due by January 31, once your seat is confirmed. If you withdraw before February 9, your seat goes to someone on the waitlist and you're refunded. Once the cohort has started, the fee stands.</p></details>
-    <details><summary>Can I use my company's data?</summary><p>Only if your organization allows it. If not, you build with sample or anonymized data and switch to real data afterwards, with approval.</p></details>
-    <details><summary>What if I miss a session?</summary><p>Each week builds on the last, so we ask you to attend every session. If something unavoidable comes up, tell Jitakshi ahead of time and catch up with the materials before the next session.</p></details>
-    <details><summary>Is it only for women?</summary><p>Yes. Cohort one is ten women in mid-career or senior roles, learning alongside people at a similar stage.</p></details>
+    <details><summary>How much time is it, really?</summary><p>About nine hours a week: two sessions of 2.5 hours at Volta, and about four hours of building in between. The one-on-one is 30 minutes, usually inside a working day. Each week builds on the last, so we ask you to attend every session.</p></details>
+    <details><summary>Who pays, and when?</summary><p>A full seat is $2,200 plus HST. Volta sponsors half of every seat, so you pay $1,100 plus HST, and your AI (Claude) subscription is reimbursed for the program. We strongly recommend your organization covers the seat, and on the call we ask who approves it, so we can confirm with them. If you&rsquo;re paying yourself, that&rsquo;s fine too. Payment is due by January 31, once your seat is confirmed. If you withdraw before February 9, you&rsquo;re refunded. Once the cohort has started, the fee stands.</p></details>
+    <details><summary>Can I use my company&rsquo;s data?</summary><p>Only if your organization allows it. If not, you build with sample or anonymized data and switch to real data afterwards, with approval.</p></details>
+    <details id="employers"><summary>I&rsquo;m an employer. What does my organization get?</summary><p>A working tool on a problem your team already has, which belongs to your organization. Your team is using it by week seven, with a before-and-after measure of what changed, and you have someone who can spot the next problem and build for it. <a href="/Builder-Track-For-Employers.pdf" download>Download the one-page summary</a>.</p></details>
   </div>
 </div></section>
 <section class="final"><div class="wrap">
@@ -1064,7 +1044,7 @@ s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
   if(a.commit.indexOf('ready')<0)miss.push('the attendance tick');if(a.commit.indexOf('accurate')<0)miss.push('the last tick');
   if(miss.length)return fail('err2','Please fill in: '+miss.join(', ')+'.');
   document.getElementById('err2').style.display='none';var b=document.getElementById('go2');b.disabled=true;b.textContent='Sending...';
-  try{await post(a);store(null);s2.hidden=true;done.hidden=false;c.scrollIntoView({behavior:'smooth',block:'start'});}
+  try{await post(a);store(null);s2.hidden=true;done.hidden=false;var shs=document.getElementById('share');if(shs){shs.hidden=false;if(window.ScrollTrigger)ScrollTrigger.refresh();}c.scrollIntoView({behavior:'smooth',block:'start'});}
   catch(x){fail('err2',x.message+'. Please try again, or email creativej.me@gmail.com.');b.disabled=false;b.textContent='Submit application';}});
 })();
 </script>
@@ -1082,7 +1062,7 @@ s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
   document.documentElement.classList.add('js-story');
   gsap.registerPlugin(ScrollTrigger);
   if(window.Lenis){var lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();if(window.btLeave)window.btLeave();lenis.scrollTo(id,{offset:id==='#seatsec'?-70:-80,force:true,duration:1.3});}});});}
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id==='#employers'){var ed=document.getElementById('employers');if(ed)ed.open=true;}if(id.length>1&&document.querySelector(id)){e.preventDefault();if(window.btLeave)window.btLeave();lenis.scrollTo(id,{offset:id==='#seatsec'?-70:-80,force:true,duration:1.3});}});});}
   var q=function(x){return document.querySelectorAll(x)},one=function(x){return document.querySelector(x)};
   var story=one('#story'),chs=q('#story .ch'),lis=q('#story .stl li'),fill=one('#story .stl-bar i'),svgEl=one('#jsvg'),world=one('#jworld'),clouds=one('#jclouds'),her=one('#her'),flip=one('#herflip'),bob=one('#bob'),hint=one('.jhint'),bubble=one('#bubble');
   var P={lf:one('.lf'),lfk:one('.lfk'),lb:one('.lb'),lbk:one('.lbk'),pony:one('#ponyt')};
@@ -1220,7 +1200,7 @@ s2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
   gsap.from('.q',{y:70,opacity:0,rotate:function(i){return i%2?2:-2},duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.quotes',start:'top 80%'}});
   if(one('.photo'))gsap.fromTo('.photo',{y:60},{y:-40,ease:'none',scrollTrigger:{trigger:'.people',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.from('.people .lead,.people .btn',{y:24,opacity:0,duration:.7,stagger:.12,scrollTrigger:{trigger:'.people',start:'top 70%'}});
-  gsap.utils.toArray('.xs').forEach(function(x){gsap.from(x.querySelectorAll('.xn,.xh,.xrow p,.xtl div,.xc,.xq,.xgrid div,.xfoot'),{y:36,opacity:0,duration:.8,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:x,start:'top 70%'}})});
+  gsap.from('.it',{y:40,opacity:0,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#why',start:'top 72%'}});gsap.from('.xtl div,.xwalk',{y:30,opacity:0,duration:.7,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#experience',start:'top 72%'}});
   gsap.from('.ecard',{y:60,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.ecards',start:'top 85%'}});
   gsap.from('.emphead .lead,.emp .actions',{y:20,opacity:0,duration:.7,stagger:.15,scrollTrigger:{trigger:'.emphead',start:'top 80%'}});
   gsap.from('.shleft > *',{y:24,opacity:0,duration:.6,stagger:.08,scrollTrigger:{trigger:'#share',start:'top 75%'}});
