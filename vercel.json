@@ -7,7 +7,7 @@
   "redirects": [
     {
       "source": "/for-employers",
-      "destination": "/#employers",
+      "destination": "/details#employers",
       "permanent": false
     },
     {
@@ -17,6 +17,11 @@
     },
     {
       "source": "/preview-:v",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/story",
       "destination": "/",
       "permanent": false
     }

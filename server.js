@@ -153,7 +153,7 @@ const server = http.createServer(async (req, res) => {
   // Pages
   const pages = { '/': 'index.html', '/apply': 'apply.html', '/thanks': 'thanks.html', '/admin': 'admin.html', '/volta': 'volta.html', '/prepare': 'prepare.html' };
   if (pages[p]) return serveFile(res, path.join(PUBLIC, pages[p]));
-  if (p === '/for-employers') { res.writeHead(302, { Location: '/#employers' }); return res.end(); }
+  if (p === '/for-employers') { res.writeHead(302, { Location: '/details#employers' }); return res.end(); }
   const safe = path.normalize(p).replace(/^(\.\.[\/\\])+/, '');
   const file = path.join(PUBLIC, safe);
   if (file.startsWith(PUBLIC) && fs.existsSync(file) && fs.statSync(file).isFile()) return serveFile(res, file);
