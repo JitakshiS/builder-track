@@ -32,7 +32,7 @@ async function start(){
   const r=await fetch(`/api/prepare?id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}`);
   if(!r.ok){ message('This link has expired or is incomplete.','Please use the link from your email, or reply to Jitakshi and she will send it again.'); return; }
   const s=await r.json();
-  if(s.done){ message(`Thanks, ${esc(s.firstName)}. Your answers are in.`,'If you\'re invited to a call, you\'ll get an email with a link to book it. Everyone hears back by December 18.'); return; }
+  if(s.done){ message(`Thanks, ${esc(s.firstName)}. Your answers are in.`,'If you\'re invited to a call, you\'ll get an email with a link to book it.'); return; }
   const org=s.payer==='My organization';
   card.innerHTML=`
     <span class="step">Step 2 &middot; About ten minutes</span>
@@ -58,7 +58,7 @@ async function start(){
     if(miss.length){err.style.display='block';err.textContent='Please fill in: '+miss.join(', ')+'.';return;}
     const b=document.getElementById('submit'); b.disabled=true; b.textContent='Sending...';
     const r=await fetch('/api/prepare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,t,answers:a})});
-    if(r.ok) message(`Thanks, ${esc(s.firstName)}. Your answers are in.`,'Jitakshi reads every one. If you\'re invited to a call, you\'ll get an email with a link to book it. Everyone hears back by December 18.');
+    if(r.ok) message(`Thanks, ${esc(s.firstName)}. Your answers are in.`,'Jitakshi reads every one. If you\'re invited to a call, you\'ll get an email with a link to book it.');
     else { err.style.display='block'; err.textContent='Something went wrong. Please try again, or email creativej.me@gmail.com.'; b.disabled=false; b.textContent='Send my answers'; }
   });
 }
