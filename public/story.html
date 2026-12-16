@@ -68,6 +68,36 @@
   .dot{fill:var(--acc)}
   .fade{opacity:0}
 
+  .meta span.hot{background:var(--wash);border-color:transparent;color:var(--accd)}
+  .glance{background:var(--card)}
+  .gin,.ain{max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,5vw,48px)}
+  .gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .gc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:6px}
+  .gk{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .gc b{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+  .gc>span:last-child{font-size:15px;line-height:1.5;color:var(--body)}
+  .gc.hl{background:var(--acc);border-color:var(--acc);color:#fff}
+  .gc.hl .gk{color:rgba(255,255,255,.75)}.gc.hl>span:last-child{color:rgba(255,255,255,.92)}
+  .vis.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pstat{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:16px;padding:12px 16px;display:flex;align-items:baseline;gap:10px;box-shadow:0 14px 30px -16px rgba(26,24,20,.45)}
+  .pstat b{font-size:26px;color:var(--acc);letter-spacing:-.02em}.pstat span{font-size:14px;font-weight:600;color:var(--body)}
+  .ptag{position:absolute;right:16px;top:16px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
+  .perk{margin-top:22px;display:flex;gap:14px;align-items:flex-start;background:var(--wash);border-radius:18px;padding:16px 18px;max-width:440px}
+  .perk .pk{flex:none;width:40px;height:40px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center}
+  .perk .pk svg{width:20px;height:20px}
+  .perk b{display:block;font-size:16.5px;color:var(--ink)}.perk div span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--body)}
+  .h2{margin:0;font-weight:700;font-size:clamp(30px,3.2vw,44px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+  .asub{margin:14px 0 28px;font-size:17px;line-height:1.6;color:var(--body);max-width:60ch}
+  .ag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .ac{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff}
+  .an{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}
+  .ac b{display:block;margin-top:6px;font-size:19px;letter-spacing:-.01em}
+  .ac p{margin:8px 0 14px;font-size:14.5px;line-height:1.5;color:var(--body)}
+  .ac ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:6px}
+  .ac li{font-size:14px;font-weight:600;color:var(--ink)}
+  .ac.hl{background:var(--ink);border-color:var(--ink);color:#fff}.ac.hl p{color:rgba(255,255,255,.75)}.ac.hl li{color:#fff}.ac.hl ul{border-color:rgba(255,255,255,.18)}.ac.hl .an{color:#f08a63}
+  @media (max-width:1000px){.gg{grid-template-columns:repeat(2,minmax(0,1fr))}.ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.gg,.ag{grid-template-columns:1fr}}
   .apply{background:var(--card)}
   .apply .row{align-items:start}
   .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 30px 60px -36px rgba(26,24,20,.35)}
@@ -125,9 +155,9 @@
 <section class="row hero" data-s="0">
   <div class="tx">
     <div class="ey rv">Builder Track with Volta</div>
-    <h1 class="h">Build a real AI tool <em>for your team</em>.</h1>
-    <p class="p rv">Eight weeks at Volta for women in mid-career and senior roles. Bring a task that takes up your team&rsquo;s time, and leave with a working tool that handles it.</p>
-    <div class="meta rv"><span>February 9 to March 31</span><span>Volta, Halifax</span><span>10 seats</span></div>
+    <h1 class="h">Build a real AI tool <em>for you and your work</em>.</h1>
+    <p class="p rv">Eight weeks at Volta for women in mid-career and senior roles. Bring a task that takes up your time, and leave with a working tool that handles it.</p>
+    <div class="meta rv"><span>February 9 to March 31</span><span>Volta, Halifax</span><span>10 seats</span><span class="hot">Claude subscription reimbursed</span></div>
     <div class="ctas rv"><a class="btn" href="#apply">Apply in 2 minutes</a><a class="ghost" href="#how">See how it works &darr;</a></div>
   </div>
   <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
@@ -139,6 +169,21 @@
     <circle class="dot d" cx="200" cy="104" r="6.5" opacity="0"/>
     <text class="cap fade" x="200" y="240" text-anchor="middle">The work that takes up your week</text>
   </svg></div>
+</section>
+
+
+<section class="glance" id="glance">
+  <div class="gin">
+    <div class="ey">At a glance</div>
+    <div class="gg">
+      <div class="gc"><span class="gk">Who it&rsquo;s for</span><b>Women in mid-career and senior roles</b><span>Including founders and business owners. No coding background needed.</span></div>
+      <div class="gc"><span class="gk">When</span><b>February 9 to March 31, 2027</b><span>Tuesdays and Wednesdays, 5:30 to 8:00 pm. Sixteen evenings over eight weeks.</span></div>
+      <div class="gc"><span class="gk">Where</span><b>Volta, 1800 Argyle Street</b><span>In person in Halifax, with ten women in the room.</span></div>
+      <div class="gc"><span class="gk">Time</span><b>About 9.5 hours a week</b><span>Two evening sessions, about four hours of building, and a 30-minute one-on-one.</span></div>
+      <div class="gc"><span class="gk">Your seat</span><b>$1,100 + HST</b><span>A full seat is $2,200, and Volta sponsors half. You only pay if you&rsquo;re offered a seat.</span></div>
+      <div class="gc hl"><span class="gk">Included</span><b>Claude subscription reimbursed</b><span>Plus a weekly one-on-one with Jitakshi, demo night, and a certificate from Volta.</span></div>
+    </div>
+  </div>
 </section>
 
 <!-- 01 -->
@@ -173,7 +218,7 @@
 <!-- 03 -->
 <section class="row flip" data-s="3">
   <div class="tx"><div class="ey rv"><b>03</b> What you build</div>
-    <h2 class="h">A real tool, <em>with real data</em>, for your team.</h2>
+    <h2 class="h">A real tool, <em>with real data</em>, for your work.</h2>
     <p class="p rv">You work on a real problem from your job, using data your organization approves, and by week seven your team is using what you built.</p></div>
   <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
     <path class="ln draw" d="M-20 270 H40 V240 H120 V210 H200 V180 H280 V150 H420"/>
@@ -209,11 +254,7 @@
     <h2 class="h">Ten women. <em>Ten working apps.</em></h2>
     <p class="p rv">Last spring at Volta, ten women with no coding background each built a working app in four weeks.</p>
     <div class="quote rv"><p>&ldquo;Brainstorming with a room full of brilliant women, debating ideas, and building impactful&nbsp;products.&rdquo;</p><span>Peike Cong, Volta AI Sprint</span></div></div>
-  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
-    <path class="ln draw" d=""/><g class="checks"></g>
-    <circle class="dot d" cx="20" cy="203" r="7" opacity="0"/>
-    <text class="cap fade" x="200" y="244" text-anchor="middle">Volta AI Sprint, spring 2026</text>
-  </svg></div>
+  <div class="vis photo"><img src="/sprint-cohort.jpg" alt="The ten women of the Volta AI Sprint in front of the Volta sign" loading="lazy"><div class="pstat"><b>10/10</b><span>shipped a working app</span></div><span class="ptag">Volta AI Sprint, spring 2026</span></div>
 </section>
 
 <!-- 06 -->
@@ -233,7 +274,8 @@
 <section class="row flip" data-s="7">
   <div class="tx"><div class="ey rv"><b>07</b> Your seat</div>
     <h2 class="h">Volta sponsors <em>half your seat</em>.</h2>
-    <p class="p rv">A seat is <s>$2,200</s>, so you pay <strong>$1,100 + HST</strong>. Your Claude subscription is reimbursed, and you only pay if you&rsquo;re offered a seat.</p></div>
+    <p class="p rv">A seat is <s>$2,200</s>, so you pay <strong>$1,100 + HST</strong>. Your Claude subscription is reimbursed, and you only pay if you&rsquo;re offered a seat.</p>
+    <div class="perk rv"><span class="pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><b>Your Claude subscription is reimbursed</b><span>You build with Claude throughout the program, and Volta covers the subscription.</span></div></div></div>
   <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
     <rect class="half" x="92" y="94" width="106" height="84" rx="10" fill="#d9582e" opacity="0"/>
     <path class="ln draw" d="M-20 210 H90 V146 a12 12 0 0 0 0 -24 V104 a10 10 0 0 1 10 -10 H300 a10 10 0 0 1 10 10 V122 a12 12 0 0 0 0 24 V210 H420"/>
@@ -262,6 +304,21 @@
     <text class="capb fade" x="200" y="204" text-anchor="middle" letter-spacing="2">DEMO NIGHT &#183; MARCH 31</text>
     <circle class="dot d" cx="-20" cy="170" r="8"/>
   </svg></div>
+</section>
+
+
+<section class="agenda" id="agenda">
+  <div class="ain">
+    <div class="ey">Your eight weeks</div>
+    <h2 class="h2">Every date, so you can plan around it.</h2>
+    <p class="asub">Tuesdays are for learning and Wednesdays are a build clinic, both 5:30 to 8:00 pm at Volta. Your 30-minute one-on-one is booked each week at a time that suits you.</p>
+    <div class="ag">
+      <div class="ac"><span class="an">Weeks 1 and 2</span><b>Find the problem</b><p>Choose one task worth solving and agree the plan with your manager.</p><ul><li>Tue Feb 9 &#183; Wed Feb 10</li><li>Tue Feb 16 &#183; Wed Feb 17</li></ul></div>
+      <div class="ac"><span class="an">Weeks 3 to 5</span><b>Build the tool</b><p>Build it with Claude and test it with the people who will use it.</p><ul><li>Tue Feb 23 &#183; Wed Feb 24</li><li>Tue Mar 2 &#183; Wed Mar 3</li><li>Tue Mar 9 &#183; Wed Mar 10</li></ul></div>
+      <div class="ac"><span class="an">Weeks 6 and 7</span><b>Roll it out</b><p>Your team uses it on real work, and you measure the difference it makes.</p><ul><li>Tue Mar 16 &#183; Wed Mar 17</li><li>Tue Mar 23 &#183; Wed Mar 24</li></ul></div>
+      <div class="ac hl"><span class="an">Week 8</span><b>Demo night</b><p>Final presentations, then you show your tool to your team and employer.</p><ul><li>Tue Mar 30</li><li>Wed Mar 31 &#183; Demo night</li></ul></div>
+    </div>
+  </div>
 </section>
 
 <!-- apply -->
@@ -333,13 +390,10 @@ function mk(tag,a,p){var e=document.createElementNS(NS,tag);for(var k in a)e.set
 addEventListener('scroll',function(){$('#top').classList.toggle('sc',scrollY>8);},{passive:true});
 
 // generated shapes
-var S1=$('[data-s="1"]'),S5=$('[data-s="5"]'),S8=$('[data-s="8"]');
+var S1=$('[data-s="1"]'),S8=$('[data-s="8"]');
 var loops='';for(var k=0;k<10;k++){var x=56+k*32;loops+=' H'+x+' A12 12 0 1 1 '+(x+.01)+' 210';}
 $('.draw',S1).setAttribute('d','M-20 210'+loops+' H420');
 for(var h=0;h<10;h++)mk('circle',{cx:56+h*32,cy:198,r:5.5,fill:INK,opacity:0,'class':'hd'},$('.heads',S1));
-var peaks='';for(var k2=0;k2<10;k2++){var px=48+k2*34;peaks+=' L'+px+' 164 L'+(px+17)+' 210';}
-$('.draw',S5).setAttribute('d','M-20 210 H31'+peaks+' H420');
-for(var c=0;c<10;c++){var cx=48+c*34+17;var g=mk('g',{opacity:0,'class':'ck'},$('.checks',S5));mk('circle',{cx:cx,cy:146,r:7,fill:c===9?ACC:'#e9e2d6'},g);mk('path',{d:'M'+(cx-3.2)+' 146 l2.4 2.4 4.4-4.8',fill:'none',stroke:c===9?'#fff':INK,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'},g);}
 for(var a=0;a<7;a++){var x8=128+a*24;var g8=mk('g',{opacity:0,'class':'cr'},$('.crowd',S8));mk('circle',{cx:x8,cy:240,r:5,fill:INK,opacity:.7},g8);mk('path',{d:'M'+(x8-8)+' 262 q8 -20 16 0',fill:'none',stroke:INK,'stroke-width':1.5,opacity:.55},g8);}
 
 // headline words get a mask with room for descenders
