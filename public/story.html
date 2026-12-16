@@ -98,6 +98,16 @@
   .ac.hl{background:var(--ink);border-color:var(--ink);color:#fff}.ac.hl p{color:rgba(255,255,255,.75)}.ac.hl li{color:#fff}.ac.hl ul{border-color:rgba(255,255,255,.18)}.ac.hl .an{color:#f08a63}
   @media (max-width:1000px){.gg{grid-template-columns:repeat(2,minmax(0,1fr))}.ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:560px){.gg,.ag{grid-template-columns:1fr}}
+  .tqin{max-width:1240px;margin:0 auto;padding:clamp(24px,3vw,40px) clamp(20px,5vw,48px) clamp(56px,7vw,96px)}
+  .qg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .qc{margin:0;background:var(--card);border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+  .qc blockquote{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+  .qc figcaption{display:flex;align-items:center;gap:12px}
+  .qc img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+  .qc b{display:block;font-size:14.5px}.qc span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .qn{margin:16px 0 0;font-size:13px;color:var(--muted)}
+  @media (max-width:1100px){.qg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.qg{grid-template-columns:1fr}}
   .apply{background:var(--card)}
   .apply .row{align-items:start}
   .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 30px 60px -36px rgba(26,24,20,.35)}
@@ -208,8 +218,8 @@
     <path class="ln draw" d="M-20 210 H172 V112 H228 V210 H420"/>
     <g class="door"><rect x="172" y="112" width="56" height="98" fill="#f7f4ef" stroke="#1a1814" stroke-width="2.4"/><circle cx="219" cy="164" r="2.6" fill="#1a1814"/></g>
     <text class="capb fade" x="200" y="100" text-anchor="middle" letter-spacing="2">VOLTA</text>
-    <g class="chip fade"><rect x="54" y="128" width="90" height="24" rx="12" fill="#fff" stroke="rgba(26,24,20,.2)"/><text class="capb" x="99" y="143.5" text-anchor="middle">Tuesday &#183; learn</text></g>
-    <g class="chip fade"><rect x="256" y="128" width="94" height="24" rx="12" fill="#d9582e"/><text class="capb" x="303" y="143.5" text-anchor="middle" style="fill:#fff">Wednesday &#183; build</text></g>
+    <g class="chip fade"><rect x="44" y="127" width="112" height="26" rx="13" fill="#fff" stroke="rgba(26,24,20,.2)"/><text class="capb" x="100" y="143.3" text-anchor="middle">Tuesday &#183; learn</text></g>
+    <g class="chip fade"><rect x="244" y="127" width="112" height="26" rx="13" fill="#d9582e"/><text class="capb" x="300" y="143.3" text-anchor="middle" style="fill:#fff">Wednesday &#183; build</text></g>
     <circle class="dot d" cx="330" cy="203" r="7" opacity="0"/>
     <text class="cap fade" x="200" y="240" text-anchor="middle">5:30 to 8:00 pm, February 9 to March 31</text>
   </svg></div>
@@ -222,19 +232,19 @@
     <p class="p rv">You work on a real problem from your job, using data your organization approves, and by week seven your team is using what you built.</p></div>
   <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
     <path class="ln draw" d="M-20 270 H40 V240 H120 V210 H200 V180 H280 V150 H420"/>
-    <g class="st fade"><text class="cap" x="80" y="253" text-anchor="middle">Weeks 1&#8211;2</text><text class="capb" x="80" y="265" text-anchor="middle">Find the problem</text></g>
-    <g class="st fade"><text class="cap" x="160" y="223" text-anchor="middle">Weeks 3&#8211;5</text><text class="capb" x="160" y="235" text-anchor="middle">Build the tool</text></g>
-    <g class="st fade"><text class="cap" x="240" y="193" text-anchor="middle">Weeks 6&#8211;7</text><text class="capb" x="240" y="205" text-anchor="middle">Your team uses it</text></g>
-    <g class="st fade"><text class="cap" x="330" y="163" text-anchor="middle">Week 8</text><text class="capb" x="330" y="175" text-anchor="middle">Demo night</text></g>
+    <g class="st fade"><text class="cap" x="80" y="257" text-anchor="middle">Weeks 1&#8211;2</text><text class="capb" x="80" y="269" text-anchor="middle">Find it</text></g>
+    <g class="st fade"><text class="cap" x="160" y="227" text-anchor="middle">Weeks 3&#8211;5</text><text class="capb" x="160" y="239" text-anchor="middle">Build it</text></g>
+    <g class="st fade"><text class="cap" x="240" y="197" text-anchor="middle">Weeks 6&#8211;7</text><text class="capb" x="240" y="209" text-anchor="middle">Roll it out</text></g>
+    <g class="st fade"><text class="cap" x="330" y="167" text-anchor="middle">Week 8</text><text class="capb" x="330" y="179" text-anchor="middle">Demo night</text></g>
     <circle class="dot d" cx="20" cy="263" r="7" opacity="0"/>
   </svg></div>
 </section>
 
 <!-- 04 -->
 <section class="row" data-s="4">
-  <div class="tx"><div class="ey rv"><b>04</b> Support</div>
-    <h2 class="h">Help beside you <em>the whole way</em>.</h2>
-    <p class="p rv">Hands-on help in every session and a 30-minute one-on-one with Jitakshi each week. You build with Claude, and you don&rsquo;t need to know how to code.</p></div>
+  <div class="tx"><div class="ey rv"><b>04</b> How you learn</div>
+    <h2 class="h">Hands-on AI learning and <em>one-on-one guidance</em>.</h2>
+    <p class="p rv">You learn by building, with hands-on help in every session and a 30&#8209;minute one-on-one with Jitakshi each week. You build with Claude, and you don&rsquo;t need to know how to code.</p></div>
   <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
     <path class="ln draw" d="M-20 210 H176 L184 178 H120 V80 H280 V178 H216 L224 210 H420"/>
     <rect class="bar" x="136" y="98" width="70" height="14" rx="7" fill="rgba(26,24,20,.14)"/>
@@ -252,9 +262,23 @@
 <section class="row flip" data-s="5">
   <div class="tx"><div class="ey rv"><b>05</b> It&rsquo;s worked before</div>
     <h2 class="h">Ten women. <em>Ten working apps.</em></h2>
-    <p class="p rv">Last spring at Volta, ten women with no coding background each built a working app in four weeks.</p>
-    <div class="quote rv"><p>&ldquo;Brainstorming with a room full of brilliant women, debating ideas, and building impactful&nbsp;products.&rdquo;</p><span>Peike Cong, Volta AI Sprint</span></div></div>
+    <p class="p rv">Last spring at Volta, ten women with no coding background each built a working app in four weeks.</p></div>
   <div class="vis photo"><img src="/sprint-cohort.jpg" alt="The ten women of the Volta AI Sprint in front of the Volta sign" loading="lazy"><div class="pstat"><b>10/10</b><span>shipped a working app</span></div><span class="ptag">Volta AI Sprint, spring 2026</span></div>
+</section>
+
+
+<section class="tq" data-s="t">
+  <div class="tqin">
+    <div class="ey rv">From the last cohort</div>
+    <h2 class="h2 rv">In their own words.</h2>
+    <div class="qg">
+      <figure class="qc rv"><blockquote>&ldquo;I was able to build an entire platform from scratch just over the four&nbsp;weeks.&rdquo;</blockquote><figcaption><img src="/p-primrose.png" alt=""><div><b>Primrose Watson</b><span>Lawyer, tax reform</span></div></figcaption></figure>
+      <figure class="qc rv"><blockquote>&ldquo;From ideas to real products in just a few weeks, and even more, the shift to thinking about real users and&nbsp;value.&rdquo;</blockquote><figcaption><img src="/p-shiran.png" alt=""><div><b>Shiran Hazon</b><span>Senior Product Designer</span></div></figcaption></figure>
+      <figure class="qc rv"><blockquote>&ldquo;Every week brought more clarity, deeper conversations, and real momentum. You could truly feel the shift from ideas to&nbsp;impact.&rdquo;</blockquote><figcaption><img src="/p-aquilya.png" alt=""><div><b>Aquilya Smith</b><span>Accounting and entrepreneurship</span></div></figcaption></figure>
+      <figure class="qc rv"><blockquote>&ldquo;Brainstorming with a room full of brilliant women, debating ideas, and building impactful&nbsp;products.&rdquo;</blockquote><figcaption><img src="/p-peike.png" alt=""><div><b>Peike Cong</b><span>Volta AI Sprint participant</span></div></figcaption></figure>
+    </div>
+    <p class="qn rv">From the Volta AI Sprint, spring 2026, in participants&rsquo; own words on LinkedIn.</p>
+  </div>
 </section>
 
 <!-- 06 -->
@@ -419,7 +443,7 @@ var PLAY={
 };
 function play(s){var i=+s.dataset.s;s.classList.add('in');var p=$('.draw',s);if(!p||!PLAY[i])return;var tl=gsap.timeline();tl.to(p,{strokeDashoffset:0,duration:1.8,ease:'power2.inOut'},.2);PLAY[i](s,tl);}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play(e.target);io.unobserve(e.target);}});},{threshold:.35});
-$$('section.row').forEach(function(s){io.observe(s);});
+$$('section.row,section.tq').forEach(function(s){io.observe(s);});
 
 // ---------- application (same API as the main page) ----------
 var f1=$('#f1'),f2=$('#f2'),done=$('#done'),seat='sponsored';
