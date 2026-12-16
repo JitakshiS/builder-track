@@ -11,302 +11,308 @@
 <link rel="preconnect" href="https://rsms.me/">
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <style>
-  :root{--cream:#f6f1e7;--c2:rgba(246,241,231,.78);--c3:rgba(246,241,231,.5);--line:rgba(246,241,231,.16);--acc:#e0673d;--accd:#c9532b}
+  :root{--ink:#1a1814;--body:#4a4640;--muted:#8a8278;--line:rgba(26,24,20,.1);--acc:#d9582e;--accd:#b9461f;--card:#f7f4ef;--wash:#fbe9e1}
   *{box-sizing:border-box}
-  html{background:#14151d;scroll-behavior:smooth}
-  body{margin:0;background:#14151d;color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01";transition:background-color 1.6s ease}
+  html{scroll-behavior:smooth;background:#fff}
+  body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
   a{color:inherit}
 
-  .top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,48px)}
+  .top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,48px);background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+  .top.sc{border-bottom-color:var(--line)}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.01em}
   .brand i{width:22px;height:22px;border-radius:7px;background:var(--acc);position:relative}
   .brand i::after{content:"";position:absolute;left:6px;right:6px;bottom:6px;height:2px;background:#fff;border-radius:2px}
-  .brand span{color:var(--c3);font-weight:500}
+  .brand span{color:var(--muted);font-weight:500}
   .tr{display:flex;align-items:center;gap:6px}
-  .tl{font-size:14px;font-weight:600;color:var(--c2);text-decoration:none;padding:9px 12px}
-  .tl:hover{color:var(--cream)}
-  .tb{font-size:14px;font-weight:700;text-decoration:none;background:var(--cream);color:#1a1814;border-radius:999px;padding:10px 18px;transition:background .25s,color .25s}
-  .tb:hover{background:var(--acc);color:#fff}
+  .tl{font-size:14px;font-weight:600;color:var(--body);text-decoration:none;padding:9px 12px}
+  .tl:hover{color:var(--ink)}
+  .tb{font-size:14px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;transition:background .25s}
+  .tb:hover{background:var(--acc)}
 
-  /* story */
-  .story{position:relative;height:100vh;height:100svh;overflow:hidden;touch-action:pan-x}
-  .stage{position:absolute;top:0;bottom:0;left:42%;right:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%);mask-image:linear-gradient(to right,transparent 0,#000 16%)}
-  .stage svg{width:100%;height:100%;display:block}
-  .ln{fill:none;stroke:var(--cream);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-  .tn{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .cap{fill:var(--c2);font:600 9px Inter,sans-serif;letter-spacing:.02em}
-  .capb{fill:var(--cream);font:700 9.5px Inter,sans-serif}
-  .pr{opacity:0}
-  .txs{position:absolute;left:clamp(24px,6vw,96px);width:min(38vw,560px);top:0;bottom:0}
-  .t{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);visibility:hidden;pointer-events:none}
-  .t.on{visibility:visible;pointer-events:auto}
-  .ey{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
-  .ey b{font-weight:800;color:var(--c3)}
-  .h{margin:0;font-weight:650;font-size:clamp(36px,4vw,60px);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(40px,6vw,88px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,5vw,48px)}
+  .row.flip .vis{order:-1}
+  .hero{padding-top:clamp(48px,7vw,96px)}
+  .ey{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+  .ey b{font-weight:800;color:var(--muted)}
+  .h{margin:0;font-weight:700;font-size:clamp(34px,3.8vw,54px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+  .hero .h{font-size:clamp(40px,5vw,72px);line-height:1.04}
   .h em{font-style:normal;color:var(--acc)}
-  .h .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .2em;margin:0 -.02em -.2em}
-  .h .w{display:inline-block;will-change:transform}
-  .p{margin:20px 0 0;font-size:clamp(17px,1.35vw,19.5px);line-height:1.55;color:var(--c2);max-width:36ch;text-wrap:pretty}
-  .p s{color:var(--c3)}.p strong{color:var(--cream);font-weight:700}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-  .meta span{font-size:13.5px;font-weight:600;border:1px solid rgba(246,241,231,.2);border-radius:999px;padding:7px 13px;background:rgba(246,241,231,.04)}
+  .h .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .03em .22em;margin:0 -.03em -.22em}
+  .h .w{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+  .in .h .w{transform:none}
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+  .in .rv{opacity:1;transform:none}
+  .p{margin:18px 0 0;font-size:clamp(17px,1.35vw,19px);line-height:1.6;color:var(--body);max-width:36ch;text-wrap:pretty}
+  .p s{color:var(--muted)}.p strong{color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .meta span{font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:#fff}
   .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 28px;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 18px 40px -16px rgba(224,103,61,.85);transition:background .25s,transform .25s}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 28px;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 16px 34px -16px rgba(217,88,46,.75);transition:background .25s,transform .25s}
   .btn:hover{background:var(--accd);transform:translateY(-2px)}
   .btn[disabled]{opacity:.6;pointer-events:none}
-  .ghost{font-size:15px;font-weight:600;color:var(--c2);text-decoration:none}
-  .ghost:hover{color:var(--cream)}
-  .quote{margin:24px 0 0;padding:16px 18px;border-left:2px solid var(--acc);background:rgba(246,241,231,.05);border-radius:0 14px 14px 0;max-width:40ch}
+  .ghost{font-size:15px;font-weight:600;color:var(--body);text-decoration:none}
+  .ghost:hover{color:var(--ink)}
+  .quote{margin:22px 0 0;padding:16px 18px;border-left:2px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;max-width:40ch}
   .quote p{margin:0;font-size:15.5px;line-height:1.5}
-  .quote span{display:block;margin-top:6px;font-size:13px;color:var(--c3)}
-  .list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
-  .list li{display:flex;gap:12px;align-items:baseline;font-size:17px;line-height:1.4}
+  .quote span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+  .list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+  .list li{display:flex;gap:12px;align-items:baseline;font-size:17px;line-height:1.45;color:var(--body)}
   .list li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc);transform:translateY(-2px)}
 
-  .nav{position:absolute;left:clamp(24px,6vw,96px);right:clamp(24px,4vw,48px);bottom:clamp(22px,4vh,36px);display:flex;align-items:center;gap:16px;z-index:6}
-  .dots{display:flex;gap:8px;align-items:center;flex:1}
-  .dots button{appearance:none;border:0;padding:6px 0;background:none;cursor:pointer}
-  .dots i{display:block;width:6px;height:6px;border-radius:3px;background:rgba(246,241,231,.3);transition:width .5s cubic-bezier(.16,1,.3,1),background .4s}
-  .dots button.on i{width:26px;background:var(--cream)}
-  .dots button.seen i{background:rgba(246,241,231,.6)}
-  .arr{appearance:none;width:50px;height:50px;border-radius:50%;border:1px solid rgba(246,241,231,.28);background:rgba(246,241,231,.04);color:var(--cream);display:grid;place-items:center;cursor:pointer;transition:all .25s;flex:none}
-  .arr:hover{background:var(--cream);color:#1a1814}
-  .arr.nx{width:58px;height:58px;background:var(--cream);color:#1a1814;border-color:var(--cream)}
-  .arr.nx:hover{background:var(--acc);border-color:var(--acc);color:#fff}
-  .arr.nx.pulse{animation:pl 2.4s ease-in-out infinite}
-  @keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(246,241,231,.4)}50%{box-shadow:0 0 0 14px rgba(246,241,231,0)}}
-  .arr[disabled]{opacity:.25;pointer-events:none}
-  .arr svg{width:20px;height:20px}
-  .hint{font-size:13px;font-weight:600;color:var(--c3);transition:opacity .5s;white-space:nowrap}
-  .grain{position:fixed;inset:-50%;pointer-events:none;opacity:.06;z-index:15;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1.2s steps(4) infinite}
-  @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
-  .vig{position:fixed;inset:0;pointer-events:none;z-index:14;background:radial-gradient(120% 90% at 60% 45%,transparent 50%,rgba(0,0,0,.42) 100%)}
+  .vis{position:relative;background:var(--card);border-radius:28px;aspect-ratio:4/3;overflow:hidden}
+  .vis svg{position:absolute;inset:0;width:100%;height:100%}
+  .ln{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .tn{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .cap{fill:#6b655c;font:600 9px Inter,sans-serif;letter-spacing:.02em}
+  .capb{fill:var(--ink);font:700 9.5px Inter,sans-serif}
+  .dot{fill:var(--acc)}
+  .fade{opacity:0}
 
-  /* apply */
-  .apply{position:relative;z-index:2;padding:110px clamp(24px,6vw,96px) 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;max-width:1280px}
-  .apply .h{font-size:clamp(34px,3.6vw,54px)}
-  .card{background:rgba(20,18,16,.5);border:1px solid rgba(246,241,231,.14);border-radius:24px;padding:28px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
-  .steps{display:flex;gap:6px;margin-bottom:16px}.steps span{flex:1;height:3px;border-radius:3px;background:rgba(246,241,231,.15)}.steps span.on{background:var(--acc)}
-  .ft{margin:0 0 16px;font-size:17px;font-weight:700}.ft small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--c3)}
+  .apply{background:var(--card)}
+  .apply .row{align-items:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 30px 60px -36px rgba(26,24,20,.35)}
+  .steps{display:flex;gap:6px;margin-bottom:16px}.steps span{flex:1;height:3px;border-radius:3px;background:#ece6dc}.steps span.on{background:var(--acc)}
+  .ft{margin:0 0 16px;font-size:17px;font-weight:700}.ft small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--muted)}
   .fd{margin-bottom:12px}
-  .fd label{display:block;font-size:13px;font-weight:600;color:var(--c2);margin-bottom:6px}
-  .fd label em{font-style:normal;color:var(--c3);font-weight:500}
-  .fd input,.fd select{width:100%;font:500 16px Inter,sans-serif;color:var(--cream);background:rgba(246,241,231,.06);border:1px solid rgba(246,241,231,.18);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none}
-  .fd select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f6f1e7' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-  .fd select option{color:#1a1814}
-  .fd input:focus,.fd select:focus{border-color:var(--acc);background:rgba(246,241,231,.09)}
+  .fd label{display:block;font-size:13px;font-weight:600;color:var(--body);margin-bottom:6px}
+  .fd label em{font-style:normal;color:var(--muted);font-weight:500}
+  .fd input,.fd select{width:100%;font:500 16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid rgba(26,24,20,.18);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+  .fd select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a1814' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  .fd input:focus,.fd select:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(217,88,46,.12)}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--c2);margin:10px 0;cursor:pointer}
+  .ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--body);margin:10px 0;cursor:pointer}
   .ck input{margin-top:2px;width:18px;height:18px;accent-color:var(--acc);flex:none}
-  .err{display:none;font-size:14px;color:#ffb39a;margin:8px 0}
+  .err{display:none;font-size:14px;color:#b3261e;margin:8px 0}
   .card .btn{width:100%;margin-top:6px}
-  .after{margin:10px 0 0;text-align:center;font-size:13px;color:var(--c3)}
-  .done h3{margin:0;font-size:24px;letter-spacing:-.02em}.done p{color:var(--c2);line-height:1.55}
+  .after{margin:10px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+  .done h3{margin:0;font-size:24px;letter-spacing:-.02em}.done p{color:var(--body);line-height:1.55}
   form[hidden],.done[hidden]{display:none}
   .sum{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
-  .sum li{display:flex;gap:12px;font-size:16px;line-height:1.45;color:var(--c2)}
-  .sum b{color:var(--cream);font-weight:650;min-width:7.5em}
-  .faq{position:relative;z-index:2;padding:30px clamp(24px,6vw,96px) 50px;max-width:820px}
-  .faq h2{font-size:26px;letter-spacing:-.02em;margin:0 0 12px}
+  .sum li{display:flex;gap:12px;font-size:16px;line-height:1.45;color:var(--body)}
+  .sum b{color:var(--ink);font-weight:650;min-width:7.5em}
+  .faq{max-width:820px;margin:0 auto;padding:72px clamp(20px,5vw,48px) 40px}
+  .faq h2{font-size:28px;letter-spacing:-.02em;margin:0 0 12px}
   details{border-top:1px solid var(--line);padding:16px 0}
   details:last-of-type{border-bottom:1px solid var(--line)}
   summary{cursor:pointer;list-style:none;font-weight:650;font-size:16.5px;display:flex;justify-content:space-between;gap:16px}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";color:var(--acc);font-weight:700}
   details[open] summary::after{content:"\2212"}
-  details p{margin:10px 0 0;color:var(--c2);line-height:1.55;font-size:15.5px}
-  footer{position:relative;z-index:2;padding:24px clamp(24px,6vw,96px) 50px;color:var(--c3);font-size:14px;display:flex;flex-wrap:wrap;gap:18px}
-  footer a{color:var(--c2)}
+  details p{margin:10px 0 0;color:var(--body);line-height:1.6;font-size:15.5px}
+  footer{max-width:1240px;margin:0 auto;padding:24px clamp(20px,5vw,48px) 50px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:18px}
+  footer a{color:var(--body)}
 
   @media (max-width:899px){
-    .stage{left:0;right:0;top:56px;bottom:auto;height:42svh;height:42vh;-webkit-mask-image:none;mask-image:none}
-    .txs{left:22px;right:22px;width:auto;top:calc(56px + 42svh);bottom:96px}
-    .t{top:4px;transform:none}
-    .h{font-size:clamp(28px,7.8vw,38px)}
-    .p{font-size:15.5px;margin-top:12px;line-height:1.5}
-    .ey{margin-bottom:10px;font-size:11.5px}
-    .meta{margin-top:14px;gap:6px}.meta span{font-size:12px;padding:5px 10px}
-    .ctas{margin-top:16px}.btn{padding:14px 24px;font-size:15px}
-    .list{margin-top:12px;gap:6px}.list li{font-size:15px}
-    .quote{margin-top:12px;padding:10px 12px}.quote p{font-size:14px}
-    .nav{left:22px;right:22px;bottom:22px}
-    .hint{display:none}
+    .row{grid-template-columns:1fr;gap:28px;padding:48px 20px}
+    .row.flip .vis{order:0}
+    .hero{padding-top:28px}
+    .h{font-size:clamp(28px,7.6vw,38px)}
+    .hero .h{font-size:clamp(34px,9.4vw,46px)}
+    .p{font-size:16.5px}
     .brand span,.tl{display:none}
-    .apply{grid-template-columns:1fr;gap:28px;padding:90px 20px 40px}
+    .vis{border-radius:22px}
   }
-  @media (max-height:720px) and (max-width:899px){.stage{height:36svh}.txs{top:calc(56px + 36svh)}.p{font-size:14.5px}}
-  @media (prefers-reduced-motion:reduce){.grain{animation:none}}
+  @media (prefers-reduced-motion:reduce){.h .w,.rv{transition:none}}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top" id="top">
   <a class="brand" href="/story"><i></i>Builder Track <span>with Volta</span></a>
   <div class="tr"><a class="tl" href="/#why">Full details</a><a class="tb" href="#apply">Apply</a></div>
 </header>
 
-<section class="story" id="story">
-  <div class="stage" aria-hidden="true">
-  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
-    <defs>
-      <radialGradient id="glow"><stop offset="0" stop-color="#e0673d" stop-opacity=".36"/><stop offset="1" stop-color="#e0673d" stop-opacity="0"/></radialGradient>
-      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
-      <clipPath id="sky"><rect x="-2000" y="-2000" width="5000" height="2210"/></clipPath>
-    </defs>
-    <g id="stars" opacity=".6"></g>
-    <circle id="glo" cx="200" cy="104" r="110" fill="url(#glow)"/>
+<!-- hero -->
+<section class="row hero" data-s="0">
+  <div class="tx">
+    <div class="ey rv">Builder Track with Volta</div>
+    <h1 class="h">Build a real AI tool <em>for your team</em>.</h1>
+    <p class="p rv">Eight weeks at Volta for women in mid-career and senior roles. Bring a task that takes up your team&rsquo;s time, and leave with a working tool that handles it.</p>
+    <div class="meta rv"><span>February 9 to March 31</span><span>Volta, Halifax</span><span>10 seats</span></div>
+    <div class="ctas rv"><a class="btn" href="#apply">Apply in 2 minutes</a><a class="ghost" href="#how">See how it works &darr;</a></div>
+  </div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <circle class="glow" cx="200" cy="150" r="90" fill="url(#g)"/>
+    <defs><radialGradient id="g"><stop offset="0" stop-color="#d9582e" stop-opacity=".16"/><stop offset="1" stop-color="#d9582e" stop-opacity="0"/></radialGradient></defs>
+    <g class="fade"><g class="tn" opacity=".5"><path d="M200 98v7M200 195v7M140 150h7M253 150h7M158 108l5 5M237 187l5 5M158 192l5-5M237 113l5-5"/></g></g>
+    <path class="ln draw" d="M-20 210 H200 A60 60 0 1 1 200.01 210 H420"/>
+    <g class="fade"><path class="ln hand" d="M200 150 L200 104"/><path class="ln hand2" d="M200 150 L226 150"/><circle cx="200" cy="150" r="3.2" fill="#1a1814"/></g>
+    <circle class="dot d" cx="200" cy="104" r="6.5" opacity="0"/>
+    <text class="cap fade" x="200" y="240" text-anchor="middle">The work that takes up your week</text>
+  </svg></div>
+</section>
 
-    <g class="pr" id="p0">
-      <g class="tn" opacity=".55"><path d="M200 98v7M200 195v7M140 150h7M253 150h7M158 108l5 5M237 187l5 5M158 192l5-5M237 113l5-5"/></g>
-      <path id="hand0" class="ln" d="M200 150 L200 104"/><path id="hand0b" class="ln" d="M200 150 L226 150"/>
-      <circle cx="200" cy="150" r="3.4" fill="#f6f1e7"/>
-      <text class="cap" x="200" y="236" text-anchor="middle">The work that takes up your week</text>
-    </g>
-    <g class="pr" id="p1"><g id="heads1"></g><text class="cap" x="200" y="236" text-anchor="middle">Ten seats, one of them yours</text></g>
-    <g class="pr" id="p2">
-      <rect id="inside2" x="172" y="112" width="56" height="98" fill="#6a3826" opacity="0"/>
-      <g id="door2"><rect x="172" y="112" width="56" height="98" fill="#211b19" stroke="#f6f1e7" stroke-width="2.6"/><circle cx="219" cy="164" r="2.6" fill="#f6f1e7"/></g>
-      <text class="capb" x="200" y="100" text-anchor="middle" letter-spacing="2">VOLTA</text>
-      <g class="chip2"><rect x="58" y="128" width="86" height="24" rx="12" fill="rgba(246,241,231,.08)" stroke="rgba(246,241,231,.3)"/><text class="capb" x="101" y="143.5" text-anchor="middle">Tuesday &#183; learn</text></g>
-      <g class="chip2"><rect x="256" y="128" width="90" height="24" rx="12" fill="#e0673d"/><text class="capb" x="301" y="143.5" text-anchor="middle">Wednesday &#183; build</text></g>
-      <text class="cap" x="200" y="236" text-anchor="middle">5:30 to 8:00 pm, February 9 to March 31</text>
-    </g>
-    <g class="pr" id="p3">
-      <g class="st3"><text class="cap" x="80" y="253" text-anchor="middle">Weeks 1&#8211;2</text><text class="capb" x="80" y="265" text-anchor="middle">Find the problem</text></g>
-      <g class="st3"><text class="cap" x="160" y="223" text-anchor="middle">Weeks 3&#8211;5</text><text class="capb" x="160" y="235" text-anchor="middle">Build the tool</text></g>
-      <g class="st3"><text class="cap" x="240" y="193" text-anchor="middle">Weeks 6&#8211;7</text><text class="capb" x="240" y="205" text-anchor="middle">Your team uses it</text></g>
-      <g class="st3"><text class="cap" x="330" y="163" text-anchor="middle">Week 8</text><text class="capb" x="330" y="175" text-anchor="middle">Demo night</text></g>
-    </g>
-    <g class="pr" id="p4">
-      <rect class="b4" x="136" y="98" width="70" height="14" rx="7" fill="rgba(246,241,231,.22)"/>
-      <rect class="b4" x="190" y="120" width="76" height="14" rx="7" fill="#e0673d"/>
-      <rect class="b4" x="136" y="142" width="96" height="14" rx="7" fill="rgba(246,241,231,.22)"/>
-      <text class="cap l4" x="200" y="66" text-anchor="middle">Planning the brief</text>
-      <text class="cap l4" x="200" y="66" text-anchor="middle" opacity="0">Building with Claude</text>
-      <text class="cap l4" x="200" y="66" text-anchor="middle" opacity="0">Your weekly one-on-one</text>
-      <text class="cap" x="200" y="246" text-anchor="middle">No coding needed</text>
-    </g>
-    <g class="pr" id="p5"><g id="checks5"></g><text class="cap" x="200" y="240" text-anchor="middle">Volta AI Sprint, spring 2026</text></g>
-    <g class="pr" id="p6">
-      <text class="capb" x="200" y="96" text-anchor="middle" font-size="11" letter-spacing="1.5">CERTIFICATE</text>
-      <path class="tn" opacity=".5" d="M140 116h120M152 132h96"/>
-      <text class="cap" x="200" y="156" text-anchor="middle">Builder Track with Volta</text>
-      <g id="rib6" opacity="0"><path d="M266 184 l-6 20 8 -5 5 8 3 -20Z M278 184 l6 20 -8 -5 -5 8 -3 -20Z" fill="#e0673d"/></g>
-    </g>
-    <g class="pr" id="p7">
-      <path class="tn" stroke-dasharray="3 5" d="M200 96 V176"/>
-      <rect id="half7" x="92" y="94" width="106" height="84" rx="10" fill="#e0673d" opacity="0"/>
-      <text x="145" y="138" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="800" font-size="24">50%</text>
-      <text x="145" y="156" text-anchor="middle" class="capb">sponsored by Volta</text>
-      <text x="255" y="134" text-anchor="middle" fill="#f6f1e7" font-family="Inter,sans-serif" font-weight="700" font-size="18">$1,100</text>
+<!-- 01 -->
+<section class="row flip" id="how" data-s="1">
+  <div class="tx"><div class="ey rv"><b>01</b> Who it&rsquo;s for</div>
+    <h2 class="h">Ten women, <em>at your level</em>.</h2>
+    <p class="p rv">A small group of women in mid-career and senior roles, so you learn alongside people who understand your work and your pace.</p></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <path class="ln draw" d=""/><g class="heads"></g>
+    <circle class="dot d" cx="-20" cy="198" r="7"/>
+    <text class="cap fade" x="200" y="240" text-anchor="middle">Ten seats, one of them yours</text>
+  </svg></div>
+</section>
+
+<!-- 02 -->
+<section class="row" data-s="2">
+  <div class="tx"><div class="ey rv"><b>02</b> Your time</div>
+    <h2 class="h">Dedicated time and space <em>to focus and build</em>.</h2>
+    <p class="p rv">Two evenings a week at Volta, Tuesdays and Wednesdays from 5:30 to 8:00 pm, away from your inbox and your to-do list.</p></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <rect class="inside" x="172" y="112" width="56" height="98" fill="#f6d8ca" opacity="0"/>
+    <path class="ln draw" d="M-20 210 H172 V112 H228 V210 H420"/>
+    <g class="door"><rect x="172" y="112" width="56" height="98" fill="#f7f4ef" stroke="#1a1814" stroke-width="2.4"/><circle cx="219" cy="164" r="2.6" fill="#1a1814"/></g>
+    <text class="capb fade" x="200" y="100" text-anchor="middle" letter-spacing="2">VOLTA</text>
+    <g class="chip fade"><rect x="54" y="128" width="90" height="24" rx="12" fill="#fff" stroke="rgba(26,24,20,.2)"/><text class="capb" x="99" y="143.5" text-anchor="middle">Tuesday &#183; learn</text></g>
+    <g class="chip fade"><rect x="256" y="128" width="94" height="24" rx="12" fill="#d9582e"/><text class="capb" x="303" y="143.5" text-anchor="middle" style="fill:#fff">Wednesday &#183; build</text></g>
+    <circle class="dot d" cx="330" cy="203" r="7" opacity="0"/>
+    <text class="cap fade" x="200" y="240" text-anchor="middle">5:30 to 8:00 pm, February 9 to March 31</text>
+  </svg></div>
+</section>
+
+<!-- 03 -->
+<section class="row flip" data-s="3">
+  <div class="tx"><div class="ey rv"><b>03</b> What you build</div>
+    <h2 class="h">A real tool, <em>with real data</em>, for your team.</h2>
+    <p class="p rv">You work on a real problem from your job, using data your organization approves, and by week seven your team is using what you built.</p></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <path class="ln draw" d="M-20 270 H40 V240 H120 V210 H200 V180 H280 V150 H420"/>
+    <g class="st fade"><text class="cap" x="80" y="253" text-anchor="middle">Weeks 1&#8211;2</text><text class="capb" x="80" y="265" text-anchor="middle">Find the problem</text></g>
+    <g class="st fade"><text class="cap" x="160" y="223" text-anchor="middle">Weeks 3&#8211;5</text><text class="capb" x="160" y="235" text-anchor="middle">Build the tool</text></g>
+    <g class="st fade"><text class="cap" x="240" y="193" text-anchor="middle">Weeks 6&#8211;7</text><text class="capb" x="240" y="205" text-anchor="middle">Your team uses it</text></g>
+    <g class="st fade"><text class="cap" x="330" y="163" text-anchor="middle">Week 8</text><text class="capb" x="330" y="175" text-anchor="middle">Demo night</text></g>
+    <circle class="dot d" cx="20" cy="263" r="7" opacity="0"/>
+  </svg></div>
+</section>
+
+<!-- 04 -->
+<section class="row" data-s="4">
+  <div class="tx"><div class="ey rv"><b>04</b> Support</div>
+    <h2 class="h">Help beside you <em>the whole way</em>.</h2>
+    <p class="p rv">Hands-on help in every session and a 30-minute one-on-one with Jitakshi each week. You build with Claude, and you don&rsquo;t need to know how to code.</p></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <path class="ln draw" d="M-20 210 H176 L184 178 H120 V80 H280 V178 H216 L224 210 H420"/>
+    <rect class="bar" x="136" y="98" width="70" height="14" rx="7" fill="rgba(26,24,20,.14)"/>
+    <rect class="bar" x="190" y="120" width="76" height="14" rx="7" fill="#d9582e"/>
+    <rect class="bar" x="136" y="142" width="96" height="14" rx="7" fill="rgba(26,24,20,.14)"/>
+    <text class="cap lab" x="200" y="66" text-anchor="middle" opacity="0">Planning the brief</text>
+    <text class="cap lab" x="200" y="66" text-anchor="middle" opacity="0">Building with Claude</text>
+    <text class="cap lab" x="200" y="66" text-anchor="middle" opacity="0">Your weekly one-on-one</text>
+    <circle class="dot d" cx="252" cy="127" r="5" opacity="0"/>
+    <text class="cap fade" x="200" y="246" text-anchor="middle">No coding needed</text>
+  </svg></div>
+</section>
+
+<!-- 05 -->
+<section class="row flip" data-s="5">
+  <div class="tx"><div class="ey rv"><b>05</b> It&rsquo;s worked before</div>
+    <h2 class="h">Ten women. <em>Ten working apps.</em></h2>
+    <p class="p rv">Last spring at Volta, ten women with no coding background each built a working app in four weeks.</p>
+    <div class="quote rv"><p>&ldquo;Brainstorming with a room full of brilliant women, debating ideas, and building impactful&nbsp;products.&rdquo;</p><span>Peike Cong, Volta AI Sprint</span></div></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <path class="ln draw" d=""/><g class="checks"></g>
+    <circle class="dot d" cx="20" cy="203" r="7" opacity="0"/>
+    <text class="cap fade" x="200" y="244" text-anchor="middle">Volta AI Sprint, spring 2026</text>
+  </svg></div>
+</section>
+
+<!-- 06 -->
+<section class="row" data-s="6">
+  <div class="tx"><div class="ey rv"><b>06</b> What you leave with</div>
+    <h2 class="h">Skills you <em>keep using</em>.</h2>
+    <ul class="list"><li class="rv">A working AI tool your team uses</li><li class="rv">The skills to build the next one on your own</li><li class="rv">A clear sense of where AI fits in your work</li><li class="rv">A certificate from Volta</li></ul></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <path class="ln draw" d="M-20 210 H130 V76 H270 V210 H420"/>
+    <g class="fade"><text class="capb" x="200" y="100" text-anchor="middle" font-size="11" letter-spacing="1.5">CERTIFICATE</text><path class="tn" opacity=".4" d="M150 118h100M160 134h80"/><text class="cap" x="200" y="160" text-anchor="middle">Builder Track with Volta</text></g>
+    <g class="rib" opacity="0"><path d="M246 184 l-6 20 8 -5 5 8 3 -20Z M258 184 l6 20 -8 -5 -5 8 -3 -20Z" fill="#d9582e"/></g>
+    <circle class="dot d" cx="252" cy="-30" r="11"/>
+  </svg></div>
+</section>
+
+<!-- 07 -->
+<section class="row flip" data-s="7">
+  <div class="tx"><div class="ey rv"><b>07</b> Your seat</div>
+    <h2 class="h">Volta sponsors <em>half your seat</em>.</h2>
+    <p class="p rv">A seat is <s>$2,200</s>, so you pay <strong>$1,100 + HST</strong>. Your Claude subscription is reimbursed, and you only pay if you&rsquo;re offered a seat.</p></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <rect class="half" x="92" y="94" width="106" height="84" rx="10" fill="#d9582e" opacity="0"/>
+    <path class="ln draw" d="M-20 210 H90 V146 a12 12 0 0 0 0 -24 V104 a10 10 0 0 1 10 -10 H300 a10 10 0 0 1 10 10 V122 a12 12 0 0 0 0 24 V210 H420"/>
+    <g class="fade"><path class="tn" stroke-dasharray="3 5" d="M200 96 V176"/>
+      <text class="pct" x="145" y="138" text-anchor="middle" fill="#1a1814" font-family="Inter,sans-serif" font-weight="800" font-size="24">50%</text>
+      <text class="pct2" x="145" y="156" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="9.5" fill="#1a1814">sponsored by Volta</text>
+      <text x="255" y="134" text-anchor="middle" fill="#1a1814" font-family="Inter,sans-serif" font-weight="700" font-size="18">$1,100</text>
       <text x="255" y="151" text-anchor="middle" class="cap">your part, + HST</text>
-      <text class="cap" x="200" y="236" text-anchor="middle">Claude subscription reimbursed</text>
-    </g>
-    <g class="pr" id="p8">
-      <path id="beam8" d="M190 -40 L210 -40 L262 178 L138 178 Z" fill="url(#beam)" opacity="0"/>
-      <g id="crowd8"></g>
-      <g id="clap8" class="tn" opacity="0"><path d="M150 120l-9-6M146 138h-11M250 120l9-6M254 138h11"/></g>
-      <text class="capb" x="200" y="204" text-anchor="middle" letter-spacing="2">DEMO NIGHT &#183; MARCH 31</text>
-    </g>
-    <g class="pr" id="p9"><g class="tn" opacity=".5" id="rays9"><path d="M200 70v-14M140 92l-10-10M260 92l10-10M110 150h-14M290 150h14"/></g></g>
-
-    <path id="line" class="ln" d=""/>
-    <g clip-path="url(#sky)"><circle id="dot" cx="200" cy="104" r="6.5" fill="#e0673d"/></g>
-  </svg>
-  </div>
-
-  <div class="txs">
-    <div class="t" data-bg="#14151d">
-      <div class="ey">Builder Track with Volta</div>
-      <h1 class="h">Build a real AI tool <em>for your team</em>.</h1>
-      <p class="p">Eight weeks at Volta for women in mid-career and senior roles. Bring a task that takes up your team&rsquo;s time, and leave with a working tool that handles it.</p>
-      <div class="meta"><span>Feb 9 to Mar 31</span><span>Volta, Halifax</span><span>10 seats</span></div>
-      <div class="ctas"><a class="btn" href="#apply">Apply in 2 minutes</a></div>
-    </div>
-    <div class="t" data-bg="#1a1826"><div class="ey"><b>01</b> Who it&rsquo;s for</div>
-      <h2 class="h">Ten women, <em>at your level</em>.</h2>
-      <p class="p">A small group of women in mid-career and senior roles, so you learn alongside people who understand your work and your pace.</p></div>
-    <div class="t" data-bg="#211b19"><div class="ey"><b>02</b> Your time</div>
-      <h2 class="h">Dedicated time and space <em>to focus and build</em>.</h2>
-      <p class="p">Two evenings a week at Volta, Tuesdays and Wednesdays from 5:30 to 8:00 pm, away from your inbox and your to-do list.</p></div>
-    <div class="t" data-bg="#15201c"><div class="ey"><b>03</b> What you build</div>
-      <h2 class="h">A real tool, <em>with real data</em>, for your team.</h2>
-      <p class="p">You work on a real problem from your job, using data your organization approves, and by week seven your team is using what you built.</p></div>
-    <div class="t" data-bg="#161b24"><div class="ey"><b>04</b> Support</div>
-      <h2 class="h">Help beside you <em>the whole way</em>.</h2>
-      <p class="p">Hands-on help in every session and a 30-minute one-on-one with Jitakshi each week. You build with Claude, and you don&rsquo;t need to know how to code.</p></div>
-    <div class="t" data-bg="#1c1a24"><div class="ey"><b>05</b> It&rsquo;s worked before</div>
-      <h2 class="h">Ten women. <em>Ten working apps.</em></h2>
-      <p class="p">Last spring at Volta, ten women with no coding background each built a working app in four weeks.</p>
-      <div class="quote"><p>&ldquo;Brainstorming with a room full of brilliant women, debating ideas, and building impactful&nbsp;products.&rdquo;</p><span>Peike Cong, Volta AI Sprint</span></div></div>
-    <div class="t" data-bg="#1d1915"><div class="ey"><b>06</b> What you leave with</div>
-      <h2 class="h">Skills you <em>keep using</em>.</h2>
-      <ul class="list"><li>A working AI tool your team uses</li><li>The skills to build the next one on your own</li><li>A clear sense of where AI fits in your work</li><li>A certificate from Volta</li></ul></div>
-    <div class="t" data-bg="#2a1c18"><div class="ey"><b>07</b> Your seat</div>
-      <h2 class="h">Volta sponsors <em>half your seat</em>.</h2>
-      <p class="p">A seat is <s>$2,200</s>, so you pay <strong>$1,100 + HST</strong>. Your Claude subscription is reimbursed, and you only pay if you&rsquo;re offered a seat.</p></div>
-    <div class="t" data-bg="#0f0e12"><div class="ey"><b>08</b> March 31</div>
-      <h2 class="h">Then you show your team <em>what you built</em>.</h2>
-      <p class="p">On demo night you present your tool at Volta, with your team and your employer in the room.</p></div>
-    <div class="t" data-bg="#33201a"><div class="ey"><b>09</b> Your turn</div>
-      <h2 class="h">Ten seats. <em>Applications are open.</em></h2>
-      <p class="p">It takes two minutes to apply. If it looks like a fit, Jitakshi will invite you to a 20-minute call.</p>
-      <div class="ctas"><a class="btn" href="#apply">Apply now</a></div></div>
-  </div>
-
-  <div class="nav">
-    <button class="arr" id="prev" type="button" aria-label="Previous" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-    <div class="dots" id="dots"></div>
-    <span class="hint" id="hint">Scroll or press &rarr;</span>
-    <button class="arr nx pulse" id="next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  </div>
+      <text class="cap" x="200" y="240" text-anchor="middle">Claude subscription reimbursed</text></g>
+    <circle class="dot d" cx="310" cy="134" r="7" opacity="0"/>
+  </svg></div>
 </section>
 
-<section class="apply" id="apply">
-  <div>
-    <div class="ey">Apply</div>
-    <h2 class="h">Ten seats, <em>chosen by application</em>.</h2>
-    <p class="p">It takes two minutes. If it looks like a fit, you&rsquo;ll get a link to book a 20-minute call with Jitakshi.</p>
-    <ul class="sum">
-      <li><b>When</b>Tuesdays and Wednesdays, 5:30 to 8:00 pm, February 9 to March 31</li>
-      <li><b>Where</b>Volta, Argyle Street, Halifax</li>
-      <li><b>Your seat</b>$1,100 + HST, with Volta sponsoring the other half</li>
-      <li><b>Included</b>A weekly one-on-one, your Claude subscription reimbursed, and a certificate</li>
-    </ul>
-  </div>
-  <div class="card">
-    <form id="f1" novalidate>
-      <div class="steps"><span class="on"></span><span></span></div>
-      <p class="ft">Apply in 2 minutes<small>Step 1 of 2</small></p>
-      <div class="fd"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name"></div>
-      <div class="fd"><label for="email">Work email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email"></div>
-      <div class="fd"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization"></div>
-      <p class="err" id="e1" role="alert"></p>
-      <button class="btn" type="submit" id="b1">Get started</button>
-      <p class="after">Free to apply. Nothing to pay today.</p>
-    </form>
-    <form id="f2" novalidate hidden>
-      <div class="steps"><span class="on"></span><span class="on"></span></div>
-      <p class="ft"><span id="hi">Thanks!</span> A few quick questions<small>Step 2 of 2</small></p>
-      <div class="fd"><label for="role">Your role or title</label><input id="role" name="role" autocomplete="organization-title"></div>
-      <div class="two">
-        <div class="fd"><label for="years">Years in your field</label><select id="years" name="years"><option value="">Choose</option><option>Under 5 years</option><option>5 to 10 years</option><option>10 to 20 years</option><option>Over 20 years</option></select></div>
-        <div class="fd"><label for="teamSize">People you work with</label><select id="teamSize" name="teamSize"><option value="">Choose</option><option>Just me</option><option>2 to 5</option><option>6 to 15</option><option>More than 15</option></select></div>
+<!-- 08 -->
+<section class="row" data-s="8">
+  <div class="tx"><div class="ey rv"><b>08</b> March 31</div>
+    <h2 class="h">Then you show your team <em>what you built</em>.</h2>
+    <p class="p rv">On demo night you present your tool at Volta, with your team and your employer in the room.</p>
+    <div class="ctas rv"><a class="btn" href="#apply">Apply in 2 minutes</a></div></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9582e" stop-opacity="0"/><stop offset="1" stop-color="#d9582e" stop-opacity=".18"/></linearGradient></defs>
+    <path class="beam" d="M190 -20 L210 -20 L262 178 L138 178 Z" fill="url(#bm)" opacity="0"/>
+    <path class="ln draw" d="M-20 220 H100 V178 H300 V220 H420"/>
+    <g class="crowd"></g>
+    <g class="clap tn" opacity="0"><path d="M150 120l-9-6M146 138h-11M250 120l9-6M254 138h11"/></g>
+    <text class="capb fade" x="200" y="204" text-anchor="middle" letter-spacing="2">DEMO NIGHT &#183; MARCH 31</text>
+    <circle class="dot d" cx="-20" cy="170" r="8"/>
+  </svg></div>
+</section>
+
+<!-- apply -->
+<div class="apply" id="apply">
+  <section class="row" data-s="9">
+    <div class="tx">
+      <div class="ey rv">Apply</div>
+      <h2 class="h">Ten seats, <em>chosen by application</em>.</h2>
+      <p class="p rv">It takes two minutes. If it looks like a fit, you&rsquo;ll get a link to book a 20-minute call with Jitakshi.</p>
+      <ul class="sum rv">
+        <li><b>When</b>Tuesdays and Wednesdays, 5:30 to 8:00 pm, February 9 to March 31</li>
+        <li><b>Where</b>Volta, Argyle Street, Halifax</li>
+        <li><b>Your seat</b>$1,100 + HST, with Volta sponsoring the other half</li>
+        <li><b>Included</b>A weekly one-on-one, your Claude subscription reimbursed, and a certificate</li>
+      </ul>
+    </div>
+    <div class="card rv">
+      <form id="f1" novalidate>
+        <div class="steps"><span class="on"></span><span></span></div>
+        <p class="ft">Apply in 2 minutes<small>Step 1 of 2</small></p>
+        <div class="fd"><label for="fullName">Full name</label><input id="fullName" name="fullName" autocomplete="name"></div>
+        <div class="fd"><label for="email">Work email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email"></div>
+        <div class="fd"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization"></div>
+        <p class="err" id="e1" role="alert"></p>
+        <button class="btn" type="submit" id="b1">Get started</button>
+        <p class="after">Free to apply. Nothing to pay today.</p>
+      </form>
+      <form id="f2" novalidate hidden>
+        <div class="steps"><span class="on"></span><span class="on"></span></div>
+        <p class="ft"><span id="hi">Thanks!</span> A few quick questions<small>Step 2 of 2</small></p>
+        <div class="fd"><label for="role">Your role or title</label><input id="role" name="role" autocomplete="organization-title"></div>
+        <div class="two">
+          <div class="fd"><label for="years">Years in your field</label><select id="years" name="years"><option value="">Choose</option><option>Under 5 years</option><option>5 to 10 years</option><option>10 to 20 years</option><option>Over 20 years</option></select></div>
+          <div class="fd"><label for="teamSize">People you work with</label><select id="teamSize" name="teamSize"><option value="">Choose</option><option>Just me</option><option>2 to 5</option><option>6 to 15</option><option>More than 15</option></select></div>
+        </div>
+        <div class="fd"><label for="payer">Who would cover the cost?</label><select id="payer" name="payer"><option value="">Choose</option><option value="My organization">My organization</option><option value="Myself">Myself</option><option value="Not sure yet">Not sure yet</option></select></div>
+        <div class="fd"><label for="focus">What part of your work would you most like to improve? <em>optional</em></label><input id="focus" name="focus" maxlength="200" placeholder="For example: the monthly board report"></div>
+        <label class="ck"><input type="checkbox" name="commit" value="ready">I can attend every session (Tuesdays and Wednesdays, 5:30 to 8:00 pm, February 9 to March 31), build for about four hours a week, and present my tool on demo night.</label>
+        <label class="ck"><input type="checkbox" name="commit" value="accurate">The information here is accurate, and you can contact me about my application.</label>
+        <p class="err" id="e2" role="alert"></p>
+        <button class="btn" type="submit" id="b2">Submit application</button>
+        <p class="after">Nothing to pay today. You pay only if you&rsquo;re offered a seat.</p>
+      </form>
+      <div class="done" id="done" hidden>
+        <h3>Thank you. Your application is in.</h3>
+        <p>A confirmation is on its way to your inbox. Jitakshi reads every application, and if it looks like a fit, you&rsquo;ll get a link to book a 20-minute call with her.</p>
+        <a class="ghost" href="/#share">Know another woman who&rsquo;d love this? Invite her &rarr;</a>
       </div>
-      <div class="fd"><label for="payer">Who would cover the cost?</label><select id="payer" name="payer"><option value="">Choose</option><option value="My organization">My organization</option><option value="Myself">Myself</option><option value="Not sure yet">Not sure yet</option></select></div>
-      <div class="fd"><label for="focus">What part of your work would you most like to improve? <em>optional</em></label><input id="focus" name="focus" maxlength="200" placeholder="For example: the monthly board report"></div>
-      <label class="ck"><input type="checkbox" name="commit" value="ready">I can attend every session (Tuesdays and Wednesdays, 5:30 to 8:00 pm, February 9 to March 31), build for about four hours a week, and present my tool on demo night.</label>
-      <label class="ck"><input type="checkbox" name="commit" value="accurate">The information here is accurate, and you can contact me about my application.</label>
-      <p class="err" id="e2" role="alert"></p>
-      <button class="btn" type="submit" id="b2">Submit application</button>
-      <p class="after">Nothing to pay today. You pay only if you&rsquo;re offered a seat.</p>
-    </form>
-    <div class="done" id="done" hidden>
-      <h3>Thank you. Your application is in.</h3>
-      <p>A confirmation is on its way to your inbox. Jitakshi reads every application, and if it looks like a fit, you&rsquo;ll get a link to book a 20-minute call with her.</p>
-      <a class="ghost" href="/#share">Know another woman who&rsquo;d love this? Invite her &rarr;</a>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <section class="faq">
   <h2>Questions</h2>
@@ -316,129 +322,50 @@
   <details><summary>I&rsquo;m an employer. What do we get?</summary><p>A working tool on a problem your team already has, which belongs to your organization, rolled out by week seven with a before-and-after measure. <a href="/Builder-Track-For-Employers.pdf" download>Download the one-page summary</a>.</p></details>
 </section>
 <footer><span>Builder Track with Volta &#183; Halifax</span><a href="/#why">Full program details</a><a href="mailto:creativej.me@gmail.com">creativej.me@gmail.com</a></footer>
-<div class="vig"></div><div class="grain"></div>
 
 <script>try{var q=new URLSearchParams(location.search),v=q.get('src')||q.get('utm_source');if(v&&!localStorage.getItem('bt-src'))localStorage.setItem('bt-src',v.slice(0,40));}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/MorphSVGPlugin.min.js"></script>
 <script>
 (function(){
-gsap.registerPlugin(MorphSVGPlugin);
-var NS='http://www.w3.org/2000/svg',CREAM='#f6f1e7',ACC='#e0673d';
-var $=function(s){return document.querySelector(s);},$$=function(s){return [].slice.call(document.querySelectorAll(s));};
+var NS='http://www.w3.org/2000/svg',INK='#1a1814',ACC='#d9582e';
+var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
 function mk(tag,a,p){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+addEventListener('scroll',function(){$('#top').classList.toggle('sc',scrollY>8);},{passive:true});
 
+// generated shapes
+var S1=$('[data-s="1"]'),S5=$('[data-s="5"]'),S8=$('[data-s="8"]');
 var loops='';for(var k=0;k<10;k++){var x=56+k*32;loops+=' H'+x+' A12 12 0 1 1 '+(x+.01)+' 210';}
+$('.draw',S1).setAttribute('d','M-20 210'+loops+' H420');
+for(var h=0;h<10;h++)mk('circle',{cx:56+h*32,cy:198,r:5.5,fill:INK,opacity:0,'class':'hd'},$('.heads',S1));
 var peaks='';for(var k2=0;k2<10;k2++){var px=48+k2*34;peaks+=' L'+px+' 164 L'+(px+17)+' 210';}
-var SH=[
-  'M-500 210 H200 A60 60 0 1 1 200.01 210 H900',
-  'M-500 210'+loops+' H900',
-  'M-500 210 H172 V112 H228 V210 H900',
-  'M-500 270 H40 V240 H120 V210 H200 V180 H280 V150 H900',
-  'M-500 210 H176 L184 178 H120 V80 H280 V178 H216 L224 210 H900',
-  'M-500 210 H31'+peaks+' H900',
-  'M-500 210 H130 V76 H270 V210 H900',
-  'M-500 210 H90 V146 a12 12 0 0 0 0 -24 V104 a10 10 0 0 1 10 -10 H300 a10 10 0 0 1 10 10 V122 a12 12 0 0 0 0 24 V210 H900',
-  'M-500 220 H100 V178 H300 V220 H900',
-  'M-500 210 H900'
-];
-var N=SH.length;
+$('.draw',S5).setAttribute('d','M-20 210 H31'+peaks+' H420');
+for(var c=0;c<10;c++){var cx=48+c*34+17;var g=mk('g',{opacity:0,'class':'ck'},$('.checks',S5));mk('circle',{cx:cx,cy:146,r:7,fill:c===9?ACC:'#e9e2d6'},g);mk('path',{d:'M'+(cx-3.2)+' 146 l2.4 2.4 4.4-4.8',fill:'none',stroke:c===9?'#fff':INK,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'},g);}
+for(var a=0;a<7;a++){var x8=128+a*24;var g8=mk('g',{opacity:0,'class':'cr'},$('.crowd',S8));mk('circle',{cx:x8,cy:240,r:5,fill:INK,opacity:.7},g8);mk('path',{d:'M'+(x8-8)+' 262 q8 -20 16 0',fill:'none',stroke:INK,'stroke-width':1.5,opacity:.55},g8);}
 
-var st=$('#stars');for(var s=0;s<110;s++){mk('circle',{cx:(Math.random()*1000-300).toFixed(0),cy:(Math.random()*190-20).toFixed(0),r:(Math.random()*1+.25).toFixed(2),fill:CREAM,opacity:(Math.random()*.6+.15).toFixed(2),'class':'sr'},st);}
-gsap.utils.toArray('.sr').slice(0,30).forEach(function(c){gsap.to(c,{opacity:.1,duration:1.5+Math.random()*2,repeat:-1,yoyo:true,ease:'sine.inOut',delay:Math.random()*2});});
-var hg=$('#heads1');for(var h=0;h<10;h++){mk('circle',{cx:56+h*32,cy:198,r:5.5,fill:CREAM,opacity:0,'class':'hd'},hg);}
-var cg=$('#checks5');for(var c=0;c<10;c++){var cx=48+c*34+17;var g=mk('g',{opacity:0,'class':'ck5'},cg);mk('circle',{cx:cx,cy:146,r:7,fill:c===9?ACC:'rgba(246,241,231,.16)'},g);mk('path',{d:'M'+(cx-3.2)+' 146 l2.4 2.4 4.4-4.8',fill:'none',stroke:c===9?'#fff':CREAM,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'},g);}
-var cr=$('#crowd8');for(var a=0;a<7;a++){var x8=128+a*24;var g8=mk('g',{opacity:0,'class':'cr8'},cr);mk('circle',{cx:x8,cy:236,r:5,fill:CREAM,opacity:.75},g8);mk('path',{d:'M'+(x8-8)+' 258 q8 -20 16 0',fill:'none',stroke:CREAM,'stroke-width':1.6,opacity:.6},g8);}
+// headline words get a mask with room for descenders
+$$('.h').forEach(function(hd){var out='',n=0;hd.childNodes.forEach(function(nd){var em=nd.nodeType===1;nd.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){out+=' ';return;}out+='<span class="m"><span class="w" style="transition-delay:'+(n++*0.06)+'s">'+(em?'<em>'+w+'</em>':w)+'</span></span>';});});hd.innerHTML=out;});
+$$('.tx').forEach(function(t){$$('.rv',t).forEach(function(r,i){r.style.transitionDelay=(0.35+i*0.1)+'s';});});
 
-var line=$('#line'),dot=$('#dot'),glo=$('#glo'),T=$$('.t'),P=$$('.pr');
-line.setAttribute('d',SH[0]);
-// wrap each headline word in a mask (with room for descenders)
-T.forEach(function(t){var h=t.querySelector('.h');var out='';h.childNodes.forEach(function(nd){var em=nd.nodeType===1;nd.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){out+=' ';return;}out+='<span class="m"><span class="w">'+(em?'<em>'+w+'</em>':w)+'</span></span>';});});h.innerHTML=out;});
-function bits(t){return t.querySelectorAll('.ey,.p,.meta,.ctas,.quote,.list li');}
-gsap.ticker.add(function(){glo.setAttribute('cx',dot.getAttribute('cx'));glo.setAttribute('cy',dot.getAttribute('cy'));});
+// prep: hide lines until drawn
+$$('.draw').forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});
 
-// scene beats, played automatically after each change
-var loopTl=null;
-function beats(i,tl,b){
-  if(i===0){gsap.set(['#hand0',dot],{rotation:0,svgOrigin:'200 150'});loopTl=gsap.timeline({repeat:-1,delay:b});loopTl.to(['#hand0',dot],{rotation:360,svgOrigin:'200 150',duration:6,ease:'none'},0).to('#hand0b',{rotation:30,svgOrigin:'200 150',duration:6,ease:'none'},0);}
-  if(i===1){gsap.set('.hd',{opacity:0});tl.to('.hd',{opacity:1,stagger:.16,duration:.4,ease:'power1.out'},b);tl.to(dot,{attr:{cx:344},duration:2,ease:'power2.inOut'},b);}
-  if(i===2){gsap.set('#door2',{scaleX:1,svgOrigin:'172 161'});gsap.set('#inside2',{opacity:0});gsap.set('.chip2',{opacity:0,y:8});
-    tl.to('.chip2',{opacity:1,y:0,stagger:.25,duration:.7,ease:'power3.out'},b);tl.to(dot,{attr:{cx:200},duration:1.3,ease:'power2.inOut'},b);tl.to('#door2',{scaleX:.18,duration:1.2,ease:'power2.inOut'},b+1.1);tl.to('#inside2',{opacity:1,duration:.8},b+1.3);tl.to(dot,{attr:{cy:170,r:8},duration:.8,ease:'power2.out'},b+1.9);}
-  if(i===3){gsap.set('.st3',{opacity:0,y:6});var pts=[[80,233],[160,203],[240,173],[330,143]];pts.forEach(function(p,k){var at=b+k*.8;tl.to(dot,{attr:{cx:p[0]},duration:.6,ease:'power1.inOut'},at);tl.to(dot,{attr:{cy:p[1]-18},duration:.3,ease:'power2.out'},at);tl.to(dot,{attr:{cy:p[1]},duration:.3,ease:'power2.in'},at+.3);tl.to($$('.st3')[k],{opacity:1,y:0,duration:.5,ease:'power2.out'},at+.4);});}
-  if(i===4){gsap.set('.b4',{scaleX:0,transformOrigin:'left center'});var l4=$$('.l4');gsap.set(l4,{opacity:0});gsap.set(l4[0],{opacity:1});
-    tl.to('.b4',{scaleX:1,stagger:.45,duration:.8,ease:'power3.out'},b);loopTl=gsap.timeline({repeat:-1,delay:b+1});[0,1,2].forEach(function(k){loopTl.to(l4[k],{opacity:1,duration:.5},k*2.2).to(l4[k],{opacity:0,duration:.5},k*2.2+1.8);});loopTl.to(dot,{attr:{r:7},duration:.6,yoyo:true,repeat:9,ease:'sine.inOut'},0);}
-  if(i===5){gsap.set('.ck5',{opacity:0});tl.to('.ck5',{opacity:1,stagger:.2,duration:.35},b);for(var k3=0;k3<10;k3++){tl.to(dot,{attr:{cx:48+k3*34+17,cy:156},duration:.2,ease:'power1.out'},b+k3*.2);}}
-  if(i===6){gsap.set('#rib6',{opacity:0});tl.set(dot,{attr:{cx:272,cy:-30,r:11}},b-.2);tl.to(dot,{attr:{cy:176},duration:1.4,ease:'bounce.out'},b);tl.to('#rib6',{opacity:1,duration:.6},b+1.1);}
-  if(i===7){gsap.set('#half7',{opacity:0});tl.to('#half7',{opacity:1,duration:1,ease:'power2.out'},b+.2);}
-  if(i===8){gsap.set(['#beam8','#clap8'],{opacity:0});gsap.set('.cr8',{opacity:0});tl.set(dot,{attr:{cx:-20,cy:170,r:8}},b-.2);tl.to(dot,{attr:{cx:200},duration:1.6,ease:'power2.inOut'},b);tl.to('.cr8',{opacity:1,stagger:.1,duration:.4},b+.3);tl.to('#beam8',{opacity:1,duration:.9},b+1.4);tl.to('#clap8',{opacity:1,repeat:5,yoyo:true,duration:.2},b+2);}
-  if(i===9){tl.to(dot,{attr:{cy:150},duration:2.8,ease:'power2.out'},b);tl.fromTo('#rays9 path',{opacity:0},{opacity:1,stagger:.18,duration:.6},b+1.6);}
-}
-var DOT=[{cx:200,cy:104,r:6.5},{cx:20,cy:198,r:7},{cx:330,cy:203,r:7},{cx:20,cy:263,r:7},{cx:252,cy:127,r:5},{cx:20,cy:203,r:7},null,{cx:310,cy:134,r:7},null,{cx:200,cy:266,r:52}];
-
-var cur=-1,busy=false,sceneTl=null;
-var dots=$('#dots'),DB=[];for(var d=0;d<N;d++){(function(d){var b=document.createElement('button');b.innerHTML='<i></i>';b.setAttribute('aria-label','Scene '+(d+1));b.addEventListener('click',function(){show(d);});dots.appendChild(b);DB.push(b);})(d);}
-function show(i){
-  if(i<0||i>=N||i===cur||busy)return;
-  var prev=cur;cur=i;busy=true;
-  if(loopTl){loopTl.kill();loopTl=null;}
-  if(sceneTl)sceneTl.kill();
-  gsap.set(['#hand0b'],{rotation:0,svgOrigin:'200 150'});
-  var tl=sceneTl=gsap.timeline({onComplete:function(){}});
-  var outT=prev>=0?T[prev]:null;
-  if(outT){tl.to(outT.querySelectorAll('.w'),{yPercent:-110,duration:.55,stagger:.02,ease:'power3.in'},0);tl.to(bits(outT),{opacity:0,y:-12,duration:.45,stagger:.03,ease:'power2.in'},0);tl.call(function(){outT.classList.remove('on');},null,.7);tl.to(P[prev],{opacity:0,duration:.5},0);}
-  var start=outT?.35:0;
-  document.body.style.backgroundColor=T[i].dataset.bg;
-  tl.to([dot,'#hand0'],{rotation:Math.round((gsap.getProperty(dot,'rotation')||0)/360)*360,svgOrigin:'200 150',duration:.35,ease:'power2.out'},0);tl.set([dot,'#hand0'],{rotation:0,svgOrigin:'200 150'},.36);
-  tl.to(line,{morphSVG:SH[i],duration:1.5,ease:'power3.inOut'},start);
-  if(DOT[i])tl.to(dot,{attr:DOT[i],duration:1.5,ease:'power3.inOut'},start);
-  var inAt=start+(outT?.55:.1);
-  tl.call(function(){T[i].classList.add('on');},null,inAt);
-  var ws=T[i].querySelectorAll('.w');gsap.set(ws,{yPercent:110});gsap.set(bits(T[i]),{opacity:0,y:18});
-  tl.to(ws,{yPercent:0,duration:1,stagger:.05,ease:'power4.out'},inAt);
-  tl.to(bits(T[i]),{opacity:1,y:0,duration:.9,stagger:.09,ease:'power3.out'},inAt+.35);
-  tl.to(P[i],{opacity:1,duration:.8,ease:'power2.out'},start+1);
-  beats(i,tl,start+1.6);
-  setTimeout(function(){busy=false;},1300);
-  DB.forEach(function(b,k){b.classList.toggle('on',k===i);if(k<i)b.classList.add('seen');});
-  $('#prev').disabled=i===0;
-  if(i>0){$('#next').classList.remove('pulse');$('#hint').style.opacity=0;}
-}
-function next(){if(cur<N-1)show(cur+1);else document.getElementById('apply').scrollIntoView({behavior:'smooth'});}
-function prevS(){show(cur-1);}
-$('#next').addEventListener('click',next);$('#prev').addEventListener('click',prevS);
-
-// input: while the story fills the screen, one gesture moves one scene
-function atTop(){return window.scrollY<4;}
-var lastW=0;
-window.addEventListener('wheel',function(e){
-  if(!atTop())return;
-  var d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
-  if(d>0&&cur>=N-1)return;            // let the page scroll on to the form
-  if(d<0&&cur<=0)return;
-  e.preventDefault();
-  var n=Date.now(),gap=n-lastW;lastW=n;
-  if(gap<260||busy||Math.abs(d)<4)return;
-  d>0?next():prevS();
-},{passive:false});
-var ty=null,tx=null,fired=false;
-var story=$('#story');
-story.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX;fired=false;},{passive:true});
-story.addEventListener('touchmove',function(e){
-  if(ty===null||!atTop())return;
-  var dy=ty-e.touches[0].clientY,dx=tx-e.touches[0].clientX,d=Math.abs(dy)>Math.abs(dx)?dy:dx;
-  if(d>0&&cur>=N-1)return;
-  if(d<0&&cur<=0)return;
-  e.preventDefault();
-  if(!fired&&Math.abs(d)>36&&!busy){fired=true;d>0?next():prevS();}
-},{passive:false});
-story.addEventListener('touchend',function(){ty=null;},{passive:true});
-document.addEventListener('keydown',function(e){
-  if(!atTop()||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
-  if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>=0){if(cur<N-1){e.preventDefault();if(!busy)next();}}
-  if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>=0){if(cur>0){e.preventDefault();if(!busy)prevS();}}
-});
-window._show=function(i){busy=false;show(i);};
-show(0);
+var PLAY={
+ 0:function(s,tl){var d=$('.d',s);tl.to($$('.fade',s),{opacity:1,duration:.9,stagger:.12},1.4);tl.to(d,{opacity:1,duration:.5},1.6);
+   tl.add(function(){gsap.timeline({repeat:-1}).to([$('.hand',s),d],{rotation:360,svgOrigin:'200 150',duration:8,ease:'none'},0).to($('.hand2',s),{rotation:30,svgOrigin:'200 150',duration:8,ease:'none'},0);},2);},
+ 1:function(s,tl){tl.to($$('.hd',s),{opacity:1,stagger:.16,duration:.4},1.4);tl.to($('.d',s),{attr:{cx:344},duration:2.2,ease:'power2.inOut'},1.3);tl.to($$('.fade',s),{opacity:1,duration:.8},2.8);},
+ 2:function(s,tl){var d=$('.d',s);tl.to($$('.chip',s),{opacity:1,stagger:.25,duration:.7},1.2);tl.to($$('.fade:not(.chip)',s),{opacity:1,duration:.8},1.2);tl.to(d,{opacity:1,duration:.4},1.5);tl.to(d,{attr:{cx:200},duration:1.4,ease:'power2.inOut'},1.6);
+   tl.to($('.door',s),{scaleX:.18,svgOrigin:'172 161',duration:1.2,ease:'power2.inOut'},2.8);tl.to($('.inside',s),{opacity:1,duration:.8},3);tl.to(d,{attr:{cy:170,r:8},duration:.8,ease:'power2.out'},3.6);},
+ 3:function(s,tl){var d=$('.d',s),st=$$('.st',s);tl.to(d,{opacity:1,duration:.4},1.3);[[80,233],[160,203],[240,173],[330,143]].forEach(function(p,k){var at=1.6+k*.85;tl.to(d,{attr:{cx:p[0]},duration:.6,ease:'power1.inOut'},at);tl.to(d,{attr:{cy:p[1]-18},duration:.3,ease:'power2.out'},at);tl.to(d,{attr:{cy:p[1]},duration:.3,ease:'power2.in'},at+.3);tl.to(st[k],{opacity:1,duration:.6},at+.4);});},
+ 4:function(s,tl){var d=$('.d',s),lab=$$('.lab',s);gsap.set($$('.bar',s),{scaleX:0,transformOrigin:'left center'});tl.to($$('.bar',s),{scaleX:1,stagger:.45,duration:.8,ease:'power3.out'},1.3);tl.to(d,{opacity:1,duration:.4},2.4);tl.to($$('.fade',s),{opacity:1,duration:.8},1.6);
+   tl.add(function(){var lt=gsap.timeline({repeat:-1});lab.forEach(function(l,k){lt.to(l,{opacity:1,duration:.6},k*2.6).to(l,{opacity:0,duration:.6},k*2.6+2);});gsap.to(d,{attr:{r:6.5},duration:.7,yoyo:true,repeat:-1,ease:'sine.inOut'});},1.4);},
+ 5:function(s,tl){var d=$('.d',s);tl.to(d,{opacity:1,duration:.3},1.2);tl.to($$('.ck',s),{opacity:1,stagger:.22,duration:.35},1.4);for(var k=0;k<10;k++){tl.to(d,{attr:{cx:48+k*34+17,cy:156},duration:.22,ease:'power1.out'},1.3+k*.22);}tl.to($$('.fade',s),{opacity:1,duration:.8},3.4);},
+ 6:function(s,tl){tl.to($$('.fade',s),{opacity:1,duration:.9},1.3);tl.to($('.d',s),{attr:{cy:176},duration:1.5,ease:'bounce.out'},1.9);tl.to($('.rib',s),{opacity:1,duration:.6},3);},
+ 7:function(s,tl){tl.to($$('.fade',s),{opacity:1,duration:.8},1.3);tl.to($('.half',s),{opacity:1,duration:1},2);tl.to($$('.pct,.pct2',s),{fill:'#fff',duration:.6},2.2);tl.to($('.d',s),{opacity:1,duration:.5},2.4);},
+ 8:function(s,tl){tl.to($$('.cr',s),{opacity:1,stagger:.1,duration:.4},1.2);tl.to($('.d',s),{attr:{cx:200},duration:1.7,ease:'power2.inOut'},1.3);tl.to($$('.fade',s),{opacity:1,duration:.8},1.6);tl.to($('.beam',s),{opacity:1,duration:1},2.9);tl.to($('.clap',s),{opacity:1,repeat:5,yoyo:true,duration:.22},3.5);}
+};
+function play(s){var i=+s.dataset.s;s.classList.add('in');var p=$('.draw',s);if(!p||!PLAY[i])return;var tl=gsap.timeline();tl.to(p,{strokeDashoffset:0,duration:1.8,ease:'power2.inOut'},.2);PLAY[i](s,tl);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play(e.target);io.unobserve(e.target);}});},{threshold:.35});
+$$('section.row').forEach(function(s){io.observe(s);});
 
 // ---------- application (same API as the main page) ----------
 var f1=$('#f1'),f2=$('#f2'),done=$('#done'),seat='sponsored';
