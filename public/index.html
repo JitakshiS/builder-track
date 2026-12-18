@@ -17,6 +17,8 @@
   body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
   a{color:inherit}
 
+  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  body>section,body>div,body>footer{position:relative;z-index:1}
   .top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,48px);background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
   .top.sc{border-bottom-color:var(--line)}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.01em}
@@ -157,6 +159,7 @@
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
 <header class="top" id="top">
   <a class="brand" href="/"><i></i>Builder Track <span>with Volta</span></a>
   <div class="tr"><a class="tl" href="/details#why">Full details</a><a class="tb" href="#apply">Apply</a></div>
@@ -474,6 +477,31 @@ f2.addEventListener('submit',async function(e){e.preventDefault();var p=stored()
   if(miss.length)return fail('e2','Please fill in: '+miss.join(', ')+'.');
   $('#e2').style.display='none';var b=$('#b2');b.disabled=true;b.textContent='Sending...';
   try{await post(a);store(null);f2.hidden=true;done.hidden=false;}catch(x){fail('e2',x.message+'. Please try again, or email creativej.me@gmail.com.');b.disabled=false;b.textContent='Submit application';}});
+})();
+</script>
+<script>
+(function(){
+  var c=document.getElementById('fx');if(!c||!c.getContext)return;var x=c.getContext('2d');
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W,H,D,P=[],mx=-9999,my=-9999,run=true;
+  function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+    var n=Math.round(Math.min(90,Math.max(28,W*H/16000)));P=[];
+    for(var i=0;i<n;i++){var warm=Math.random()<.32;P.push({x:Math.random()*W,y:Math.random()*H,r:warm?1.4+Math.random()*1.8:.8+Math.random()*1.4,
+      vx:(Math.random()-.5)*.16,vy:(Math.random()-.5)*.16-.04,c:warm?'217,88,46':'26,24,20',a:warm?.42+Math.random()*.3:.14+Math.random()*.14,ph:Math.random()*6.28});}}
+  function frame(t){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];
+      if(!still){var dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<14400){var f=(1-d2/14400)*.6;p.x+=dx/Math.sqrt(d2+1)*f;p.y+=dy/Math.sqrt(d2+1)*f;}
+        p.x+=p.vx;p.y+=p.vy;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;}
+      for(var j=i+1;j<P.length;j++){var q=P[j],ex=p.x-q.x,ey=p.y-q.y,e=ex*ex+ey*ey;if(e<13000){x.strokeStyle='rgba(26,24,20,'+(.07*(1-e/13000)).toFixed(3)+')';x.lineWidth=.6;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}
+      var tw=still?1:.75+.25*Math.sin(t/900+p.ph);
+      x.fillStyle='rgba('+p.c+','+(p.a*tw).toFixed(3)+')';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill();}
+    if(run&&!still)requestAnimationFrame(frame);}
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;},{passive:true});
+  addEventListener('pointerleave',function(){mx=my=-9999;});
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run&&!still)requestAnimationFrame(frame);});
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
