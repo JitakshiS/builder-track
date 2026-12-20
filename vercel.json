@@ -24,6 +24,11 @@
       "source": "/story",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/v2",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

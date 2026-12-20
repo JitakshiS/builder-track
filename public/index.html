@@ -167,6 +167,25 @@
 
   /* illustration cards: a soft shadow so they sit off the white background */
   .vis{box-shadow:0 1px 2px rgba(26,24,20,.04),0 10px 24px -14px rgba(26,24,20,.12),0 28px 56px -36px rgba(26,24,20,.14)}
+
+  /* v2 additions */
+  .qt{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--accd);background:var(--wash);border-radius:999px;padding:5px 11px;margin-bottom:-6px}
+  .qc .ini{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(140deg,#e46a3f,#c2461f)}
+  .ben{list-style:none;counter-reset:b;margin:22px 0 0;padding:0;display:grid;gap:14px;max-width:460px}
+  .ben li{counter-increment:b;position:relative;padding-left:46px}
+  .ben li::before{content:counter(b);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--wash);color:var(--accd);font-weight:800;font-size:14px;display:grid;place-items:center}
+  .ben b{display:block;font-size:17px;line-height:1.35}
+  .ben span{display:block;margin-top:3px;font-size:15px;line-height:1.5;color:var(--body)}
+  .iin{max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,5vw,48px)}
+  .ig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+  .ic{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+  .ik{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+  .ic b{font-size:17px;line-height:1.3}
+  .ic>span:last-child{font-size:14.5px;line-height:1.5;color:var(--body)}
+  .ic.hl{background:var(--acc);border-color:var(--acc);color:#fff}.ic.hl .ik{color:rgba(255,255,255,.8)}.ic.hl>span:last-child{color:rgba(255,255,255,.92)}
+  @media (max-width:1100px){.ig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:700px){.ig{grid-template-columns:1fr 1fr}}
+  @media (max-width:440px){.ig{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -202,12 +221,30 @@
     <h2 class="h2">Every date, so you can plan around it.</h2>
     <p class="asub">Tuesdays are for learning and Wednesdays are a build clinic, both 5:30 to 8:00 pm at Volta. Your 30-minute one-on-one is booked each week at a time that suits you.</p>
     <div class="ag">
-      <div class="ac"><span class="an">Weeks 1 and 2</span><b>Learn and find your problem</b><p>Get comfortable building with Claude, then find the task in your work where AI will help most. You don&rsquo;t need an idea before you start.</p><ul><li>Tue Feb 9 &#183; Wed Feb 10</li><li>Tue Feb 16 &#183; Wed Feb 17</li></ul></div>
+      <div class="ac hl"><span class="an">Weeks 1 and 2</span><b>Learn and find your problem</b><p>Get comfortable building with Claude, then find the task in your work where AI will help most. You don&rsquo;t need an idea before you start.</p><ul><li>Tue Feb 9 &#183; Wed Feb 10</li><li>Tue Feb 16 &#183; Wed Feb 17</li></ul></div>
       <div class="ac"><span class="an">Weeks 3 to 5</span><b>Build the tool</b><p>Build it with Claude and test it with the people who will use it.</p><ul><li>Tue Feb 23 &#183; Wed Feb 24</li><li>Tue Mar 2 &#183; Wed Mar 3</li><li>Tue Mar 9 &#183; Wed Mar 10</li></ul></div>
       <div class="ac"><span class="an">Weeks 6 and 7</span><b>Roll it out</b><p>Your team uses it on real work, and you measure the difference it makes.</p><ul><li>Tue Mar 16 &#183; Wed Mar 17</li><li>Tue Mar 23 &#183; Wed Mar 24</li></ul></div>
-      <div class="ac hl"><span class="an">Week 8</span><b>Demo night</b><p>Final presentations, then you show your tool to your team and employer.</p><ul><li>Tue Mar 30</li><li>Wed Mar 31 &#183; Demo night</li></ul></div>
+      <div class="ac"><span class="an">Week 8</span><b>Demo night</b><p>Final presentations, then you show your tool to your team and employer.</p><ul><li>Tue Mar 30</li><li>Wed Mar 31 &#183; Demo night</li></ul></div>
     </div>
   </div>
+</section>
+
+<section class="row" data-s="6">
+  <div class="tx"><div class="ey rv"><b>01</b> What you leave with</div>
+    <h2 class="h">Five things <em>you leave with</em>.</h2>
+    <ol class="ben">
+      <li class="rv"><b>A working AI tool your team uses</b><span>Built on a real problem from your work and rolled out by week seven.</span></li>
+      <li class="rv"><b>The skills to build the next one yourself</b><span>You know how to plan, build, test and roll out a tool on your own.</span></li>
+      <li class="rv"><b>A clear sense of where AI fits</b><span>In your work and your life outside it, and where it doesn&rsquo;t.</span></li>
+      <li class="rv"><b>A network of women on the same journey</b><span>Real connections built over eight weeks in the same room.</span></li>
+      <li class="rv"><b>A certificate from Volta</b><span>Presented at demo night, in front of your team.</span></li>
+    </ol></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <path class="ln draw" d="M-20 210 H130 V76 H270 V210 H420"/>
+    <g class="fade"><text class="capb" x="200" y="100" text-anchor="middle" font-size="11" letter-spacing="1.5">CERTIFICATE</text><path class="tn" opacity=".4" d="M150 118h100M160 134h80"/><text class="cap" x="200" y="160" text-anchor="middle">Builder Track with Volta</text></g>
+    <g class="rib" opacity="0"><path d="M246 184 l-6 20 8 -5 5 8 3 -20Z M258 184 l6 20 -8 -5 -5 8 -3 -20Z" fill="#d9582e"/></g>
+    <circle class="dot d" cx="252" cy="-30" r="11"/>
+  </svg></div>
 </section>
 
 <section class="glance" id="glance">
@@ -224,107 +261,29 @@
   </div>
 </section>
 
-<!-- 01 -->
-<section class="row flip" id="how" data-s="1">
-  <div class="tx"><div class="ey rv"><b>01</b> Who it&rsquo;s for</div>
-    <h2 class="h">For women in <em>mid-career and senior roles</em>.</h2>
-    <p class="p rv">You lead work, make decisions, and want to build the tools your team needs instead of waiting for someone else to. You do it alongside nine other women at a similar point in their careers and their AI journey, and leave with real connections. Most of all, you&rsquo;re curious, serious about learning, and happy to build with others.</p></div>
-  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
-    <path class="ln draw" d=""/><g class="heads"></g>
-    <circle class="dot d" cx="-20" cy="198" r="7"/>
-    <text class="cap fade" x="200" y="240" text-anchor="middle">Ten seats, one of them yours</text>
-  </svg></div>
-</section>
-
-<!-- 02 -->
-<section class="row" data-s="2">
-  <div class="tx"><div class="ey rv"><b>02</b> Time, space and community</div>
-    <h2 class="h">Go deeper into AI, <em>together</em>.</h2>
-    <p class="p rv">Two evenings a week at Volta, Tuesdays and Wednesdays from 5:30 to 8:00 pm, you learn how AI works and how to use it across your work and your personal life. Over the eight weeks, you build real connections with women learning the same things at the same&nbsp;time.</p></div>
-  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
-    <rect class="inside" x="172" y="112" width="56" height="98" fill="#f6d8ca" opacity="0"/>
-    <path class="ln draw" d="M-20 210 H172 V112 H228 V210 H420"/>
-    <g class="door"><rect x="172" y="112" width="56" height="98" fill="#f7f4ef" stroke="#1a1814" stroke-width="2.4"/><circle cx="219" cy="164" r="2.6" fill="#1a1814"/></g>
-    <text class="capb fade" x="200" y="100" text-anchor="middle" letter-spacing="2">VOLTA</text>
-    <g class="chip fade"><rect x="44" y="127" width="112" height="26" rx="13" fill="#fff" stroke="rgba(26,24,20,.2)"/><text class="capb" x="100" y="143.3" text-anchor="middle">Tuesday &#183; learn</text></g>
-    <g class="chip fade"><rect x="244" y="127" width="112" height="26" rx="13" fill="#d9582e"/><text class="capb" x="300" y="143.3" text-anchor="middle" style="fill:#fff">Wednesday &#183; build</text></g>
-    <circle class="dot d" cx="330" cy="203" r="7" opacity="0"/>
-    <text class="cap fade" x="200" y="240" text-anchor="middle">5:30 to 8:00 pm, February 9 to March 31</text>
-  </svg></div>
-</section>
-
-<!-- 03 -->
-<section class="row flip" data-s="3">
-  <div class="tx"><div class="ey rv"><b>03</b> What you build</div>
-    <h2 class="h">A real tool, <em>with real data</em>, for your work.</h2>
-    <p class="p rv">No idea yet? That&rsquo;s part of the program. In the first two weeks we find the problem in your work worth solving together. You build with data your organization approves, and by week seven your team is using what you built.</p></div>
-  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
-    <path class="ln draw" d="M-20 270 H40 V240 H120 V210 H200 V180 H280 V150 H420"/>
-    <g class="st fade"><text class="cap" x="80" y="257" text-anchor="middle">Weeks 1&#8211;2</text><text class="capb" x="80" y="269" text-anchor="middle">Find it</text></g>
-    <g class="st fade"><text class="cap" x="160" y="227" text-anchor="middle">Weeks 3&#8211;5</text><text class="capb" x="160" y="239" text-anchor="middle">Build it</text></g>
-    <g class="st fade"><text class="cap" x="240" y="197" text-anchor="middle">Weeks 6&#8211;7</text><text class="capb" x="240" y="209" text-anchor="middle">Roll it out</text></g>
-    <g class="st fade"><text class="cap" x="330" y="167" text-anchor="middle">Week 8</text><text class="capb" x="330" y="179" text-anchor="middle">Demo night</text></g>
-    <circle class="dot d" cx="20" cy="263" r="7" opacity="0"/>
-  </svg></div>
-</section>
-
-<!-- 04 -->
-<section class="row" data-s="4">
-  <div class="tx"><div class="ey rv"><b>04</b> How you learn</div>
-    <h2 class="h">Hands-on AI learning and <em>one-on-one guidance</em>.</h2>
-    <p class="p rv">You learn by building, with hands-on help in every session and a 30&#8209;minute one-on-one with Jitakshi each week. You build with Claude, and you don&rsquo;t need to know how to code.</p></div>
-  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
-    <path class="ln draw" d="M-20 210 H176 L184 178 H120 V80 H280 V178 H216 L224 210 H420"/>
-    <rect class="bar" x="136" y="98" width="70" height="14" rx="7" fill="rgba(26,24,20,.14)"/>
-    <rect class="bar" x="190" y="120" width="76" height="14" rx="7" fill="#d9582e"/>
-    <rect class="bar" x="136" y="142" width="96" height="14" rx="7" fill="rgba(26,24,20,.14)"/>
-    <text class="cap lab" x="200" y="66" text-anchor="middle" opacity="0">Planning the brief</text>
-    <text class="cap lab" x="200" y="66" text-anchor="middle" opacity="0">Building with Claude</text>
-    <text class="cap lab" x="200" y="66" text-anchor="middle" opacity="0">Your weekly one-on-one</text>
-    <circle class="dot d" cx="252" cy="127" r="5" opacity="0"/>
-    <text class="cap fade" x="200" y="246" text-anchor="middle">No coding needed</text>
-  </svg></div>
-</section>
-
-<!-- 05 -->
 <section class="row flip" data-s="5">
-  <div class="tx"><div class="ey rv"><b>05</b> It&rsquo;s worked before</div>
+  <div class="tx"><div class="ey rv"><b>02</b> It&rsquo;s worked before</div>
     <h2 class="h">Ten women. <em>Ten working apps.</em></h2>
     <p class="p rv">Last spring at Volta, ten women with no coding background each built a working app in four weeks.</p></div>
   <div class="vis photo"><img src="/sprint-cohort.jpg" alt="The ten women of the Volta AI Sprint in front of the Volta sign" loading="lazy"><div class="pstat"><b>10/10</b><span>shipped a working app</span></div><span class="ptag">Volta AI Sprint, spring 2026</span></div>
 </section>
 
-
 <section class="tq" data-s="t">
   <div class="tqin">
     <div class="ey rv">From the last cohort</div>
-    <h2 class="h2 rv">In their own words.</h2>
+    <h2 class="h2 rv">The questions women ask, answered by the last cohort.</h2>
     <div class="qg">
-      <figure class="qc rv"><blockquote>&ldquo;I was able to build an entire platform from scratch just over the four&nbsp;weeks.&rdquo;</blockquote><figcaption><img src="/p-primrose.png" alt=""><div><b>Primrose Watson</b><span>Lawyer, tax reform</span></div></figcaption></figure>
-      <figure class="qc rv"><blockquote>&ldquo;From ideas to real products in just a few weeks, and even more, the shift to thinking about real users and&nbsp;value.&rdquo;</blockquote><figcaption><img src="/p-shiran.png" alt=""><div><b>Shiran Hazon</b><span>Senior Product Designer</span></div></figcaption></figure>
-      <figure class="qc rv"><blockquote>&ldquo;Every week brought more clarity, deeper conversations, and real momentum. You could truly feel the shift from ideas to&nbsp;impact.&rdquo;</blockquote><figcaption><img src="/p-aquilya.png" alt=""><div><b>Aquilya Smith</b><span>Accounting and entrepreneurship</span></div></figcaption></figure>
-      <figure class="qc rv"><blockquote>&ldquo;Brainstorming with a room full of brilliant women, debating ideas, and building impactful&nbsp;products.&rdquo;</blockquote><figcaption><img src="/p-peike.png" alt=""><div><b>Peike Cong</b><span>Volta AI Sprint participant</span></div></figcaption></figure>
+      <figure class="qc rv"><span class="qt">Never coded before?</span><blockquote>&ldquo;I was able to build an entire platform from scratch just over the four&nbsp;weeks.&rdquo;</blockquote><figcaption><img src="/p-primrose.png" alt=""><div><b>Primrose Watson</b><span>Lawyer, tax reform</span></div></figcaption></figure>
+      <figure class="qc rv"><span class="qt">What&rsquo;s the room like?</span><blockquote>&ldquo;Jitakshi creates a warm, inviting and encouraging environment to&nbsp;learn!&rdquo;</blockquote><figcaption><img src="/p-laura.jpg" alt=""><div><b>Laura Simpson</b><span>Director of Community Experience, Volta</span></div></figcaption></figure>
+      <figure class="qc rv"><span class="qt">Is in person worth it?</span><blockquote>&ldquo;The idea of a selected group meeting in person was a huge asset and kept everyone focused and&nbsp;motivated!&rdquo;</blockquote><figcaption><img src="/p-thauana.jpg" alt=""><div><b>Thauana Morais</b><span>Founder</span></div></figcaption></figure>
+      <figure class="qc rv"><span class="qt">Will it be useful?</span><blockquote>&ldquo;From ideas to real products in just a few weeks, and even more, the shift to thinking about real users and&nbsp;value.&rdquo;</blockquote><figcaption><img src="/p-shiran.png" alt=""><div><b>Shiran Hazon</b><span>Senior Product Designer</span></div></figcaption></figure>
     </div>
-    <p class="qn rv">From the Volta AI Sprint, spring 2026, in participants&rsquo; own words on LinkedIn.</p>
+    <p class="qn rv">From the Volta AI Sprint, spring 2026, in participants&rsquo; own words from LinkedIn and our feedback form.</p>
   </div>
 </section>
 
-<!-- 06 -->
-<section class="row" data-s="6">
-  <div class="tx"><div class="ey rv"><b>06</b> What you leave with</div>
-    <h2 class="h">Skills you <em>keep using</em>.</h2>
-    <ul class="list"><li class="rv">A working AI tool your team uses</li><li class="rv">The skills to build the next one on your own</li><li class="rv">A clear sense of where AI fits in your work</li><li class="rv">A certificate from Volta</li></ul></div>
-  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
-    <path class="ln draw" d="M-20 210 H130 V76 H270 V210 H420"/>
-    <g class="fade"><text class="capb" x="200" y="100" text-anchor="middle" font-size="11" letter-spacing="1.5">CERTIFICATE</text><path class="tn" opacity=".4" d="M150 118h100M160 134h80"/><text class="cap" x="200" y="160" text-anchor="middle">Builder Track with Volta</text></g>
-    <g class="rib" opacity="0"><path d="M246 184 l-6 20 8 -5 5 8 3 -20Z M258 184 l6 20 -8 -5 -5 8 -3 -20Z" fill="#d9582e"/></g>
-    <circle class="dot d" cx="252" cy="-30" r="11"/>
-  </svg></div>
-</section>
-
-<!-- 07 -->
-<section class="row flip" data-s="7">
-  <div class="tx"><div class="ey rv"><b>07</b> Your seat</div>
+<section class="row" data-s="7">
+  <div class="tx"><div class="ey rv"><b>03</b> Your seat</div>
     <h2 class="h">Volta invests <em>in your seat</em>.</h2>
     <p class="p rv">Your seat is <strong>$1,100 + HST</strong>. Volta funds the rest of the program and covers your Claude subscription for all eight weeks. You pay only if you are offered a seat.</p>
     <div class="perk rv"><span class="pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><b>Claude is covered</b><span>You build with Claude throughout the program, and Volta covers the subscription.</span></div></div></div>
@@ -341,8 +300,79 @@
   </svg></div>
 </section>
 
-<!-- 08 -->
-<section class="row" data-s="8">
+<section class="incl" id="included">
+  <div class="iin">
+    <div class="ey rv">Included with your seat</div>
+    <h2 class="h2 rv">Everything below comes with your seat, at no extra cost.</h2>
+    <div class="ig">
+      <div class="ic hl rv"><span class="ik">Covered</span><b>Your Claude subscription</b><span>For all eight weeks, so you can build without paying for the tool yourself.</span></div>
+      <div class="ic rv"><span class="ik">8 sessions</span><b>Weekly one-on-one with Jitakshi</b><span>30 minutes each week on your own build, at a time that suits you.</span></div>
+      <div class="ic rv"><span class="ik">16 evenings</span><b>Hands-on help in every session</b><span>Tuesdays to learn and Wednesdays to build, with support in the room.</span></div>
+      <div class="ic rv"><span class="ik">March 31</span><b>Demo night at Volta</b><span>Present your tool to your team and your employer.</span></div>
+      <div class="ic rv"><span class="ik">Yours to keep</span><b>A certificate from Volta</b><span>A record of what you built and learned.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="row flip" id="how" data-s="1">
+  <div class="tx"><div class="ey rv"><b>04</b> Who it&rsquo;s for</div>
+    <h2 class="h">For women in <em>mid-career and senior roles</em>.</h2>
+    <p class="p rv">You lead work, make decisions, and want to build the tools your team needs instead of waiting for someone else to. You do it alongside nine other women at a similar point in their careers and their AI journey, and leave with real connections. Most of all, you&rsquo;re curious, serious about learning, and happy to build with others.</p></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <path class="ln draw" d=""/><g class="heads"></g>
+    <circle class="dot d" cx="-20" cy="198" r="7"/>
+    <text class="cap fade" x="200" y="240" text-anchor="middle">Ten seats, one of them yours</text>
+  </svg></div>
+</section>
+
+<section class="row" data-s="2">
+  <div class="tx"><div class="ey rv"><b>05</b> Time, space and community</div>
+    <h2 class="h">Go deeper into AI, <em>together</em>.</h2>
+    <p class="p rv">Two evenings a week at Volta, Tuesdays and Wednesdays from 5:30 to 8:00 pm, you learn how AI works and how to use it across your work and your personal life. Over the eight weeks, you build real connections with women learning the same things at the same&nbsp;time.</p></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <rect class="inside" x="172" y="112" width="56" height="98" fill="#f6d8ca" opacity="0"/>
+    <path class="ln draw" d="M-20 210 H172 V112 H228 V210 H420"/>
+    <g class="door"><rect x="172" y="112" width="56" height="98" fill="#f7f4ef" stroke="#1a1814" stroke-width="2.4"/><circle cx="219" cy="164" r="2.6" fill="#1a1814"/></g>
+    <text class="capb fade" x="200" y="100" text-anchor="middle" letter-spacing="2">VOLTA</text>
+    <g class="chip fade"><rect x="44" y="127" width="112" height="26" rx="13" fill="#fff" stroke="rgba(26,24,20,.2)"/><text class="capb" x="100" y="143.3" text-anchor="middle">Tuesday &#183; learn</text></g>
+    <g class="chip fade"><rect x="244" y="127" width="112" height="26" rx="13" fill="#d9582e"/><text class="capb" x="300" y="143.3" text-anchor="middle" style="fill:#fff">Wednesday &#183; build</text></g>
+    <circle class="dot d" cx="330" cy="203" r="7" opacity="0"/>
+    <text class="cap fade" x="200" y="240" text-anchor="middle">5:30 to 8:00 pm, February 9 to March 31</text>
+  </svg></div>
+</section>
+
+<section class="row flip" data-s="3">
+  <div class="tx"><div class="ey rv"><b>06</b> What you build</div>
+    <h2 class="h">A real tool, <em>with real data</em>, for your work.</h2>
+    <p class="p rv">No idea yet? That&rsquo;s part of the program. In the first two weeks we find the problem in your work worth solving together. You build with data your organization approves, and by week seven your team is using what you built.</p></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <path class="ln draw" d="M-20 270 H40 V240 H120 V210 H200 V180 H280 V150 H420"/>
+    <g class="st fade"><text class="cap" x="80" y="257" text-anchor="middle">Weeks 1&#8211;2</text><text class="capb" x="80" y="269" text-anchor="middle">Find it</text></g>
+    <g class="st fade"><text class="cap" x="160" y="227" text-anchor="middle">Weeks 3&#8211;5</text><text class="capb" x="160" y="239" text-anchor="middle">Build it</text></g>
+    <g class="st fade"><text class="cap" x="240" y="197" text-anchor="middle">Weeks 6&#8211;7</text><text class="capb" x="240" y="209" text-anchor="middle">Roll it out</text></g>
+    <g class="st fade"><text class="cap" x="330" y="167" text-anchor="middle">Week 8</text><text class="capb" x="330" y="179" text-anchor="middle">Demo night</text></g>
+    <circle class="dot d" cx="20" cy="263" r="7" opacity="0"/>
+  </svg></div>
+</section>
+
+<section class="row" data-s="4">
+  <div class="tx"><div class="ey rv"><b>07</b> How you learn</div>
+    <h2 class="h">Hands-on AI learning and <em>one-on-one guidance</em>.</h2>
+    <p class="p rv">You learn by building, with hands-on help in every session and a 30&#8209;minute one-on-one with Jitakshi each week. You build with Claude, and you don&rsquo;t need to know how to code.</p></div>
+  <div class="vis"><svg viewBox="22 56 356 232" preserveAspectRatio="xMidYMid meet">
+    <path class="ln draw" d="M-20 210 H176 L184 178 H120 V80 H280 V178 H216 L224 210 H420"/>
+    <rect class="bar" x="136" y="98" width="70" height="14" rx="7" fill="rgba(26,24,20,.14)"/>
+    <rect class="bar" x="190" y="120" width="76" height="14" rx="7" fill="#d9582e"/>
+    <rect class="bar" x="136" y="142" width="96" height="14" rx="7" fill="rgba(26,24,20,.14)"/>
+    <text class="cap lab" x="200" y="66" text-anchor="middle" opacity="0">Planning the brief</text>
+    <text class="cap lab" x="200" y="66" text-anchor="middle" opacity="0">Building with Claude</text>
+    <text class="cap lab" x="200" y="66" text-anchor="middle" opacity="0">Your weekly one-on-one</text>
+    <circle class="dot d" cx="252" cy="127" r="5" opacity="0"/>
+    <text class="cap fade" x="200" y="246" text-anchor="middle">No coding needed</text>
+  </svg></div>
+</section>
+
+<section class="row flip" data-s="8">
   <div class="tx"><div class="ey rv"><b>08</b> March 31</div>
     <h2 class="h">Then you show your team <em>what you built</em>.</h2>
     <p class="p rv">On demo night you present your tool at Volta, with your team and your employer in the room.</p>
@@ -357,8 +387,6 @@
     <circle class="dot d" cx="-20" cy="170" r="8"/>
   </svg></div>
 </section>
-
-
 
 <!-- apply -->
 <div class="apply" id="apply"><span id="seat"></span>
@@ -460,7 +488,7 @@ var PLAY={
 };
 function play(s){var i=+s.dataset.s;s.classList.add('in');var p=$('.draw',s);if(!p||!PLAY[i])return;var tl=gsap.timeline();tl.to(p,{strokeDashoffset:0,duration:1.8,ease:'power2.inOut'},.2);PLAY[i](s,tl);}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play(e.target);io.unobserve(e.target);}});},{threshold:.35});
-$$('section.row,section.tq').forEach(function(s){io.observe(s);});
+$$('section.row,section.tq,section.incl').forEach(function(s){io.observe(s);});
 
 // ---------- application (same API as the main page) ----------
 var f1=$('#f1'),f2=$('#f2'),done=$('#done'),seat='sponsored';
